@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }} 的博客</title>
+  <title>{% if page.section == 'about' %}关于 · {% elsif page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}">
-  <link rel="alternate" type="application/atom+xml" title="订阅 Changyuan" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
   <script>
     try {
@@ -18,10 +17,10 @@
 <body>
   <a class="skip" href="#content">跳到正文</a>
   <header class="top shell">
-    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title | escape }}</a>
+    <a class="brand" translate="no" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title | escape }}</a>
     <nav aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>首页</a>
-      <a href="{{ '/archive/' | relative_url }}"{% if page.section == 'archive' %} aria-current="page"{% endif %}>归档</a>
+      <a href="{{ '/archive/' | relative_url }}"{% if page.section == 'archive' or page.section == 'folder' %} aria-current="page"{% endif %}>归档</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.section == 'about' %} aria-current="page"{% endif %}>关于</a>
       <button id="mode" type="button" hidden aria-label="切换明暗主题" title="切换明暗主题">
         <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.1A9 9 0 0 1 9.9 3.8 8.6 8.6 0 1 0 20.2 14.1Z"/></svg>
@@ -32,10 +31,26 @@
   <main id="content" class="shell">
     {% if page.section == 'home' or page.section == 'archive' %}
       {{ content }}
+    {% elsif page.section == 'about' %}
+      <article class="reading about"><h1 translate="no">{{ page.title | escape }}</h1>{{ content }}</article>
+    {% elsif page.section == 'folder' %}
+      {% assign folder_posts = site.posts | where: "folder", page.relative_path %}
+      <section class="archive">
+        <a class="back" href="{{ '/archive/' | relative_url }}">← 全部归档</a>
+        <header class="section-top"><h1>{{ page.title | escape }}</h1><span class="count">{{ folder_posts.size }} 篇</span></header>
+        <ul class="post-list">
+          {% for item in folder_posts %}
+            <li><a href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><strong>{{ item.title | escape }}</strong><span>{{ item.category | default: item.categories.first | escape }}</span></a></li>
+          {% endfor %}
+        </ul>
+        {% if folder_posts.size == 0 %}<p class="empty">暂无文章</p>{% endif %}
+      </section>
     {% else %}
+      {% assign parent_folder = site.folders | where: "relative_path", page.folder | first %}
       <article class="reading">
+        {% if page.folder and parent_folder %}<a class="back" href="{{ parent_folder.url | relative_url }}">← {{ parent_folder.title | escape }}</a>{% endif %}
         <header>
-          {% if page.date %}<div class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>{% if page.category or page.categories.first %}<span>{{ page.category | default: page.categories.first | escape }}</span>{% endif %}</div>{% endif %}
+          {% if page.date %}<div class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.category or page.categories.first %}<span>{{ page.category | default: page.categories.first | escape }}</span>{% endif %}</div>{% endif %}
           <h1>{{ page.title | escape }}</h1>
         </header>
         <div class="prose">{{ content }}</div>
@@ -44,10 +59,7 @@
     {% endif %}
   </main>
   <footer class="shell bottom">
-    <span>© {{ site.time | date: "%Y" }} {{ site.title | escape }}</span>
-    <a href="{{ '/feed.xml' | relative_url }}" aria-label="订阅 RSS">
-      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> RSS 订阅
-    </a>
+    <span translate="no">© {{ site.time | date: "%Y" }} {{ site.title | escape }}</span>
   </footer>
   <script>
     const button = document.getElementById('mode');
