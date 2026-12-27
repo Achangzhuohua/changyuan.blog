@@ -19,15 +19,24 @@ content:
       rename: false
     view:
       primary: title
-      fields: [title, category, name]
+      fields: [title, folder, category]
       search: [title, category]
     fields:
       - name: title
         label: 文章标题
         type: string
         required: true
+      - name: folder
+        label: 文件夹
+        type: reference
+        description: 从「文件夹」新建后在这里选择。更换文件夹不会改变文章网址。
+        options:
+          collection: folders
+          value: '{path}'
+          label: '{fields.title}'
+          search: fields.title
       - name: category
-        label: 分类
+        label: 标签
         type: string
         default: 随笔
       - name: published
@@ -38,12 +47,35 @@ content:
       - name: body
         label: 正文
         type: rich-text
-        description: 第一段会显示在首页。可以插入图片、链接、标题和列表。
+        description: 第一段会显示在首页。
         options:
           format: markdown
           preserve:
             - { start: '{{', end: '}}' }
             - { start: '{%', end: '%}' }
+
+  - name: folders
+    label: 文件夹
+    type: collection
+    path: _folders
+    subfolders: false
+    create:
+      label: 新建文件夹
+    filename:
+      template: 'f-{year}{month}{day}-{hour}{minute}{second}.md'
+      field: false
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title]
+      search: [title]
+    fields:
+      - name: title
+        label: 文件夹名称
+        type: string
+        required: true
+        description: 保存后，在文章里选择这个文件夹。修改名称不会改变文件夹网址。
 
 settings:
   content:
