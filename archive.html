@@ -5,8 +5,9 @@ permalink: /archive/
 section: archive
 ---
 <section class="archive">
+  <a class="back" id="clear-tag" href="{{ '/archive/' | relative_url }}" hidden>← 全部归档</a>
   <header class="section-top">
-    <h1>归档</h1>
+    <h1 id="archive-title">归档</h1>
     <label class="search" hidden>
       <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
       <input type="search" placeholder="搜索文件夹、文章或标签" aria-label="搜索文件夹、文章或标签">
@@ -30,6 +31,7 @@ section: archive
       </li>
     {% endfor %}
   </ul>
+  <div id="tag-cloud" aria-label="全部标签" hidden></div>
   <ul class="post-list">
     {% for post in site.posts %}
       {% assign directory = nil %}
@@ -38,8 +40,8 @@ section: archive
         <a href="{{ post.url | relative_url }}">
           <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
           <strong>{{ post.title | escape }}</strong>
-          <span>{{ post.category | default: post.categories.first | escape }}</span>
         </a>
+        {% include tags.html item=post %}
       </li>
     {% endfor %}
   </ul>
@@ -50,21 +52,47 @@ section: archive
   (() => {
     const search = document.querySelector('.search input');
     const folders = [...document.querySelectorAll('.folders li')];
-    const articles = [...document.querySelectorAll('.post-list li')];
-    if (!folders.length && !articles.length) return;
+    const selected = new URL(location.href).searchParams.get('tag') || '';
+    const cloud = document.getElementById('tag-cloud');
+    const labels = new Map();
+    const articles = [...document.querySelectorAll('.post-list li')].map(row => {
+      const tags = new Set();
+      for (const a of row.querySelectorAll('a[data-tag]')) {
+        const name = a.dataset.tag;
+        if (tags.has(name)) continue;
+        tags.add(name);
+        if (!labels.has(name)) labels.set(name, {link: a.cloneNode(true), count: 0});
+        labels.get(name).count++;
+      }
+      return {row, tags};
+    });
+    if (selected) {
+      document.getElementById('archive-title').textContent = '#' + selected;
+      document.title = '#' + selected + ' · ' + document.title;
+      document.getElementById('clear-tag').hidden = false;
+      search.placeholder = '在此标签下搜索';
+    }
+    for (const [name, {link, count}] of [...labels].sort((a,b) => b[1].count - a[1].count)) {
+      link.textContent = '#' + name + ' · ' + count;
+      if (selected === name) link.setAttribute('aria-current', 'page');
+      cloud.append(link);
+    }
+    cloud.hidden = labels.size === 0;
+    if (!folders.length && !articles.length && !selected) return;
     search.parentElement.hidden = false;
     function filter() {
       const term = search.value.trim().toLowerCase();
       let found = false;
       for (const row of folders) {
-        row.hidden = !row.querySelector('strong').textContent.toLowerCase().includes(term);
+        row.hidden = !!selected || !row.querySelector('strong').textContent.toLowerCase().includes(term);
         if (!row.hidden) found = true;
       }
-      for (const row of articles) {
-        row.hidden = term ? !row.textContent.toLowerCase().includes(term) : row.hasAttribute('data-filed');
+      for (const {row, tags} of articles) {
+        const inScope = selected ? tags.has(selected) : term || !row.hasAttribute('data-filed');
+        row.hidden = !inScope || !row.textContent.toLowerCase().includes(term);
         if (!row.hidden) found = true;
       }
-      document.getElementById('no-results').hidden = found || !term;
+      document.getElementById('no-results').hidden = found || !(term || selected);
     }
     search.addEventListener('input', filter);
     window.addEventListener('pageshow', filter);

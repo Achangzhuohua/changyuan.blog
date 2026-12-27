@@ -9,9 +9,9 @@ section: home
 <section class="latest">
   <div class="section-top"><h2>最新文章</h2><a href="{{ '/archive/' | relative_url }}">全部归档 <span aria-hidden="true">↗</span></a></div>
   {% for post in site.posts limit:8 %}
-    <article class="entry">
-      <a href="{{ post.url | relative_url }}">
-        <div class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>{% if post.category or post.categories.first %}<span>{{ post.category | default: post.categories.first | escape }}</span>{% endif %}</div>
+    <article class="entry tagged">
+      <div class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>{% include tags.html item=post %}</div>
+      <a class="story" href="{{ post.url | relative_url }}">
         <h3>{{ post.title | escape }}</h3>
         <p>{{ post.excerpt | strip_html | strip | truncate: 110 | escape }}</p>
         <span class="arrow" aria-hidden="true">→</span>
