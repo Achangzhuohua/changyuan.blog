@@ -4,6 +4,8 @@ folder: _folders/f-20261227-173414.md
 category: 随笔
 tags: [阅读, 学习]
 published: true
+date: 2026-12-28T02:52:28+08:00
+edit_count: 0
 ---
 
 隔了几天再翻开一本书，书签能告诉人读到了哪一页，却很难让人想起上次为什么停在这里。
