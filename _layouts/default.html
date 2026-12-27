@@ -6,7 +6,7 @@
   <title>{% if page.section == 'about' %}关于 · {% elsif page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=tags1">
   <script defer src="{{ '/fresh.js' | relative_url }}"
           data-build="{{ site.time | date: '%s' }}"
           data-version="{{ '/site-version.json' | relative_url }}"
@@ -46,7 +46,10 @@
           <div>
             <ul class="post-list">
               {% for item in folder_posts %}
-                <li><a href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><strong>{{ item.title | escape }}</strong><span>{{ item.category | default: item.categories.first | escape }}</span></a></li>
+                <li>
+                  <a href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><strong>{{ item.title | escape }}</strong></a>
+                  {% include tags.html item=item %}
+                </li>
               {% endfor %}
             </ul>
             {% if folder_posts.size == 0 %}<p class="empty">暂无文章</p>{% endif %}
@@ -63,7 +66,7 @@
             {% assign edits = page.edit_count | default: 0 | plus: 0 %}
             <div class="meta" style="flex-wrap:wrap;row-gap:4px">
               <time datetime="{{ page.date | date_to_xmlschema }}">首次发布 {{ page.date | date: "%Y.%m.%d %H:%M" }}</time>
-              {% if page.category or page.categories.first %}<span>{{ page.category | default: page.categories.first | escape }}</span>{% endif %}
+              {% include tags.html item=page %}
             </div>
             <div class="meta" style="flex-wrap:wrap;row-gap:4px;margin-top:5px">
               {% if edits > 0 and page.last_modified_at %}
