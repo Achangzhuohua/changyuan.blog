@@ -38,7 +38,9 @@
         <li data-path="{{ item.relative_path | escape }}"><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
       {% endfor %}
     </ol>
-    {% if folder_posts.size == 0 %}<p class="empty">目录为空</p>{% endif %}
+    {% if folder_posts.size == 0 %}
+      {% unless page.toc.size > 0 %}<p class="empty">目录为空</p>{% endunless %}
+    {% endif %}
   </details>
 </aside>
 <script>
@@ -49,14 +51,15 @@
     if (panel && window.matchMedia?.('(max-width:800px)').matches) panel.open = false;
     let outline;
     try { outline = JSON.parse(book.dataset.outline); } catch (_) { return; }
-    if (!Array.isArray(outline) || !outline.length) return;
+    if (outline == null) outline = [];
+    if (!Array.isArray(outline)) return;
 
     // Resolve references against this folder's published links only.
     const available = new Map();
     for (const item of tree.querySelectorAll('li[data-path]')) {
       available.set(item.dataset.path, item);
     }
-    const seen = new Set();
+    const filed = new Set();
     const element = tag => document.createElement(tag);
     function group(title, entries, number) {
       const branch = element('li'), details = element('details'), heading = element('summary');
@@ -81,25 +84,30 @@
         if (typeof node?.title !== 'string' || !node.title.trim()) continue;
         const entries = element('ol');
         const number = prefix + (count + 1);
-        for (const path of Array.isArray(node.articles) ? node.articles : []) {
-          if (!available.has(path) || seen.has(path)) continue;
+        // The same article may be linked from different chapters or subheadings.
+        for (const path of new Set(Array.isArray(node.articles) ? node.articles : [])) {
+          if (!available.has(path)) continue;
           entries.append(available.get(path).cloneNode(true));
-          seen.add(path);
+          filed.add(path);
         }
         addSections(node.children, entries, number + '.');
-        if (!entries.children.length) continue;
+        if (!entries.children.length) {
+          const placeholder = element('li');
+          placeholder.className = 'empty';
+          placeholder.textContent = '暂无文章';
+          entries.append(placeholder);
+        }
         destination.append(group(node.title.trim(), entries, number));
         count++;
       }
     }
     const result = element('ol');
     addSections(outline, result);
-    if (!result.children.length) return;
     const rest = element('ol');
     for (const [path, item] of available) {
-      if (!seen.has(path)) rest.append(item.cloneNode(true));
+      if (!filed.has(path)) rest.append(item.cloneNode(true));
     }
-    if (rest.children.length) result.append(group('其他文章', rest));
+    if (rest.children.length) result.append(group('散页', rest));
     tree.replaceChildren(...Array.from(result.children));
   })();
 </script>
