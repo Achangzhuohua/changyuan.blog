@@ -1,0 +1,105 @@
+<style>
+  .archive.folder-reader{max-width:1100px}
+  .shelf{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,28vw,345px);gap:clamp(36px,5vw,76px);align-items:start}
+  #book{position:sticky;top:22px;max-height:calc(100vh - 52px);overflow:auto;margin-top:24px;border-left:1px solid var(--line);padding:0 0 8px 24px;scrollbar-width:thin}
+  #book summary,#book a{display:flex;align-items:baseline;cursor:pointer;gap:9px;overflow-wrap:anywhere}
+  #book summary{list-style:none;color:var(--ink);font-weight:600}
+  #book summary::-webkit-details-marker{display:none}
+  #book summary::before{content:"";width:6px;height:6px;align-self:center;flex:none;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 4px 0 2px}
+  #book details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+  #book .book-title{align-items:center;font:600 19px/1.5 var(--serif);letter-spacing:.08em;gap:10px}
+  #book .book-title svg{color:var(--accent)}
+  #book .book-title::before{order:2;margin-left:auto;margin-right:6px}
+  #book ol{list-style:none;padding:0;margin:0}
+  #book #chapters{margin-top:14px}
+  #book ol ol{margin:3px 0 5px 5px;padding-left:14px;border-left:1px solid var(--line)}
+  #book li>a,#book li summary{font-size:15px;line-height:1.65;padding:7px 4px;border-radius:5px}
+  #book li>a::before{content:"";display:block;flex:0 0 5px;height:5px;border-radius:50%;background:var(--accent);margin:0 5px 3px 3px}
+  #book li>a:hover,#book li summary:hover{background:color-mix(in srgb,var(--accent) 7%,var(--paper));color:var(--accent)}
+  #book .number{color:var(--muted);font:13px/1.5 var(--mono)}
+  #book :focus-visible{outline-offset:-1px}
+  #book .empty{padding:0 0 2px}
+  @media(max-width:800px){
+    .shelf{grid-template-columns:minmax(0,1fr);gap:4px}
+    #book{position:static;order:-1;max-height:none;margin:0;border:0;border-bottom:1px solid var(--line);padding:0 0 0 2px}
+    #book .book-title{padding:15px 0;font-size:17px}
+    #book #chapters{margin:0 0 12px}
+    #book .empty{padding:0 0 12px}
+  }
+</style>
+<aside id="book" aria-label="本文件夹目录" data-outline="{{ page.toc | jsonify | escape }}">
+  <details class="book-panel" open>
+    <summary class="book-title">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"/></svg>
+      目录
+    </summary>
+    <ol id="chapters">
+      {% for item in folder_posts %}
+        <li data-path="{{ item.relative_path | escape }}"><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+      {% endfor %}
+    </ol>
+    {% if folder_posts.size == 0 %}<p class="empty">目录为空</p>{% endif %}
+  </details>
+</aside>
+<script>
+  (() => {
+    const book = document.getElementById('book');
+    const tree = document.getElementById('chapters');
+    const panel = book.querySelector('.book-panel');
+    if (panel && window.matchMedia?.('(max-width:800px)').matches) panel.open = false;
+    let outline;
+    try { outline = JSON.parse(book.dataset.outline); } catch (_) { return; }
+    if (!Array.isArray(outline) || !outline.length) return;
+
+    // Resolve references against this folder's published links only.
+    const available = new Map();
+    for (const item of tree.querySelectorAll('li[data-path]')) {
+      available.set(item.dataset.path, item);
+    }
+    const seen = new Set();
+    const element = tag => document.createElement(tag);
+    function group(title, entries, number) {
+      const branch = element('li'), details = element('details'), heading = element('summary');
+      details.setAttribute('open', '');
+      if (number) {
+        const index = element('span');
+        index.className = 'number';
+        index.textContent = number;
+        heading.append(index);
+      }
+      const label = element('span');
+      label.textContent = title;
+      heading.append(label);
+      details.append(heading, entries);
+      branch.append(details);
+      return branch;
+    }
+    function addSections(nodes, destination, prefix = '') {
+      if (!Array.isArray(nodes)) return;
+      let count = 0;
+      for (const node of nodes) {
+        if (typeof node?.title !== 'string' || !node.title.trim()) continue;
+        const entries = element('ol');
+        const number = prefix + (count + 1);
+        for (const path of Array.isArray(node.articles) ? node.articles : []) {
+          if (!available.has(path) || seen.has(path)) continue;
+          entries.append(available.get(path).cloneNode(true));
+          seen.add(path);
+        }
+        addSections(node.children, entries, number + '.');
+        if (!entries.children.length) continue;
+        destination.append(group(node.title.trim(), entries, number));
+        count++;
+      }
+    }
+    const result = element('ol');
+    addSections(outline, result);
+    if (!result.children.length) return;
+    const rest = element('ol');
+    for (const [path, item] of available) {
+      if (!seen.has(path)) rest.append(item.cloneNode(true));
+    }
+    if (rest.children.length) result.append(group('其他文章', rest));
+    tree.replaceChildren(...Array.from(result.children));
+  })();
+</script>
