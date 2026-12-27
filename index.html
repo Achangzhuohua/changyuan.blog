@@ -3,65 +3,21 @@ layout: default
 section: home
 ---
 <section class="intro">
-  <div class="greeting">
-    <p class="eyebrow">CHANGYUAN.BLOG</p>
-    <h1>见字如面<span>。</span></h1>
-    <p>我是 Changyuan。这里写日常，也记下新学到的东西。</p>
-  </div>
-  <svg class="view" viewBox="0 0 570 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="var(--hill)"/><stop offset="1" stop-color="var(--hill)" stop-opacity=".05"/>
-      </linearGradient>
-      <linearGradient id="sky" x1="0" y1="1" x2="0" y2="0">
-        <stop stop-color="#ef9360"/><stop offset="1" stop-color="#e7603c"/>
-      </linearGradient>
-      <linearGradient id="veil">
-        <stop stop-color="white" stop-opacity="0"/><stop offset=".17" stop-color="white"/><stop offset=".94" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-      </linearGradient>
-      <mask id="fade"><rect width="570" height="270" fill="url(#veil)"/></mask>
-      <path id="pine" d="M0 0L-1-17-5-14-2-18-6-17-2-21-4-20-1-24 0-29 1-24 4-20 2-21 6-16 2-18 7-13 1-16 1 0Z"/>
-    </defs>
-    <g mask="url(#fade)">
-      <circle cx="352" cy="90" r="44" fill="url(#sky)"/>
-      <g fill="none" stroke="var(--paper)" stroke-linecap="round" stroke-width="3">
-        <path d="M275 78h49m-29 6h43m43 13h61m-75 5h54"/>
-      </g>
-      <path fill="url(#haze)" opacity=".32" d="M8 149Q48 133 72 129L120 103 129 104 169 82 182 86 190 81 230 108 248 108 281 127 318 120 327 122 362 111 390 122 434 106 451 109 489 90 511 95 550 79 570 81V187H0Z"/>
-      <path fill="url(#haze)" opacity=".52" d="M-2 148L58 140 91 127 105 129 170 114 207 126 217 125 249 135 281 129 314 146 382 129 399 133 434 127 459 137 495 131 565 146V182H-2Z"/>
-      <path fill="var(--hill)" opacity=".4" d="M0 111L29 124 50 122 82 136 121 143 143 141 160 149 197 153 204 157 237 159 273 168H0Z"/>
-      <path fill="var(--hill)" opacity=".72" d="M572 85L546 93 532 101 523 100 514 109 499 115 482 118 451 135 444 135 409 151 385 155 356 161 331 169H572Z"/>
-      <g fill="var(--near)">
-        <path d="M0 134L37 142 48 141 92 165 126 169 145 177 159 178 187 185H0ZM570 133L543 145 512 149 498 155 456 162 437 170 403 176 387 182 363 185H570Z"/>
-        <use href="#pine" transform="translate(96,169) scale(.65)"/><use href="#pine" transform="translate(89,166) scale(.9)"/><use href="#pine" transform="translate(105,170) scale(.48)"/>
-        <use href="#pine" transform="translate(489,162) scale(.86)"/><use href="#pine" transform="translate(495,159) scale(1.25)"/><use href="#pine" transform="translate(502,158) scale(.8)"/><use href="#pine" transform="translate(516,154) scale(1.4)"/><use href="#pine" transform="translate(523,152) scale(.9)"/><use href="#pine" transform="translate(510,156) scale(1.12)"/>
-      </g>
-      <g fill="none" stroke-linecap="round">
-        <g stroke="var(--hill)" opacity=".43" stroke-width="1.25">
-          <path d="M20 191h130m16 0h38m12-16h74m-111 3h32m37 11h41m72 1h131m-97 4h33m-34 10h119m-74-6h108M100 201h75m10-4h26m-142 14h71m-12 7h61m158 12h29m32-8h41m-298 13h40m146 6h26m-123 5h28m127-34h51m-388-7h37m225 20h40"/>
-        </g>
-        <path stroke="#e58559" opacity=".75" stroke-width="1.8" d="M328 175h39m-30 5h37m-43 4h22m-38 4h23m7 0h18m-32 5h25m-14 5h32m-51 6h35m-19 6h18m-4 7h14m-44 3h14m-4 12h7"/>
-        <path stroke="var(--near)" stroke-width="1.5" d="M224 67q6-2 11 4 3-8 11-9m-6-16q4 0 8 4 1-5 6-6m-45 12q4 0 7 3 1-4 6-4"/>
-      </g>
-      <g fill="var(--boat)">
-        <path d="M211 211q32 5 70-2l-8 7q-25 4-53 0Z"/>
-        <path d="M237 209l5-35 1 34Zm8-33 1 31 20-2q-9-20-21-29Z"/>
-        <path d="M239 183l-5 24-13 2q13-14 18-26Z" opacity=".7"/>
-        <path opacity=".35" d="M218 220h58l-38 1.6Zm15 5h30l-15 1.5Z"/>
-      </g>
-    </g>
-  </svg>
+  <h1 class="sr-only" translate="no">{{ site.title | escape }}</h1>
+  <img class="lake" src="{{ '/moraine-lake.jpg' | relative_url }}" width="3840" height="2160" alt="加拿大班夫国家公园，晨光下的梦莲湖和群山倒影" fetchpriority="high">
 </section>
 <section class="latest">
   <div class="section-top"><h2>最新文章</h2><a href="{{ '/archive/' | relative_url }}">全部归档 <span aria-hidden="true">↗</span></a></div>
   {% for post in site.posts limit:8 %}
-  <article class="entry">
-    <a href="{{ post.url | relative_url }}">
-      <div class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>{% if post.category or post.categories.first %}<span>{{ post.category | default: post.categories.first | escape }}</span>{% endif %}</div>
-      <h3>{{ post.title | escape }}</h3>
-      <p>{{ post.excerpt | strip_html | strip | truncate: 110 | escape }}</p>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </article>
+    <article class="entry">
+      <a href="{{ post.url | relative_url }}">
+        <div class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>{% if post.category or post.categories.first %}<span>{{ post.category | default: post.categories.first | escape }}</span>{% endif %}</div>
+        <h3>{{ post.title | escape }}</h3>
+        <p>{{ post.excerpt | strip_html | strip | truncate: 110 | escape }}</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </article>
+  {% else %}
+    <p class="empty">暂无文章</p>
   {% endfor %}
 </section>

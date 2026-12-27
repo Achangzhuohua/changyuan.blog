@@ -1,13 +1,22 @@
 url: "https://changyuan.blog"
-title: Changyuan
-description: "Changyuan 的个人博客，写生活里的见闻，也记下新学到的东西。"
+title: Chang Zhuohua
+description: Chang Zhuohua 的个人博客
 lang: zh-CN
 timezone: Asia/Shanghai
 permalink: /:year/:month/:day/:title/
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
+collections:
+  folders:
+    output: true
+    permalink: /archive/:path/
 defaults:
+  - scope:
+      path: ""
+      type: folders
+    values:
+      layout: default
+      section: folder
   - scope:
       path: ""
       type: posts
