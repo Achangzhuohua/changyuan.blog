@@ -19,13 +19,22 @@ content:
       rename: false
     view:
       primary: title
-      fields: [title, folder, category]
+      fields: [title, date, folder, category]
       search: [title, category]
     fields:
       - name: title
         label: 文章标题
         type: string
         required: true
+      - name: date
+        label: 发布时间（北京时间）
+        type: date
+        required: true
+        description: 新建文章时自动填入北京时间，可以按需修改。
+        options:
+          time: true
+          timezone: Asia/Shanghai
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
       - name: folder
         label: 文件夹
         type: reference
