@@ -1,0 +1,50 @@
+# changyuan.blog · GitHub Pages / Jekyll
+# 存放于仓库根目录，文件名为 .pages.yml
+media:
+  input: images
+  output: /images
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: _posts
+    subfolders: false
+    create:
+      label: 写新文章
+    filename:
+      template: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+      field: false
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, category, name]
+      search: [title, category]
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+      - name: category
+        label: 分类
+        type: string
+        default: 随笔
+      - name: published
+        label: 在博客上显示
+        type: boolean
+        default: true
+        description: 关闭后，文章不会出现在博客上，但仍会保存到公开的 GitHub 仓库。请勿写入私密信息。
+      - name: body
+        label: 正文
+        type: rich-text
+        description: 第一段会显示在首页。可以插入图片、链接、标题和列表。
+        options:
+          format: markdown
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
+
+settings:
+  content:
+    merge: true
