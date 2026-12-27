@@ -12,12 +12,23 @@ media:
         message: 只删除当前空目录。媒体根目录、含文件或子目录的文件夹不会被删除。完成后请返回上一级。
         button: 确认删除
 
+components:
+  articleLinks:
+    label: 文章
+    type: reference
+    list: true
+    options:
+      collection: posts
+      value: '{path}'
+      label: '{fields.title}'
+      search: fields.title
+
 content:
   - name: posts
-    label: 文章目录树
+    label: 文章
     type: collection
     path: _posts
-    subfolders: true
+    subfolders: false
     create:
       label: 写新文章
     filename:
@@ -26,11 +37,8 @@ content:
     operations:
       rename: false
     view:
-      layout: tree
-      foldersFirst: true
-      checkChildren: true
       primary: title
-      fields: [title, date, edit_count, category]
+      fields: [title, date, folder, edit_count]
       search: [title, category]
     fields:
       - name: title
@@ -62,9 +70,9 @@ content:
         readonly: true
         default: 0
       - name: folder
-        label: 前台归档
+        label: 文件夹
         type: reference
-        description: 选择访客看到的归档文件夹。后台目录树独立整理文章。
+        description: 文章会出现在「归档」下的这个文件夹里。编辑文件夹即可编排目录。
         options:
           collection: folders
           value: '{path}'
@@ -90,7 +98,7 @@ content:
             - { start: '{%', end: '%}' }
 
   - name: folders
-    label: 前台归档
+    label: 归档
     type: collection
     path: _folders
     subfolders: false
@@ -110,7 +118,31 @@ content:
         label: 文件夹名称
         type: string
         required: true
-        description: 保存后，在文章里选择这个文件夹。修改名称不会改变文件夹网址。
+      - name: toc
+        label: 总归档（目录树）
+        description: 可选。先给文章选好文件夹，再在这里添加章、节和小节。每层都可以选文章、拖动排序。只展示本文件夹已发布的文章，未编排的文章自动列在末尾。
+        type: object
+        list:
+          collapsible: { summary: '{index}. {title}' }
+        fields:
+          - { name: title, label: 章名, type: string, required: true }
+          - { name: articles, component: articleLinks }
+          - name: children
+            label: 节
+            type: object
+            list:
+              collapsible: { summary: '{index}. {title}' }
+            fields:
+              - { name: title, label: 节名, type: string, required: true }
+              - { name: articles, component: articleLinks }
+              - name: children
+                label: 小节
+                type: object
+                list:
+                  collapsible: { summary: '{index}. {title}' }
+                fields:
+                  - { name: title, label: 小节名, type: string, required: true }
+                  - { name: articles, component: articleLinks }
 
 settings:
   content:
