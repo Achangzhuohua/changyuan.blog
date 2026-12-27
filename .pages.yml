@@ -39,7 +39,7 @@ content:
     view:
       primary: title
       fields: [title, date, folder, edit_count]
-      search: [title, category]
+      search: [title, category, tags]
     fields:
       - name: title
         label: 文章标题
@@ -79,9 +79,15 @@ content:
           label: '{fields.title}'
           search: fields.title
       - name: category
-        label: 标签
+        label: 主标签
         type: string
         default: 随笔
+        description: 保留原来的标签。也可以在这里用逗号隔开多个标签。
+      - name: tags
+        label: 更多标签
+        type: string
+        list: true
+        description: 每行写一个标签，点击加号继续添加。读者点任一标签都能查看同标签的文章。
       - name: published
         label: 在博客上显示
         type: boolean
@@ -120,7 +126,7 @@ content:
         required: true
       - name: toc
         label: 总归档（目录树）
-        description: 可选。先给文章选好文件夹，再在这里添加章、节和小节。每层都可以选文章、拖动排序。只展示本文件夹已发布的文章，未编排的文章自动列在末尾。
+        description: 章、节、小节都能选择本文件夹已公开的文章。同一篇可以放在多处。没放进目录的文章会自动显示在「散页」。
         type: object
         list:
           collapsible: { summary: '{index}. {title}' }
