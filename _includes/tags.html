@@ -1,0 +1,17 @@
+{%- assign tag_input = include.item.tags | join: "," | prepend: "," | prepend: include.item.category | replace: "，", "," | replace: "、", "," | split: "," -%}
+{%- assign unique_labels = "" | split: "," -%}
+{%- for tag_input_item in tag_input -%}
+  {%- assign label_text = tag_input_item | strip -%}
+  {%- if label_text != "" -%}
+    {%- unless unique_labels contains label_text -%}
+      {%- assign unique_labels = unique_labels | push: label_text -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if unique_labels.size > 0 -%}
+  <span class="post-tags">
+    {%- for tag_text in unique_labels -%}
+      <a class="tag" data-tag="{{ tag_text | escape }}" href="{{ '/archive/' | relative_url }}?tag={{ tag_text | url_encode | replace: '+', '%20' }}">#{{ tag_text | escape }}</a>
+    {%- endfor -%}
+  </span>
+{%- endif -%}
