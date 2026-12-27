@@ -1,0 +1,250 @@
+name: Blog maintenance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '_posts/**/*.md'
+      - '.github/workflows/blog.yml'
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS media action
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  timestamps:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: blog-dates
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Read publication and changes from Git history
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'PyYAML==6.0.3 --hash=sha256:ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc' > "$RUNNER_TEMP/blog-deps.txt"
+          python -I -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps -r "$RUNNER_TEMP/blog-deps.txt"
+          cat > "$RUNNER_TEMP/blog-history.py" <<'PY'
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          import re
+          import subprocess
+          import yaml
+
+          BOT = b"github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          FIX = b"0649047416cab6ed7c2b7f8c86953fcb4e977963"
+          ZONE = timezone(timedelta(hours=8))
+          FIELDS = ("date", "edit_count", "last_modified_at")
+
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+
+          def histories():
+              # NUL fields keep paths separate from commit subjects, even with spaces or newlines.
+              raw = git("log", "--first-parent", "--diff-merges=first-parent", "--reverse",
+                        "--raw", "-z", "--no-abbrev", "-M", "--format=%x00%H%x00%ct%x00%an <%ae>%x00%s",
+                        "--", "_posts")
+              parts = iter(raw.split(b"\0")[:-1])
+              live = {}
+              for field in parts:
+                  if not field:
+                      sha, stamp, author, subject = (next(parts) for _ in range(4))
+                      skip = sha == FIX or (author == BOT and subject == b"chore: sync blog timestamps")
+                      continue
+                  _, mode, _, blob, change = field.split()
+                  name = next(parts)
+                  versions = live.pop(name, [])
+                  if change.startswith(b"R"):
+                      before = name
+                      name = next(parts)
+                      if change != b"R100" and before.rsplit(b"/", 1)[-1] != name.rsplit(b"/", 1)[-1]:
+                          # A different dated filename with edits may be a new post, not a move.
+                          versions = []
+                  if change == b"D" or not name.endswith(b".md"):
+                      continue
+                  if change in (b"A", b"T"):
+                      versions = []
+                  if not skip:
+                      versions.append((blob, stamp))
+                  live[name] = versions
+              return live
+
+
+          def parse(text):
+              match = re.match(r"---[ \t]*(\r?\n)(.*?)(?m:^---[ \t]*\r?$)", text, re.S)
+              if not match:
+                  raise ValueError("Missing YAML front matter")
+              header = match[2]
+              node = yaml.compose(header, Loader=yaml.SafeLoader)
+              data = yaml.safe_load(header)
+              if (not isinstance(data, dict) or node.flow_style or len(data) != len(node.value)
+                      or any(not isinstance(k, str) for k in data)
+                      or not isinstance(data.get("published", True), bool)):
+                  raise ValueError("Expected unique YAML keys and boolean published")
+              return match, node, data.get("published", True)
+
+
+          def metadata(versions):
+              result = {}
+              for blob, stamp in versions:
+                  if not result:
+                      try:
+                          public = parse(git("cat-file", "blob", blob).decode())[2]
+                      except (ValueError, yaml.YAMLError):
+                          # Do not guess a first publication date from ambiguous early history.
+                          print("::warning::Skipped one post with invalid early metadata: " + blob.decode())
+                          return None
+                      if not public:
+                          continue
+                  when = datetime.fromtimestamp(int(stamp), ZONE).isoformat()
+                  if not result:
+                      result = {"date": when, "edit_count": 0}
+                  else:
+                      result["edit_count"] += 1
+                      result["last_modified_at"] = when
+              return result
+
+
+          def update(text, values):
+              match, node, _ = parse(text)
+              newline, header = match.groups()
+              lines = header.splitlines(keepends=True)
+              for key, value in node.value:
+                  name = key.value
+                  if name not in FIELDS:
+                      continue
+                  i = key.start_mark.line
+                  start, end = value.start_mark, value.end_mark
+                  if (key.start_mark.column or not isinstance(value, yaml.ScalarNode)
+                          or i != start.line or i != end.line or start.column <= key.end_mark.column
+                          or header[start.index:end.index].startswith(("&", "*", "!"))):
+                      raise ValueError(f"Expected simple scalar for {name}")
+                  prefix, suffix = lines[i][:start.column], lines[i][end.column:]
+                  if name in values:
+                      lines[i] = prefix + (" " if prefix.endswith(":") else "") + str(values.pop(name)) + suffix
+                  else:
+                      lines[i] = suffix.lstrip(" \t") if "#" in suffix else ""
+              extra = "".join(f"{k}: {v}{newline}" for k, v in values.items())
+              return text[:match.start(2)] + "".join(lines) + extra + text[match.end(2):]
+
+
+          if git("rev-parse", "--is-shallow-repository").strip() != b"false":
+              raise ValueError("Full Git history required")
+          live = histories()
+          pending = {}
+          for entry in git("ls-files", "--stage", "-z", "--", "_posts").split(b"\0"):
+              if not entry.endswith(b".md"):
+                  continue
+              meta, name = entry.split(b"\t", 1)
+              path = Path(name.decode())
+              if (not meta.startswith((b"100644 ", b"100755 ")) or not name.startswith(b"_posts/")
+                      or b"\\" in name or ".." in path.parts or path.resolve(strict=True) != path.absolute()
+                      or not path.is_file()):
+                  raise ValueError(f"Unsafe post path {path!r}")
+              try:
+                  old = path.read_bytes().decode()
+                  parse(old)
+                  values = metadata(live[name])
+                  if values is None:
+                      continue
+                  new = update(old, values)
+                  if old != new:
+                      parse(new)
+                      pending[path] = new.encode()
+              except Exception as error:
+                  raise ValueError(f"Cannot sync {path!r}") from error
+
+          # Validate all posts before writing any.
+          for path, content in pending.items():
+              path.write_bytes(content)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3; do
+            python -I "$RUNNER_TEMP/blog-history.py"
+            if git diff --quiet -- _posts; then exit 0; fi
+            git add -u -- _posts
+            git commit -qm 'chore: sync blog timestamps'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+            git fetch --no-tags origin main
+            git checkout --detach FETCH_HEAD
+          done
+          exit 1
+      - name: Rebuild the GitHub Pages site at the latest commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+  empty-media:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Remove only the current empty media directory
+        shell: bash
+        env:
+          MEDIA_REQUEST: ${{ inputs.payload }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          # An action in the Media library passes the currently open repository path.
+          request = json.loads(os.environ["MEDIA_REQUEST"])
+          context = request["context"]
+          if (request.get("source") != "pages-cms" or context.get("type") != "media"
+                  or request["action"]["name"] != "remove-empty-folder"
+                  or request["repository"]["ref"] != "main"):
+              raise SystemExit("Please use the Pages CMS media action on main.")
+
+          parts = context["path"].split("/")
+          if (len(parts) < 2 or parts[0] != "images" or
+                  any(part in ("", ".", "..") or "\\" in part or "\x00" in part
+                      for part in parts)):
+              raise SystemExit("Open an empty subfolder inside Media first.")
+
+          directory = Path.cwd()
+          for part in parts:
+              directory = directory / part
+              if directory.is_symlink() or not directory.is_dir():
+                  raise SystemExit("The directory was removed or is not a normal directory.")
+          marker = directory / ".gitkeep"
+          if (list(directory.iterdir()) != [marker] or marker.is_symlink()
+                  or not marker.is_file() or marker.stat().st_size != 0):
+              raise SystemExit("Folder is not empty. No files were removed.")
+
+          # Stage just that tracked, empty marker. A concurrent upstream edit rejects the push.
+          subprocess.run(["git", "--literal-pathspecs", "rm", "-q", "--",
+                          marker.relative_to(Path.cwd()).as_posix()], check=True)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'chore: remove empty media folder'
+          git push origin HEAD:main
