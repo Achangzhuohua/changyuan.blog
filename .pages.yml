@@ -3,13 +3,21 @@
 media:
   input: images
   output: /images
+  actions:
+    - name: remove-empty-folder
+      label: 删除当前空目录
+      workflow: blog.yml
+      confirm:
+        title: 删除当前空目录？
+        message: 只删除当前空目录。媒体根目录、含文件或子目录的文件夹不会被删除。完成后请返回上一级。
+        button: 确认删除
 
 content:
   - name: posts
-    label: 博客文章
+    label: 文章目录树
     type: collection
     path: _posts
-    subfolders: false
+    subfolders: true
     create:
       label: 写新文章
     filename:
@@ -18,8 +26,11 @@ content:
     operations:
       rename: false
     view:
+      layout: tree
+      foldersFirst: true
+      checkChildren: true
       primary: title
-      fields: [title, date, folder, category]
+      fields: [title, date, edit_count, category]
       search: [title, category]
     fields:
       - name: title
@@ -27,18 +38,33 @@ content:
         type: string
         required: true
       - name: date
-        label: 发布时间（北京时间）
+        label: 首次发布时间（北京时间）
         type: date
-        required: true
-        description: 新建文章时自动填入北京时间，可以按需修改。
+        readonly: true
+        description: 首次公开保存后自动锁定，以 GitHub 的提交时间为准。
         options:
           time: true
           timezone: Asia/Shanghai
           format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: last_modified_at
+        label: 最近修改时间（北京时间）
+        type: date
+        readonly: true
+        default: ""
+        description: 首次发布后，每次保存出新版本都会自动更新。待同步完成后重新打开文章即可查看。
+        options:
+          time: true
+          timezone: Asia/Shanghai
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: edit_count
+        label: 修改次数
+        type: number
+        readonly: true
+        default: 0
       - name: folder
-        label: 文件夹
+        label: 前台归档
         type: reference
-        description: 从「文件夹」新建后在这里选择。更换文件夹不会改变文章网址。
+        description: 选择访客看到的归档文件夹。后台目录树独立整理文章。
         options:
           collection: folders
           value: '{path}'
@@ -64,7 +90,7 @@ content:
             - { start: '{%', end: '%}' }
 
   - name: folders
-    label: 文件夹
+    label: 前台归档
     type: collection
     path: _folders
     subfolders: false
