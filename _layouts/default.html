@@ -39,15 +39,20 @@
       <article class="reading about"><h1 translate="no">{{ page.title | escape }}</h1>{{ content }}</article>
     {% elsif page.section == 'folder' %}
       {% assign folder_posts = site.posts | where: "folder", page.relative_path %}
-      <section class="archive">
+      <section class="archive folder-reader">
         <a class="back" href="{{ '/archive/' | relative_url }}">← 全部归档</a>
         <header class="section-top"><h1>{{ page.title | escape }}</h1><span class="count">{{ folder_posts.size }} 篇</span></header>
-        <ul class="post-list">
-          {% for item in folder_posts %}
-            <li><a href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><strong>{{ item.title | escape }}</strong><span>{{ item.category | default: item.categories.first | escape }}</span></a></li>
-          {% endfor %}
-        </ul>
-        {% if folder_posts.size == 0 %}<p class="empty">暂无文章</p>{% endif %}
+        <div class="shelf">
+          <div>
+            <ul class="post-list">
+              {% for item in folder_posts %}
+                <li><a href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%Y.%m.%d" }}</time><strong>{{ item.title | escape }}</strong><span>{{ item.category | default: item.categories.first | escape }}</span></a></li>
+              {% endfor %}
+            </ul>
+            {% if folder_posts.size == 0 %}<p class="empty">暂无文章</p>{% endif %}
+          </div>
+          {% include book.html %}
+        </div>
       </section>
     {% else %}
       {% assign parent_folder = site.folders | where: "relative_path", page.folder | first %}
