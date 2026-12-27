@@ -54,7 +54,19 @@
       <article class="reading">
         {% if page.folder and parent_folder %}<a class="back" href="{{ parent_folder.url | relative_url }}">← {{ parent_folder.title | escape }}</a>{% endif %}
         <header>
-          {% if page.date %}<div class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% if page.category or page.categories.first %}<span>{{ page.category | default: page.categories.first | escape }}</span>{% endif %}</div>{% endif %}
+          {% if page.date %}
+            {% assign edits = page.edit_count | default: 0 | plus: 0 %}
+            <div class="meta" style="flex-wrap:wrap;row-gap:4px">
+              <time datetime="{{ page.date | date_to_xmlschema }}">首次发布 {{ page.date | date: "%Y.%m.%d %H:%M" }}</time>
+              {% if page.category or page.categories.first %}<span>{{ page.category | default: page.categories.first | escape }}</span>{% endif %}
+            </div>
+            <div class="meta" style="flex-wrap:wrap;row-gap:4px;margin-top:5px">
+              {% if edits > 0 and page.last_modified_at %}
+                <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">最近修改 {{ page.last_modified_at | date: "%Y.%m.%d %H:%M" }}</time>
+              {% endif %}
+              <span>修改 {{ edits }} 次</span>
+            </div>
+          {% endif %}
           <h1>{{ page.title | escape }}</h1>
         </header>
         <div class="prose">{{ content }}</div>
