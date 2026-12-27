@@ -7,6 +7,10 @@
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <script defer src="{{ '/fresh.js' | relative_url }}"
+          data-build="{{ site.time | date: '%s' }}"
+          data-version="{{ '/site-version.json' | relative_url }}"
+          {% if page.section == 'home' or page.section == 'archive' or page.section == 'folder' %}data-live="yes"{% endif %}></script>
   <script>
     try {
       const mode = localStorage.getItem('cy-theme');
