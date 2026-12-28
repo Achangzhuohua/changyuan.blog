@@ -141,12 +141,14 @@
       position = undefined;
     }
 
+    const masthead = document.querySelector('body > .top');
     function update() {
       frame = 0;
+      const visibleTop = masthead?.getBoundingClientRect().height || 0;
       const start = article.getBoundingClientRect().top;
       const end = prose.getBoundingClientRect().bottom;
-      const distance = end - start - window.innerHeight;
-      const ratio = distance > 0 ? Math.max(0, Math.min(1, -start / distance)) : Number(end <= window.innerHeight);
+      const distance = end - start - window.innerHeight + visibleTop;
+      const ratio = distance > 0 ? Math.max(0, Math.min(1, (visibleTop - start) / distance)) : Number(end <= window.innerHeight);
       const percent = Math.round(ratio * 100);
       if (lastPercent !== percent) {
         bar.style.transform = `scaleX(${ratio})`;
@@ -158,7 +160,7 @@
       let currentTop;
       for (const entry of entries) {
         const top = entry.heading.getBoundingClientRect().top;
-        if (top > 60) break;
+        if (top > visibleTop + 60) break;
         current = entry;
         currentTop = top;
       }

@@ -23,11 +23,82 @@
   const viewer = document.querySelector('[data-scenery-viewer]');
 
   let image = initialImage;
+  let shown = photos[0];
   let displayedIndex = photos.length ? 0 : -1;
   let requestedIndex = 0;
   let requestId = 0;
   let suppressClickUntil = 0;
   let lightbox = null;
+  const records = new Map();
+  let upgrading = null;
+
+  // Look up the exact Commons file recorded with this slide, never a new search.
+  async function getJson(url) {
+    const options = { credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' };
+    if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) options.signal = AbortSignal.timeout(7000);
+    const response = await fetch(url, options);
+    if (!response.ok) throw new Error('Metadata unavailable');
+    return response.json();
+  }
+
+  function checkedRecord(photo) {
+    if (records.has(photo.src)) return records.get(photo.src);
+    const request = (async () => {
+      const key = new URL(photo.proof, 'https://changyuan.blog/').searchParams.get('photo');
+      if (!/^p[0-9]{2,12}$/.test(key)) throw new Error('Invalid photo ID');
+      const record = await getJson('/scenery/licenses/' + key + '.json');
+      const url = new URL(record.original_file);
+      if (record.permanent_link !== photo.source || record.used_image_url !== photo.src ||
+          url.origin !== 'https://upload.wikimedia.org' || url.username || url.password ||
+          !/^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/.+\.jpe?g$/i.test(url.pathname)) {
+        throw new Error('Mismatched photo record');
+      }
+      return record;
+    })();
+    records.set(photo.src, request);
+    request.catch(() => records.delete(photo.src));
+    return request;
+  }
+
+  async function improvePhoto(zoomed = false) {
+    const current = image, photo = shown;
+    if (!photo || !current.naturalWidth || current.hidden || current.dataset.hd ||
+        upgrading === current || typeof window === 'undefined') return;
+    const pixels = current.clientWidth * (window.devicePixelRatio || 1);
+    if (!zoomed && (!(pixels >= 1600) || window.navigator?.connection?.saveData)) return;
+    upgrading = current;
+    try {
+      const record = await checkedRecord(photo);
+      if (image !== current || !Number.isSafeInteger(record.page_id)) return;
+      const api = new URL('https://commons.wikimedia.org/w/api.php');
+      api.search = new URLSearchParams({
+        action:'query', format:'json', formatversion:'2', origin:'*', prop:'info|imageinfo',
+        pageids:record.page_id, iiprop:'sha1|mime|size|url', iiurlwidth:'3840'
+      });
+      const page = (await getJson(api.href)).query?.pages?.[0];
+      const info = page?.imageinfo?.[0];
+      if (image !== current || !info || page.lastrevid !== record.page_revision ||
+          info.sha1 !== record.original_sha1 || info.mime !== 'image/jpeg' ||
+          info.width <= current.naturalWidth) return;
+      const useOriginal = info.width <= 3840;
+      if (useOriginal && info.size > 9000000) return;
+      const url = new URL(useOriginal ? record.original_file : info.thumburl);
+      if (!['https://thumb.wikimedia.org','https://upload.wikimedia.org'].includes(url.origin) ||
+          url.username || url.password || !url.pathname.startsWith('/wikipedia/commons/')) return;
+      const high = await loadPhoto({src:url.href,name:photo.name});
+      if (image !== current || high.naturalWidth <= current.naturalWidth ||
+          Math.abs(high.naturalHeight - high.naturalWidth * current.naturalHeight / current.naturalWidth) > 3) return;
+      high.dataset.hd = 'true';
+      high.classList.remove('scenery-reveal');
+      current.replaceWith(high);
+      image = high;
+      if (viewer?.open) lightbox.sharpen(high.src);
+    } catch {
+      // Network, licence, and decode failures leave the standard slide untouched.
+    } finally {
+      if (upgrading === current) upgrading = null;
+    }
+  }
 
   function waitForImage(picture, src) {
     return new Promise((resolve, reject) => {
@@ -71,6 +142,7 @@
     const keepControls = !viewer?.open && controls?.getBoundingClientRect?.();
     image.replaceWith(next);
     image = next;
+    shown = photo;
     displayedIndex = index;
     if (opener) {
       opener.hidden = false;
@@ -99,6 +171,7 @@
         : `${photo.date}，${photo.name}，第 ${index + 1} 张，共 ${photos.length} 张`;
     }
     if (viewer?.open) lightbox.refresh();
+    improvePhoto();
     // Keep the paging controls under the pointer when image ratios change.
     if (keepControls?.height > 0 && keepControls.top >= 0 && keepControls.bottom <= window.innerHeight) {
       const delta = controls.getBoundingClientRect().top - keepControls.top;
@@ -143,7 +216,8 @@
     lightbox = makeViewer();
     expand.hidden = false;
   }
-  waitForImage(initialImage).catch(recoverInitialImage);
+  waitForImage(initialImage).then(() => improvePhoto(), recoverInitialImage);
+  if (typeof window !== 'undefined') window.addEventListener('resize', () => improvePhoto());
   if (!controls) return;
 
   const newer = controls.querySelector('[data-scenery-direction="-1"]');
@@ -242,6 +316,7 @@
       const u = (stage.scrollLeft + x - left) / scale;
       const v = (stage.scrollTop + y - top) / scale;
       scale = Math.max(1, Math.min(4, value));
+      if (scale > 1) improvePhoto(true);
       stage.classList.toggle('is-zoomed', scale > 1);
       picture.style.width = scale === 1 ? '' : w * fit * scale + 'px';
       picture.style.height = scale === 1 ? '' : h * fit * scale + 'px';
@@ -249,23 +324,14 @@
       stage.scrollTop = scale === 1 ? 0 : v * scale - y;
       buttons();
     }
-    // The full-resolution Commons file is only fetched on explicit navigation.
     async function originalLink() {
       const id = ++sourceId;
       full.hidden = true;
       full.removeAttribute('href');
       try {
-        const key = new URL(proof.href).searchParams.get('photo');
-        if (!/^p[0-9]{2,12}$/.test(key)) return;
-        const r = await fetch('/scenery/licenses/' + key + '.json', {credentials:'omit',redirect:'error'});
-        if (!r.ok || id !== sourceId) return;
-        const record = await r.json();
-        const url = new URL(record.original_file);
-        if (id !== sourceId || record.permanent_link !== source.href ||
-            record.used_image_url !== image.getAttribute('src') ||
-            url.origin !== 'https://upload.wikimedia.org' || url.username || url.password ||
-            !/^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/.+\.jpe?g$/i.test(url.pathname)) return;
-        full.href = url.href;
+        const record = await checkedRecord(shown);
+        if (id !== sourceId || !viewer.open) return;
+        full.href = record.original_file;
         full.hidden = false;
       } catch { /* The displayed photo can still be enlarged without metadata. */ }
     }
@@ -340,6 +406,6 @@
       picture.removeAttribute('src');
       trigger?.focus({preventScroll:true});
     });
-    return {refresh, buttons, message};
+    return {refresh, buttons, message, sharpen: src => { picture.src = src; }};
   }
 })();

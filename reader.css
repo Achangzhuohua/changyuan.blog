@@ -4,7 +4,7 @@
 
 .reader-progress {
   position: fixed;
-  z-index: 1;
+  z-index: 6;
   inset: 0 0 auto;
   height: 3px;
   pointer-events: none;
@@ -116,8 +116,8 @@
 
   .reader-outline {
     position: sticky;
-    top: 24px;
-    max-height: calc(100vh - 48px);
+    top: calc(var(--masthead-space, 0px) + 24px);
+    max-height: calc(100vh - var(--masthead-space, 0px) - 48px);
     margin: 0;
     padding: 0 0 0 13px;
     border: 0;

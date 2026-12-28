@@ -112,3 +112,31 @@ body:has(#knowledge-graph){--ink:var(--text);--paper:var(--surface);--line:var(-
   .article-tools button{padding:6px 7px}
 }
 @media print{.focus-bar,.desk,.peek,.article-tools,.folder-tools,.reader-progress{display:none!important}}
+/* Keep the site's shared navigation visible without covering anchored sections. */
+@media screen {
+  :root { --masthead-space: 72px; scroll-padding-top: var(--masthead-space); }
+  :root:has(body.focus-mode) { --masthead-space: 0px; }
+  body > .top.shell {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    width: 100%;
+    padding: 16px max(56px, (100% - 1200px) / 2);
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  body > .skip { z-index: 7; }
+}
+@media screen and (max-width: 900px) {
+  body > .top.shell { padding-inline: 36px; }
+}
+@media screen and (max-width: 840px) {
+  :root { --masthead-space: 104px; }
+  body > .top.shell { padding-block: 10px; }
+}
+@media screen and (max-width: 680px) {
+  body > .top.shell { padding-inline: 22px; }
+}
+@media screen and (max-width: 420px) {
+  body > .top.shell { padding-inline: 16px; }
+}
