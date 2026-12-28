@@ -11,6 +11,10 @@
   text-shadow: 0 1px 5px #08253190;
 }
 .top a[aria-current] { color: var(--ink); }
+.top .brand img {
+  color-scheme: dark;
+  filter: drop-shadow(0 1px 3px #071b3066);
+}
 .top :focus-visible { outline-color: #ffe2c2; }
 
 .profile-cover {
