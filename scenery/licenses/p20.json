@@ -1,0 +1,32 @@
+{
+  "title": "File:VermillionLakes2001-09-28.jpg",
+  "name": "朱砂湖",
+  "author": "Fairsing",
+  "license": "Public domain",
+  "statement": "I, the copyright holder of this work, release this work into the public domain. This applies worldwide. In some countries this may not be legally possible; if so: I grant anyone the right to use this work for any purpose, without any conditions, unless such conditions are required by law.",
+  "retrieved_utc": "2026-12-28T16:00:05Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:VermillionLakes2001-09-28.jpg",
+  "page_id": 710888,
+  "page_revision": 1111889466,
+  "revision_utc": "2025-11-09T12:55:12Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1111889466",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/6/64/VermillionLakes2001-09-28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "93069b5dc096c5474d81478ce01200c7cbeb1e1a",
+  "file_version_utc": "2006-04-17T00:47:26Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/VermillionLakes2001-09-28.jpg/1920px-VermillionLakes2001-09-28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "15dc92f47f591d770fe111280a9f3de231ce4664745f92c1bf33f104d5ce681f",
+  "used_image_width": 1920,
+  "used_image_height": 1312,
+  "license_fields": {
+    "Artist": "Fairsing",
+    "License": "pd",
+    "LicenseShortName": "Public domain",
+    "LicenseUrl": "",
+    "Copyrighted": "False",
+    "UsageTerms": "Public domain",
+    "Restrictions": ""
+  },
+  "description_sha256": "acbeaca078d92e9cfddece43a1f07951b6cc7f03e5cf76cf51aaac38c87f8ed2",
+  "rendered_page_sha256": "7dcd914dd2461ebd679c050cc428e31a8aa93216fb398dc2b46f59b9a54d7af1",
+  "image_in_repository": "scenery/p20.jpg"
+}

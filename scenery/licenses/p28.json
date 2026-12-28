@@ -1,0 +1,38 @@
+{
+  "title": "File:Doubtful Sound - Patea - DoubtfulSound9080.jpg",
+  "name": "神奇峡湾",
+  "author": "lumoplank",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:27Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg",
+  "page_id": 196023984,
+  "page_revision": 1281834175,
+  "revision_utc": "2026-09-30T09:55:20Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1281834175",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/5/52/Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "a6c890629f2d567c2c2fa573466c6f18e9017a18",
+  "file_version_utc": "2026-07-22T16:05:28Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg/1920px-Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "fef248c25aa8df1fd7afec85c8fa76570664f113c1200c4d30620ef5bad16a5d",
+  "used_image_width": 1920,
+  "used_image_height": 1280,
+  "license_fields": {
+    "Artist": "lumoplank",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "a8ef6d3544cae4513226ba51574a4c314a513388b31a08272e412e371b3ef341",
+  "rendered_page_sha256": "b19494c25813325027a6701406823841a1c52568307b3c9104da568457a35b34",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p28.jpg"
+}

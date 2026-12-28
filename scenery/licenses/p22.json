@@ -1,0 +1,38 @@
+{
+  "title": "File:Aoraki Mount Cook. New Zealand. (15492655292).jpg",
+  "name": "库克山",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:24Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Aoraki_Mount_Cook._New_Zealand._(15492655292).jpg",
+  "page_id": 70556012,
+  "page_revision": 902395984,
+  "revision_utc": "2024-07-23T08:23:24Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=902395984",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Aoraki_Mount_Cook._New_Zealand._%2815492655292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "9c1635d20669f60876baeff5aa0f4c6b4b0d2463",
+  "file_version_utc": "2018-07-04T15:45:35Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aoraki_Mount_Cook._New_Zealand._%2815492655292%29.jpg/1920px-Aoraki_Mount_Cook._New_Zealand._%2815492655292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "34db7b4ecc04438e843ce89f4fee3ef8804394d714e8642ce1b87e028d21ed91",
+  "used_image_width": 1920,
+  "used_image_height": 1253,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "973034662cefd52ceac3643d69c789109fec2ca1326d1ba21f045d6f934dae58",
+  "rendered_page_sha256": "de0ef9682a1180efb0938769c9a8b1fad112c27b42e258162080d3e8793cee66",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p22.jpg"
+}

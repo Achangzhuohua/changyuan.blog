@@ -1,0 +1,38 @@
+{
+  "title": "File:Aspen inTahoe during Fall.jpg",
+  "name": "太浩湖秋色",
+  "author": "Lisafern",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:54Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Aspen_inTahoe_during_Fall.jpg",
+  "page_id": 74425483,
+  "page_revision": 991376431,
+  "revision_utc": "2025-02-01T05:26:40Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=991376431",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/0/00/Aspen_inTahoe_during_Fall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "6fa96638ec6317070e2abe56487ff738168977a7",
+  "file_version_utc": "2018-11-16T01:23:56Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Aspen_inTahoe_during_Fall.jpg/1920px-Aspen_inTahoe_during_Fall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "51a403bae940fd62666236f92e4ccfa8cda233a276a851551d9c5c11fbc1a6c6",
+  "used_image_width": 1920,
+  "used_image_height": 801,
+  "license_fields": {
+    "Artist": "Lisafern",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "16efd5249efac1cf0982698e3f611a0a435c3441ca35d50c1f293a8d7544c113",
+  "rendered_page_sha256": "aaaafd3e9b4fb495bec8b572fe99bd3cbd758c5d3fb4b02e79c0b590489050bd",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p23.jpg"
+}

@@ -1,0 +1,38 @@
+{
+  "title": "File:Cecil Peak. Lake Wakatipu NZ (10435899416).jpg",
+  "name": "瓦卡蒂普湖与塞西尔峰",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:54Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Cecil_Peak._Lake_Wakatipu_NZ_(10435899416).jpg",
+  "page_id": 103439043,
+  "page_revision": 918935080,
+  "revision_utc": "2024-09-03T09:48:29Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=918935080",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/9/95/Cecil_Peak._Lake_Wakatipu_NZ_%2810435899416%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "b1d814e7e1e8778ecc4071de256018a48c300144",
+  "file_version_utc": "2021-04-11T08:03:07Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Cecil_Peak._Lake_Wakatipu_NZ_%2810435899416%29.jpg/1920px-Cecil_Peak._Lake_Wakatipu_NZ_%2810435899416%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "7ccc799120e4d5908ec3175f998b2f8e345d7b0b21ca68441ecba30c2c970904",
+  "used_image_width": 1920,
+  "used_image_height": 963,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "e6e87cc8220b5c659f61ff82b5f570759739d03e826b641a605a4d2e30d50eca",
+  "rendered_page_sha256": "d33fbe9ae7734cc1e16545de6be8e5cf2ad889b4aed0492b1f6e9b73bc4a0c89",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p16.jpg"
+}

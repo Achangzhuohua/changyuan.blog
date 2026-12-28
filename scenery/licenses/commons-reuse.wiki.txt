@@ -1,0 +1,172 @@
+{{shortcut|COM:REUSE}}
+<languages/>
+<!--
+:''This guideline is descriptive rather than prescriptive. It is intended to cut the load in the OTRS and press contacts' personal mailboxes.''
+-->
+{{tmbox
+| type  = notice
+| image = [[File:Adwaita scanner.svg|40px]]
+| text  = <translate><!--T:1--> This page is intended for those who wish to reuse material (text and/or graphics) from '''Wikimedia Commons''' — on their own website, in print, or otherwise.</translate>
+}}
+<translate>
+<!--T:2-->
+{{nutshell|All images on Commons should be reusable '''but'''&hellip;|&hellip;each may have different requirements for crediting a photographer, linking a license, etc.}}
+
+<!--T:3-->
+The Wikimedia Foundation ''owns almost none of the content on Wikimedia sites''—the content is owned, instead, by the ''individual creators'' of it. However, almost all content hosted on Wikimedia Commons may be [[<tvar name=freedomdefined>:Freedomdefined:</tvar>|freely reused]] '''subject to certain restrictions''' (in many cases). '''''You do not need to obtain a specific statement of permission from the licensor(s) of the content unless you wish to use the work under different terms than the license states.'''''
+</translate>
+* <translate><!--T:4--> Content under [[w:Open content|open content]] licenses may be reused without any need to contact the licensor(s), but just keep in mind that:</translate>
+** <translate><!--T:5--> some licenses require that the '''original creator be attributed''';</translate>
+** <translate><!--T:6--> some licenses require that the '''specific license be identified''' when reusing (including, in some cases, stating or linking to the terms of the license); and</translate>
+** <translate><!--T:7--> some licenses require that '''if you modify the work, your modifications must also be similarly freely licensed'''.</translate>
+* <translate><!--T:8--> Content in the {{Wp-Public domain|public domain}} may not have a strict legal requirement of attribution (depending on the jurisdiction of content reuse), but attribution is recommended to give correct provenance.</translate>
+
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #A8A8A8; padding-left: 1em;">
+<translate>
+<!--T:9-->
+While the copyright and licensing information supplied for each image is believed to be accurate, '''the Wikimedia Foundation does not provide any warranty regarding the copyright status or correctness of licensing terms'''. If you decide to reuse files from Commons, you should verify the copyright status of each image just as you would when obtaining images from other sources.
+
+<!--T:10-->
+'''{{pg|Commons:Non-copyright restrictions|Other restrictions}} may apply.''' These may include {{Wp-Trademark|trademarks}}, {{Wp-Patent|patents}}, {{pg|Commons:Personality rights|personality rights}}, {{Wp-Moral rights}}, [[w:privacy rights|privacy rights]], or any of the many other legal causes which are independent of copyright and vary greatly by jurisdiction.
+</translate>
+</div>
+
+<translate>
+== How to comply with a file's license requirements == <!--T:11-->
+
+<!--T:12-->
+Clicking on an image or media file on Wikimedia Commons<tvar name=ref><ref name=fairuse /></tvar> will take you to the information page for that file. This will list information supplied by the uploader, including the copyright status, the copyright owner, and the license conditions.
+
+<!--T:13-->
+Except for materials believed to be in the public domain, a link to the full text of the license(s) is included on the file description page. Some licenses also have a summary available. Please read the full licenses for legal details. ''Neither the Wikimedia Foundation nor the creators of material on Wikimedia sites provide legal advice.'' If you need information about how a license applies to your particular situation, you should contact a suitable legal professional in your jurisdiction.
+
+<!--T:14-->
+'''To reuse a Wikimedia Commons file:'''
+</translate><div style="border-left-width: 5px; border-left-style: solid; border-color: #d1d1e0; padding-left: 1em;">
+<translate><!--T:15--> <tvar name=num1>[[File:1 green.svg|16px|alt=1]]</tvar> '''Confirm that the file is available under license terms that suit you.''' For example, if the license requires {{pg|Commons:Derivative works#WHAT|derivative works}} to carry the same license (Creative Commons licenses call this "ShareAlike"), that may not suit you.</translate>
+* <translate><!--T:16--> If the file is available under multiple licenses, you can use any of them. If none of the licenses suits you, you can try to contact the creator and negotiate a special arrangement. Otherwise, you'll have to use a different file.</translate>
+* <translate><!--T:17--> Verify licensing and facts. While the copyright and licensing information supplied for each image is believed to be accurate, the Wikimedia Foundation ''does not provide any warranty regarding the copyright status'' or correctness of licensing terms. If you decide to reuse files from Commons, you should verify the copyright status of each image just as you would when obtaining images from other sources.</translate>
+**<translate><!--T:18--> Note: it is common for publishers to take public domain works and republish them under their own copyright. This may be legal, but it does not affect the public domain status of the original work. If you tag the work with its origin (where you got it and where it came from originally) and the name of the creator, this can help us if a dispute with such a publisher arises later.</translate>
+</div>
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #d1d1e0; padding-left: 1em;">
+<translate><!--T:19--> <tvar name=num2>[[File:2 green.svg|16px|alt=2]]</tvar> '''Consider non-copyright restrictions''': in some countries non-copyright restrictions ([[w:Inalienable rights|inalienable]] {{Wp-Moral rights}} and other restrictions) may apply to the file for some uses. For example, commercial use of images of people may require the explicit agreement of the subject, and not just the agreement of the image creator (see {{pg|Commons:Photographs of identifiable people#Country specific}} and {{pg|Commons:Personality rights|Commons on personality rights}}).</translate>
+</div>
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #d1d1e0; padding-left: 1em;">
+<translate><!--T:20--> <tvar name=num3>[[File:3 green.svg|16px|alt=3]]</tvar> '''Use it''': Download or hotlink the file, and use it. (See {{pg|Commons:Reusing content outside Wikimedia/technical}}.)</translate>
+</div>
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #d1d1e0; padding-left: 1em;">
+<translate><!--T:21--> <tvar name=num4>[[File:4 green.svg|16px|alt=4]]</tvar> '''Attribution''': If attribution is required, provide attribution.</translate>
+*<translate><!--T:22--> If the copyright holder (usually the content creator<tvar name=ref><ref name=owner /></tvar>) has specified how, be sure to follow this. If the copyright holder has not specified how to attribute, but the license requires attribution, see {{pg|Commons:Credit line}} for a guide on how to do it.</translate>
+*<translate><!--T:23--> Note: The person who uploaded the work to Wikimedia Commons may be the original content creator '''or they may not''' (they may have uploaded free content from elsewhere). In either case, the original content creator is typically listed in the file summary section as author. If the uploader is not the content creator, it is the content creator who must be credited, not the uploader.</translate>
+</div>
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #d1d1e0; padding-left: 1em;">
+<translate><!--T:24--> <tvar name=num5>[[File:5 green.svg|16px|alt=5]]</tvar> '''Specify license details''': If the license requires you to link to or provide a copy of the license, do this.</translate>
+</div>
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #d1d1e0; padding-left: 1em;">
+<translate><!--T:25--> <tvar name=num6>[[File:6 green.svg|16px|alt=6]]</tvar> '''Licensing derivatives''': If you are creating a substantially new work using the file ("{{pg|Commons:Derivative works#WHAT|derivative work}}") and the file's license requires you to license derivatives in a certain way, be sure you comply with this.</translate>
+</div>
+
+<translate>
+=== Requirements of frequently-used licenses === <!--T:26-->
+
+<!--T:27-->
+Except for materials believed to be in the public domain, a link to the full text of the license(s) is included on the file description page. Some licenses also have a summary available. Please read the full licenses for legal details. ''Neither the Wikimedia Foundation nor the creators of material on Wikimedia sites provide legal advice.'' If you need information about how a license applies to your particular situation, you should contact a suitable legal professional in your jurisdiction.
+</translate>
+
+;[[File:Icon Text.svg|20px]] <translate><!--T:28--> Text</translate>
+:<translate><!--T:29--> The text on Wikimedia Commons is owned by the original writer and licensed under the [[w:Wikipedia:Text of the Creative Commons Attribution-ShareAlike 4.0 International License|Creative Commons Attribution-ShareAlike 4.0 license]] and the {{pg|Commons:GNU Free Documentation License|GNU Free Documentation License}}.<ref>As individuals retain the copyright to their own work, they may offer their contributions under other licenses or release them into the public domain. This is rarely the case for text on Commons.</ref></translate>
+;[[File:Crystal 128 kview.png|20px]] <translate><!--T:30--> Images and other media</translate>
+:<translate><!--T:31--> Almost all images and other media on Wikimedia Commons are under some kind of free license (usually CC BY, CC BY-SA, or GFDL; see {{pg|Commons:Licensing}}) or in the public domain. Each media file has its licensing specified on its file description page.</translate>
+
+[[File:Pictogram voting info.svg|15px|link=]] <translate><!--T:33--> {{pg|Commons:Reusing content outside Wikimedia/licenses}} provides some guidance on the requirements of the frequently-used licenses such as CC BY, CC BY-SA, GFDL and GPL/LGPL.</translate>
+
+<translate>
+== How to use a file == <!--T:34-->
+
+<!--T:35-->
+Once you've determined how to comply with a file's licensing requirements, you can access the file for use, by either downloading the file, or by linking to it directly.
+
+=== Downloading === <!--T:36-->
+</translate>
+<section begin=basic />
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #194d19; padding-left: 1em;">
+<translate><!--T:37--> '''Basic method:''' On each image's file description page, there is a link to the <code>full resolution</code> version.</translate> <translate><!--T:58--> Right-click this link and choose "Save as..." to download the full resolution file.</translate> <translate><!--T:59--> (If you use an [[w:Apple Inc.|Apple]] computer, hold down the "control" key while clicking the link with the mouse, then choose "Save as....")</translate>
+</div>
+<section end=basic/><section begin=instant />
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #b3b3b3; padding-left: 1em;">
+<translate>
+<!--T:38-->
+'''Hotlinking or InstantCommons:'''</translate> <translate><!--T:60--> It is possible to use files directly on Commons within another website, by setting up a MediaWiki wiki with [[<tvar name=ic>:mw:Special:MyLanguage/InstantCommons</tvar>|InstantCommons]], so that Commons files can be used as easily as they can on Wikipedia.</translate> <translate><!--T:61--> Directly using a Commons file via embedding its URL ("hotlinking") is also possible, but is not recommended.</translate> <translate><!--T:62--> See {{pg|Commons:Reusing content outside Wikimedia/technical}}.</translate> <translate><!--T:63--> Additionally you should always check if the needs of the license used by the file are fulfilled if you use a file from Commons, since e.g. the CC BY-SA 3.0 license requires that you attribute the author and licensor of a work in "reasonable to the medium or means" <span class="plainlinks"><small>([[<tvar name=url>:CreativeCommons:by-sa/3.0/legalcode</tvar>|''license'']])</small></span>.</translate>
+</div>
+<section end=instant/>
+
+<translate>
+=== Reuse assistance tools === <!--T:39-->
+</translate>
+<section begin=retools />
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #b3b3b3; padding-left: 1em;">
+[[File:Wikimedia Commons - Stockphoto gadget.png|thumb|right]]
+<translate>
+<!--T:40-->
+A tool is available to help you reuse files outside Wikimedia Commons, including downloading and creating attribution statements (credit lines).</translate> <translate><!--T:64--> The tool requires</translate>
+* <translate><!--T:65--> a browser other than Internet Explorer (eg Firefox, Chrome, Opera)</translate>
+* <translate><!--T:66--> JavaScript enabled</translate>
+* <translate><!--T:67--> If you're logged in, Vector or Monobook skin enabled in your [[<tvar name=prefs>Special:Preferences#mw-prefsection-rendering</tvar>|Wikimedia Commons user preferences]].</translate> <translate><!--T:68--> (Vector is the standard skin – if you've not changed this, your skin is Vector.)</translate> 
+
+<translate><!--T:41-->
+The tool creates buttons above an image (if you're logged in), or to the top right (if not). For details see {{pg|Help:Gadget-Stockphoto}}.
+</translate>
+</div>
+<div style="border-left-width: 5px; border-left-style: solid; border-color: #194d19; padding-left: 1em;">
+'''<translate><!--T:42--> Attribution Generator</translate>'''
+
+<translate><!--T:43--> The [<tvar name=url>https://lizenzhinweisgenerator.de/?lang={{PAGELANGUAGE}}</tvar> Attribution Generator]  makes it easy to reuse images that have been released under Creative Commons licenses on Wikipedia and Wikimedia Commons.</translate> <translate><!--T:69--> It is designed to help comply with these license conditions and simplify the re-use of freely licensed images.</translate>
+</div>
+<section end=retools/>
+
+<translate>
+== Contacting the uploader or content creator == <!--T:44-->
+
+<!--T:45-->
+If you wish to use content under terms other than the license stated, or to absolutely verify copyright status if you feel you need to, the person who put it onto a Wikimedia server may be able to assist. The uploader is named on the "file history" portion of the file description page.
+
+<!--T:46-->
+In some cases, you may be able to contact the uploader to find out more about an image's copyright status or for information on the original creator. The original creator of the image ''may'' be willing to grant additional permissions and may have access to higher resolution images than those present on the Wikimedia servers.
+
+<!--T:47-->
+The Wikimedia Foundation generally ''cannot'' assist in locating users who have contributed material. You can try to contact contributors yourself in a number of ways:
+</translate>
+# <translate><!--T:48--> Some have contact information, such as a name and address or phone number, on their user page.</translate>
+# <translate><!--T:49--> If you're logged in: Some can be contacted by email by clicking the "{{int:tool-link-emailuser}}" link in the toolbox on their user page.</translate>
+# <translate><!--T:50--> You can leave a message on their talk page by clicking on the "{{int:talk}}" tab at the top of the user page, and then clicking the "{{int:vector-action-addsection}}" tab that appears next to the "{{int:vector-view-edit}}" tab once the discussion page is visible.  Enter your message and click "{{int:publishchanges}}" (Your message will be visible to the public.)</translate>
+# <translate><!--T:51--> When  free content is brought to Commons from elsewhere, a link to the source (e.g. a Flickr page) is often included in the file description on Commons. That source may have additional information for contacting the content creator.</translate>
+
+<translate>
+== Notes == <!--T:52-->
+</translate>
+{{reflist|refs=
+<ref name=fairuse><translate><!--T:53--> Be sure that the content you wish to use is actually hosted on Commons, and not locally on another Wikimedia project (check that the URL says <code>commons.wikimedia.org</code>, and not something else such as <code>en.wikipedia.org</code>). Other projects have other licensing policies, and some permit "{{Wp-Fair use}}" of non-free content. Before reusing such non-free content yourself, you should check that your planned use of the material is consistent with the ''fair use, fair dealing'' or equivalent provisions of locally applicable copyright law or you obtain permission directly from the copyright holder. This is no different from grabbing an image from anywhere else on the web.</translate></ref>
+<ref name=owner><translate><!--T:54--> Absent some explicit transfer of ownership, the original creator is typically the owner of a copyrighted work.</translate> <translate><!--T:70--> In situations where a free license requires attribution, the original content creator should receive credit.</translate>
+* <translate><!--T:71--> '''Text''': the writer of a piece of text will be the person who made the edit putting it in the page; see the "history" tab of the relevant page.</translate>
+* <translate><!--T:72--> '''Images and media''':</translate>
+** <translate><!--T:73--> the uploader of an image or piece of media is the person who placed it on a Wikimedia server.</translate>
+** <translate><!--T:74--> The uploader may be the original content creator '''or they may not''' (they may have uploaded free content here from elsewhere).</translate> <translate><!--T:75--> In either case, the original content creator is typically listed in the file summary section as author.</translate></ref>
+}}
+
+<translate>
+== See also == <!--T:55-->
+</translate>
+* <translate><!--T:56--> {{pg|Commons:Reuse of PD-Art photographs}} (essay)</translate>
+* {{pg|Commons:Copyright tags}}
+* {{pg|Commons:Enforcing license terms}}
+* {{pg|Commons:Reusing content outside Wikimedia/technical}}
+* {{pg|Commons:General disclaimer}}
+
+<translate>
+== Help == <!--T:57-->
+</translate>
+{{Help pages footer}}
+{{Commons policies and guidelines}}
+
+[[Category:Commons help{{#translation:}}]]
+[[Category:Commons licensing help{{#if:{{#translation:}}|/Translations}}]]

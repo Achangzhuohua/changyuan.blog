@@ -1,0 +1,38 @@
+{
+  "title": "File:Grand Teton National Park Mountains.jpg",
+  "name": "大提顿国家公园",
+  "author": "The People's Internet",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:59Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Grand_Teton_National_Park_Mountains.jpg",
+  "page_id": 153514244,
+  "page_revision": 972628212,
+  "revision_utc": "2024-12-19T19:27:39Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=972628212",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/9/92/Grand_Teton_National_Park_Mountains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "53b4af5b85638b171c1b7f33a602597672c488a4",
+  "file_version_utc": "2024-10-03T22:11:23Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Grand_Teton_National_Park_Mountains.jpg/1920px-Grand_Teton_National_Park_Mountains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "694c4c3b78c7521f374a2db371fb4c535a5a72268459575ed1a3cc0fe40b71f7",
+  "used_image_width": 1920,
+  "used_image_height": 1440,
+  "license_fields": {
+    "Artist": "The People's Internet",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "d99204a641d658f4b93213e6b0ac2c50b38948671cd1e821d66ca35665d729cc",
+  "rendered_page_sha256": "a2efd711a7dfff6d6a22943fa4f2cd7c4703022617c35b2921d7ea07fe5ad017",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p18.jpg"
+}

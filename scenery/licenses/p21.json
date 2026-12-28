@@ -1,0 +1,38 @@
+{
+  "title": "File:Fiordland National Park NZ FZ200 (14303138684).jpg",
+  "name": "峡湾国家公园",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:16Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Fiordland_National_Park_NZ_FZ200_(14303138684).jpg",
+  "page_id": 70556301,
+  "page_revision": 955437324,
+  "revision_utc": "2024-11-11T05:10:30Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=955437324",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/7/77/Fiordland_National_Park_NZ_FZ200_%2814303138684%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "3bc4797de7dafdc4743755d7f762614c71daa9e6",
+  "file_version_utc": "2018-07-04T15:53:15Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Fiordland_National_Park_NZ_FZ200_%2814303138684%29.jpg/1920px-Fiordland_National_Park_NZ_FZ200_%2814303138684%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "ea4076bf23052279e8d7e979b4e33fd2336b9d020b0b8129d29374c099af86cc",
+  "used_image_width": 1920,
+  "used_image_height": 1242,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "68772c362191f3b22037c4694694e01523fff125390f272e37c745f47f6390e4",
+  "rendered_page_sha256": "be227ce0f70f7ea5f3f10fbd0df4243da81cc43de6c64a51fbab982f30bbcd93",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p21.jpg"
+}

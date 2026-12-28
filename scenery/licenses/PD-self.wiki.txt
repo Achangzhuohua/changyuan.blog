@@ -1,0 +1,21 @@
+{| {{PD-Layout|lang={{int:lang}}}}
+| [[File:PD-icon.svg|64px|link=|Public domain]]
+| {{#if:{{{author|}}}
+ | {{int:Wm-license-pd-author-with-author-text|{{{author|}}}}}<br /><small>{{int:Wm-license-pd-author-not-legally-possible}}</small><br />''{{int:wm-license-pd-author-with-author-any-purpose|{{{author|}}}}}''
+ | {{int:Wm-license-pd-author-self-text}}<br /><small>{{int:Wm-license-pd-author-not-legally-possible}}</small><br />''{{int:wm-license-pd-author-self-any-purpose}}''
+ }}
+|}<includeonly>{{#ifeq:{{NAMESPACE}}|File|{{{category|[[Category:Self-published work|{{PAGENAME}}]][[Category:PD-self|{{PAGENAME}}]]}}}
+{{SDC_statement_has_value
+ |property             = P275
+ |value                = Q98592850
+ |missing_category     = Released into the public domain by the copyright holder missing SDC copyright license
+ |mismatching_category = Released into the public domain by the copyright holder with different SDC copyright license
+}}
+}}</includeonly><noinclude>
+
+{{In category|PD-self}}
+
+{{documentation}}
+
+[[Category:PD license tags|Self]]
+</noinclude>

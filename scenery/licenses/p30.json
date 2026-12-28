@@ -1,0 +1,38 @@
+{
+  "title": "File:Crater Lake (114166705).jpeg",
+  "name": "火山口湖",
+  "author": "Sushant Sakhalkar",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:56Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Crater_Lake_(114166705).jpeg",
+  "page_id": 87810107,
+  "page_revision": 1069917166,
+  "revision_utc": "2025-08-11T03:10:10Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1069917166",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/4/46/Crater_Lake_%28114166705%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "763f800aac24e54d17e55540852f372f59b8ac0b",
+  "file_version_utc": "2020-03-08T03:20:41Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Crater_Lake_%28114166705%29.jpeg/1920px-Crater_Lake_%28114166705%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "86f5900d2cebef2b651f3003c0e15107c1f903e6706f3f4448bb1e79c61fecee",
+  "used_image_width": 1920,
+  "used_image_height": 1280,
+  "license_fields": {
+    "Artist": "Sushant Sakhalkar",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "beb1ff1d3c38655164c3a33b8d1d0b3a063e6dc3877d74042ce464d1558c14a0",
+  "rendered_page_sha256": "5fae92519d8c2f203bfe1e3f755cac4f1fc6fcc0e429e10db6e268f923d4624e",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p30.jpg"
+}

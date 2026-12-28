@@ -1,0 +1,38 @@
+{
+  "title": "File:Fog Valley (19489500310).jpg",
+  "name": "纪念碑谷",
+  "author": "Romain Guy",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:40Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Fog_Valley_(19489500310).jpg",
+  "page_id": 112854724,
+  "page_revision": 1252213818,
+  "revision_utc": "2026-07-26T07:16:29Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1252213818",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Fog_Valley_%2819489500310%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "ee840a8d9c8e922da82da7562d58a88e5696bc70",
+  "file_version_utc": "2021-11-27T08:44:50Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Fog_Valley_%2819489500310%29.jpg/1920px-Fog_Valley_%2819489500310%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "08d96280268af712f2efbc5fc1ed72107205ea49e6b97f8a6225d5a1e810d701",
+  "used_image_width": 1920,
+  "used_image_height": 1080,
+  "license_fields": {
+    "Artist": "Romain Guy from San Francisco, USA",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "7d80680526148589ee127620d01e835b992aebce3e3b2b2c2f290c6e5d185993",
+  "rendered_page_sha256": "4a8fffc168672e7b2e83f1ca8f345798a6d065c31a0d1b62d9d816cdb6633984",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p32.jpg"
+}

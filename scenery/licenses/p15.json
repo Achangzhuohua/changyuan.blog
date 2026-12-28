@@ -1,0 +1,38 @@
+{
+  "title": "File:Glen Canyon National Recreation Area (8096254504).jpg",
+  "name": "格伦峡谷",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:07Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Glen_Canyon_National_Recreation_Area_(8096254504).jpg",
+  "page_id": 70713759,
+  "page_revision": 1274153731,
+  "revision_utc": "2026-09-09T01:16:54Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1274153731",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/6/68/Glen_Canyon_National_Recreation_Area_%288096254504%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "f1303917849e5865eecff9743259b8b17989ae27",
+  "file_version_utc": "2018-07-10T09:35:14Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Glen_Canyon_National_Recreation_Area_%288096254504%29.jpg/1920px-Glen_Canyon_National_Recreation_Area_%288096254504%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "9b4517c11fbea7dec34307a66362fce2d304a4de31ef1dbeb2da7d0c841a3f1f",
+  "used_image_width": 1920,
+  "used_image_height": 1193,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "7830886a6a8872973f0474aec5cccaf7c21459cc221dcd0ecb51e47586da54ee",
+  "rendered_page_sha256": "4e92e530ce4343f7340ac5d24b63cdb317f8fba7371de0050945114449469c15",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p15.jpg"
+}

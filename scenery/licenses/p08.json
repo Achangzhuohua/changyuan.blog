@@ -1,0 +1,38 @@
+{
+  "title": "File:Teton Range across sagebrush flats, Grand Teton National Park.jpg",
+  "name": "蒂顿山脉",
+  "author": "Z3lvs",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:45Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Teton_Range_across_sagebrush_flats,_Grand_Teton_National_Park.jpg",
+  "page_id": 201904215,
+  "page_revision": 1300321585,
+  "revision_utc": "2026-11-12T15:53:33Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1300321585",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/1/16/Teton_Range_across_sagebrush_flats%2C_Grand_Teton_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "c8217e013c4e0956308f0e99d51df6a4f9d80dd5",
+  "file_version_utc": "2026-10-17T18:15:26Z",
+  "used_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Teton_Range_across_sagebrush_flats%2C_Grand_Teton_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "used_image_sha256": "ac269a9212cf0b17f99cae5b96ff2dd7548251a8d8854ca305cf3e16830e6159",
+  "used_image_width": 1920,
+  "used_image_height": 1280,
+  "license_fields": {
+    "Artist": "Z3lvs",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "f37587937fc271920cd7acf2f9685ddd750a38b2a5ac5c5302390c426fddc94d",
+  "rendered_page_sha256": "bc7187956a2e77a1f19e63ac1796acaa16c50d24461ed30ba800f43f37243374",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p08.jpg"
+}

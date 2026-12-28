@@ -1,0 +1,38 @@
+{
+  "title": "File:Evening Lake Pukaki.NZ. (10339369126).jpg",
+  "name": "普卡基湖的傍晚",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:47Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Evening_Lake_Pukaki.NZ._(10339369126).jpg",
+  "page_id": 103439118,
+  "page_revision": 1214612852,
+  "revision_utc": "2026-05-15T22:27:15Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1214612852",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Evening_Lake_Pukaki.NZ._%2810339369126%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "dac98d4b2799eaf2c6aaf174c16271d795340190",
+  "file_version_utc": "2021-04-11T08:04:03Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Evening_Lake_Pukaki.NZ._%2810339369126%29.jpg/1920px-Evening_Lake_Pukaki.NZ._%2810339369126%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "9d9e7c143c3227fa5abaa8aec49804641e5bc97d8d238a134908d26bd0c50909",
+  "used_image_width": 1920,
+  "used_image_height": 1188,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "4fcb140409174574ed9540b7eb99ebccf91afb3114cacee12eccc51e15a5c83b",
+  "rendered_page_sha256": "ef2ac57748c4205581891773d62e1f5fc66d0eefe096d31438c3c198af8416d1",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p10.jpg"
+}

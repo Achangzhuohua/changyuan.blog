@@ -1,0 +1,38 @@
+{
+  "title": "File:Autumn Lake Pukaki NZ.jpg",
+  "name": "秋日普卡基湖",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:21Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Autumn_Lake_Pukaki_NZ.jpg",
+  "page_id": 93721242,
+  "page_revision": 951035532,
+  "revision_utc": "2024-10-30T13:16:58Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=951035532",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Autumn_Lake_Pukaki_NZ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "dd630dd7869f7f64ea5793efe57cb851771597f3",
+  "file_version_utc": "2020-08-31T23:21:47Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Autumn_Lake_Pukaki_NZ.jpg/1920px-Autumn_Lake_Pukaki_NZ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "5150ff152e559ed38c8ea05e198b75f4bc54f5af0a41783d60b6e066b13c2d07",
+  "used_image_width": 1920,
+  "used_image_height": 1046,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "663cdf162835d6afb1547c3f1bce78a1233e5b7d03ac581c02ae586e129a5ada",
+  "rendered_page_sha256": "608ed34ecba62b2c9776cc0ee053ce455429cc75aea34eb20df551a6345a353e",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p13.jpg"
+}

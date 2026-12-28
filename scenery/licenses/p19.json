@@ -1,0 +1,38 @@
+{
+  "title": "File:Evening at Lake Tekapo. 4 (8431167355).jpg",
+  "name": "特卡波湖日暮",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:00Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Evening_at_Lake_Tekapo._4_(8431167355).jpg",
+  "page_id": 70555873,
+  "page_revision": 1180487471,
+  "revision_utc": "2026-03-13T19:22:04Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1180487471",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Evening_at_Lake_Tekapo._4_%288431167355%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "ff77f934f47f54038c87dad5e286bcc4344a35e5",
+  "file_version_utc": "2018-07-04T15:42:01Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Evening_at_Lake_Tekapo._4_%288431167355%29.jpg/1920px-Evening_at_Lake_Tekapo._4_%288431167355%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "52a47efad18351f27bb8177b8199fd4120b7130118ab70f9f1c19d9e8caf6912",
+  "used_image_width": 1920,
+  "used_image_height": 1053,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "f0dd11e80d95d2d2e53098fec1df690ce270ed56365c1414bef77b4af43339c3",
+  "rendered_page_sha256": "8dbb3ed138cbd90d4ae1d124e0f076342d69f5004f31d0f815aadf61c1edbe9b",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p19.jpg"
+}

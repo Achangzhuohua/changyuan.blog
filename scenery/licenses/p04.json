@@ -1,0 +1,38 @@
+{
+  "title": "File:Lake Louise. Banff National Park. (8168779820).jpg",
+  "name": "路易斯湖",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:41Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Lake_Louise._Banff_National_Park._(8168779820).jpg",
+  "page_id": 70320420,
+  "page_revision": 1288027184,
+  "revision_utc": "2026-10-16T17:06:00Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1288027184",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Lake_Louise._Banff_National_Park._%288168779820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "097e94660fdc085cb04ebd401835362683dd7bf0",
+  "file_version_utc": "2018-06-28T14:28:39Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Lake_Louise._Banff_National_Park._%288168779820%29.jpg/1920px-Lake_Louise._Banff_National_Park._%288168779820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "642eaad802456ea776a84a826338009a7ec4df5aa3763516500b1830f8418691",
+  "used_image_width": 1920,
+  "used_image_height": 1371,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "ae9c53a4c373560aa54ee28125252dad0e3e04140e3f40f927d9222518e34e4f",
+  "rendered_page_sha256": "2666529154ead019a9dfdbdbd28f5d4b6ccf1ee0f41d8c6256ae875cfd895f2f",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p04.jpg"
+}

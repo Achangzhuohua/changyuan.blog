@@ -1,0 +1,38 @@
+{
+  "title": "File:Aoraki in the morning.jpg",
+  "name": "晨光中的库克山",
+  "author": "Jolaus",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:50Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Aoraki_in_the_morning.jpg",
+  "page_id": 155883322,
+  "page_revision": 1058589340,
+  "revision_utc": "2025-07-17T08:36:58Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1058589340",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Aoraki_in_the_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "64cf76bbbf087c87fff7ea96ea89eb8190a46769",
+  "file_version_utc": "2024-11-27T18:35:01Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Aoraki_in_the_morning.jpg/1920px-Aoraki_in_the_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "3a32b8f416a964f4437570441b4999a28249ef4854753430a007f32a4e2549e9",
+  "used_image_width": 1920,
+  "used_image_height": 1371,
+  "license_fields": {
+    "Artist": "Jolaus",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "d30a33405d98eab783c58305785fea9be57433ed28db62866836ecc54b06c04b",
+  "rendered_page_sha256": "8b68cb5003a88aa574ab85e3819965f1b1062784392db371c7a817f740440197",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p02.jpg"
+}

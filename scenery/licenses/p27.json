@@ -1,0 +1,32 @@
+{
+  "title": "File:Borabora.jpg",
+  "name": "波拉波拉岛",
+  "author": "Taka-0905",
+  "license": "Public domain",
+  "statement": "I, the copyright holder of this work, release this work into the public domain. This applies worldwide. In some countries this may not be legally possible; if so: I grant anyone the right to use this work for any purpose, without any conditions, unless such conditions are required by law.",
+  "retrieved_utc": "2026-12-28T16:00:19Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Borabora.jpg",
+  "page_id": 6959571,
+  "page_revision": 1091857096,
+  "revision_utc": "2025-09-27T22:52:25Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1091857096",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Borabora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "702cfbb91149d5a6943ea7f9467b54fafaefb234",
+  "file_version_utc": "2009-06-13T10:06:22Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Borabora.jpg/1920px-Borabora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "1f6b002b3651235278c358a0d667ed532c6c9a9f0493656d495b205d32434632",
+  "used_image_width": 1920,
+  "used_image_height": 1280,
+  "license_fields": {
+    "Artist": "Taka-0905",
+    "License": "pd",
+    "LicenseShortName": "Public domain",
+    "LicenseUrl": "",
+    "Copyrighted": "False",
+    "UsageTerms": "Public domain",
+    "Restrictions": ""
+  },
+  "description_sha256": "52458fcba580038fd5b92fc22dd63f4d68bcf41bfbabbbe4d02a3f3bc78652ef",
+  "rendered_page_sha256": "e9cffe5c89b3498a2184c3723bf4dc280f30c2d5c2c446193a03760e3860f58c",
+  "image_in_repository": "scenery/p27.jpg"
+}

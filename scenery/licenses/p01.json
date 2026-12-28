@@ -1,0 +1,32 @@
+{
+  "title": "File:Moraine Lake 17092005.jpg",
+  "name": "梦莲湖",
+  "author": "Gorgo",
+  "license": "Public domain",
+  "statement": "I, the copyright holder of this work, release this work into the public domain. This applies worldwide. In some countries this may not be legally possible; if so: I grant anyone the right to use this work for any purpose, without any conditions, unless such conditions are required by law.",
+  "retrieved_utc": "2026-12-28T15:59:33Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg",
+  "page_id": 334627,
+  "page_revision": 1306932333,
+  "revision_utc": "2026-11-26T14:03:03Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1306932333",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Moraine_Lake_17092005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "49ae7406505d7a28b8fe0b4bef9414c104064874",
+  "file_version_utc": "2006-01-27T12:33:44Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1920px-Moraine_Lake_17092005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "8d1119788d5377a3588d1a1409770a3e688fc8ef91a789b2c7a2a8ef9606795d",
+  "used_image_width": 1920,
+  "used_image_height": 1440,
+  "license_fields": {
+    "Artist": "Gorgo",
+    "License": "pd",
+    "LicenseShortName": "Public domain",
+    "LicenseUrl": "",
+    "Copyrighted": "False",
+    "UsageTerms": "Public domain",
+    "Restrictions": ""
+  },
+  "description_sha256": "a551b19e40721999f39a264f18b9960430a6468b27e802e277d126268a097a53",
+  "rendered_page_sha256": "7d4207f99500b52c5e846a8e2177c128d29251b8b195081c063078e3e83299a9",
+  "image_in_repository": "scenery/p01.jpg"
+}

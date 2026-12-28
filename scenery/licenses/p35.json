@@ -1,0 +1,38 @@
+{
+  "title": "File:20240622 Matterhorn.jpg",
+  "name": "马特洪峰",
+  "author": "風景写真が好き",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:35Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:20240622_Matterhorn.jpg",
+  "page_id": 162168814,
+  "page_revision": 1010321663,
+  "revision_utc": "2025-03-16T10:49:15Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1010321663",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/0/03/20240622_Matterhorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "f71c642f099556f8d0232c2913c4fae1491cbcc4",
+  "file_version_utc": "2025-03-16T08:48:51Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/20240622_Matterhorn.jpg/1920px-20240622_Matterhorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "f27256a53eb22f6f9196509f53d70b94af50be134881b02f2a77ff1935ff08d0",
+  "used_image_width": 1920,
+  "used_image_height": 1281,
+  "license_fields": {
+    "Artist": "風景写真が好き",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "54939cff85df718c68f2d98aabb021924e3af44fdcee7efb281517f0c60ffdbd",
+  "rendered_page_sha256": "429bb14cf5a87d4f04ede3129422fb3e1871ba6de972dff6042c8ba9bba6f63e",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p35.jpg"
+}

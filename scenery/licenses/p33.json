@@ -1,0 +1,38 @@
+{
+  "title": "File:Clouds Over Lake Peyto (178791681).jpeg",
+  "name": "佩托湖上空",
+  "author": "Ethan Conley",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T15:59:38Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Clouds_Over_Lake_Peyto_(178791681).jpeg",
+  "page_id": 75790384,
+  "page_revision": 862442820,
+  "revision_utc": "2024-03-22T00:20:17Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=862442820",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Clouds_Over_Lake_Peyto_%28178791681%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "7cdfb55db2bc9e877aae9a3f192f9534d4d48fd4",
+  "file_version_utc": "2019-01-12T19:53:11Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Clouds_Over_Lake_Peyto_%28178791681%29.jpeg/1920px-Clouds_Over_Lake_Peyto_%28178791681%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "cf5eeeecbed2808dacd65c11e1e61d991b6fb62d8b54b9760c6d29e0ee3901d0",
+  "used_image_width": 1920,
+  "used_image_height": 1280,
+  "license_fields": {
+    "Artist": "Ethan Conley",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "f98867dea31f38b38551daa5e9cd95107ac3de754e5056c8d1377b0453f27c80",
+  "rendered_page_sha256": "3e34aff619b542a77023c3e63e0cfbe1e2f6140a73d15e1a60de7366559547dc",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p33.jpg"
+}

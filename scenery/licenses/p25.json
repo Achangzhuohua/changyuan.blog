@@ -1,0 +1,38 @@
+{
+  "title": "File:20190926 Ha Long Bay-24.jpg",
+  "name": "下龙湾",
+  "author": "Balon Greyjoy",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:02Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:20190926_Ha_Long_Bay-24.jpg",
+  "page_id": 124576673,
+  "page_revision": 1016322794,
+  "revision_utc": "2025-04-02T06:31:19Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1016322794",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/e/e9/20190926_Ha_Long_Bay-24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "f5e89d4b8583fb5255670f6d819b75294134ca60",
+  "file_version_utc": "2022-10-25T16:46:49Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/20190926_Ha_Long_Bay-24.jpg/1920px-20190926_Ha_Long_Bay-24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "e000f3832e1f177d761a9b25ba4eedc2c8327028241228466ec545e223e327de",
+  "used_image_width": 1920,
+  "used_image_height": 1280,
+  "license_fields": {
+    "Artist": "Balon Greyjoy",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "529b89f4c01be9deab556c935be100d378d8af88eea85ac7aad0831936aad382",
+  "rendered_page_sha256": "b92f5ed4512e602af47dc8698b6a98c0e0ef322ae01f3fefdda36e0ded59184b",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p25.jpg"
+}

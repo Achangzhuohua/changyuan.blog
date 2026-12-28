@@ -1,0 +1,38 @@
+{
+  "title": "File:Autumn at Lake Tekapo NZ (5) (8671249510).jpg",
+  "name": "秋日特卡波湖",
+  "author": "Bernard Spragg. NZ",
+  "license": "CC0 1.0",
+  "statement": "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication. The person who associated a work with this deed has dedicated the work to the public domain by waiving all of their rights to the work worldwide under copyright law, including all related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.",
+  "retrieved_utc": "2026-12-28T16:00:24Z",
+  "file_page": "https://commons.wikimedia.org/wiki/File:Autumn_at_Lake_Tekapo_NZ_(5)_(8671249510).jpg",
+  "page_id": 70224597,
+  "page_revision": 1069890692,
+  "revision_utc": "2025-08-11T01:57:44Z",
+  "permanent_link": "https://commons.wikimedia.org/w/index.php?oldid=1069890692",
+  "original_file": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Autumn_at_Lake_Tekapo_NZ_%285%29_%288671249510%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "original_sha1": "0219ae649336089fe73d4695cbf2cc09bd7cdfcb",
+  "file_version_utc": "2018-06-25T09:53:25Z",
+  "used_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Autumn_at_Lake_Tekapo_NZ_%285%29_%288671249510%29.jpg/1920px-Autumn_at_Lake_Tekapo_NZ_%285%29_%288671249510%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "used_image_sha256": "8b6033bc526a2acecf40c26337a1e6ba314d6c0721eb71e76249e0d9d77ac9fc",
+  "used_image_width": 1920,
+  "used_image_height": 1249,
+  "license_fields": {
+    "Artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "License": "cc0",
+    "LicenseShortName": "CC0",
+    "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "Copyrighted": "True",
+    "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+    "Restrictions": ""
+  },
+  "description_sha256": "fd76384adcee6189a12d5f72427627dbc2639ee2341e0e64d84c5fc40ca6d11e",
+  "rendered_page_sha256": "9e1b43bb2749edc8166f3eb022747046f14971f1800ee989b1497bb3ceef4553",
+  "legal_code": {
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+    "retrieved_utc": "2026-12-28T15:59:25Z",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "snapshot": "/scenery/licenses/cc0-1.0.txt"
+  },
+  "image_in_repository": "scenery/p05.jpg"
+}

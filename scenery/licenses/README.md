@@ -1,3 +1,61 @@
 # 每日风景使用说明与授权索引
 
-本目录独立保留每张风景照取得时的授权声明和许可原文。首页轮换不会删除历史记录。
+在 [博客首页](https://changyuan.blog/) 点击「授权存档」，可以查看当前照片的作者、取得时的授权原文、保存时间、文件版本和校验值。下表汇总整个图库。点编号看照片，点「声明」看单张照片的存档。
+
+## 每日更新
+
+- 北京时间每天 00:23 计划换图，08:23 再检查一次。GitHub 调度和发布可能延后。同一天按日期选图，重跑不会额外翻一页。
+- 首页按日期倒序保留七天，可用左右按钮或在触屏上横向滑动。首批七天的日期用于初始化轮播，不代表拍摄时间或此前的实际展示记录。
+- 轮换使用预审过的 35 张横幅。正常情况下每 35 天循环一次。访客从本站加载已保存的 JPG，不需要调用第三方接口。原始文件与授权声明不会随轮播移出而被删除。
+- [每日任务](https://github.com/Achangzhuohua/changyuan.blog/actions/workflows/scenery.yml) 通过 Wikimedia Commons API 比对文件页版本、图片摘要及许可字段。遇到改动会暂停选用相应照片，不会自动接受新协议。接口暂时不可达时，使用仓库中已校验的图库快照，保留上次的排除结果。合格照片少于七张时会缩减展示，全部暂停时隐藏照片。仓库内快照校验失败时会终止任务。
+- 在 [每日数据的提交记录](https://github.com/Achangzhuohua/changyuan.blog/commits/main/_data/scenery.json) 查看某天展示的图片编号。若定时任务停用，可从上方每日任务页面重新启用并选择 Run workflow。
+- [更改前的博客版本](https://github.com/Achangzhuohua/changyuan.blog/tree/8be4677e5df6fe8bb9c0e3adb4095ad29be30d79) 保留在 Git 历史。旧版必应壁纸不属于本图库或下列授权范围。
+
+## 如何核对授权
+
+每个编号对应一张照片和一个同名 JSON 文件。文件中的 statement 是获取时从该文件页面提取的英文授权声明，合并了空白和换行。permanent_link 指向取得时的历史版本。历史页面引用的模板可能更新，因此这里另存了声明文本。original_sha1 对应 Commons 原文件，used_image_sha256 对应博客实际使用的 JPG。[校验清单](../catalog.json) 中的 proof_sha256 对应每份 JSON 的原始字节。UTC 时间和版本号见 JSON，下表为北京时间。
+
+- **Public domain** 只选取带作者本人全球公有领域声明的照片。完整声明和当地法律不允许放弃版权时的使用许可见各张照片的记录。
+- **CC0 1.0** 只选取明确标有 CC0 的照片。查看 [当时的 CC0 1.0 法律文本](cc0-1.0.txt)、[存档时间与 SHA-256](cc0-source.json) 和 [Creative Commons 官方页](https://creativecommons.org/publicdomain/zero/1.0/)。
+- **平台说明备份** 包括 [站外使用原文](commons-reuse.wiki.txt)（[版本、作者及校验信息](commons-reuse.json)）、[免责声明原文](commons-disclaimer.wiki.txt)（[来源记录](commons-disclaimer.json)）及 [PD-self 模板](PD-self.wiki.txt)（[来源记录](PD-self.json)）。这些文件保存的是 Wikimedia Commons 贡献者发布的原始维基文本，依照 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供，作者列表见各来源记录的 history 链接。该文本许可与照片自身的授权相互独立。
+- 本站软件许可不适用于这些图片、第三方说明和 CC0 条文。存档记录的是取得时的公开信息，不能保证上传者有权处分所有权利，也不代替对肖像、隐私、商标及当地规则的判断。
+
+## 逐图记录
+
+| 图片 | 景名 | 作者 | 授权声明 | 存档时间（北京） | 证据 |
+| --- | --- | --- | --- | --- | --- |
+| [p01](../p01.jpg) | 梦莲湖 | Gorgo | Public domain | 2026-12-28 23:59:33 | [声明](p01.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1306932333) |
+| [p02](../p02.jpg) | 晨光中的库克山 | Jolaus | CC0 1.0 | 2026-12-28 23:59:50 | [声明](p02.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1058589340) |
+| [p03](../p03.jpg) | 胡克山谷 | Pseudopanax | Public domain | 2026-12-29 00:00:15 | [声明](p03.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=975426369) |
+| [p04](../p04.jpg) | 路易斯湖 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-28 23:59:41 | [声明](p04.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1288027184) |
+| [p05](../p05.jpg) | 秋日特卡波湖 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-29 00:00:24 | [声明](p05.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1069890692) |
+| [p06](../p06.jpg) | 马瑟森湖的晨雾 | Pseudopanax | Public domain | 2026-12-28 23:59:38 | [声明](p06.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1148822995) |
+| [p07](../p07.jpg) | 特卡波湖之秋 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-28 23:59:45 | [声明](p07.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=958024757) |
+| [p08](../p08.jpg) | 蒂顿山脉 | Z3lvs | CC0 1.0 | 2026-12-28 23:59:45 | [声明](p08.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1300321585) |
+| [p09](../p09.jpg) | 下龙湾 | Balon Greyjoy | CC0 1.0 | 2026-12-28 23:59:47 | [声明](p09.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1016322646) |
+| [p10](../p10.jpg) | 普卡基湖的傍晚 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-28 23:59:47 | [声明](p10.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1214612852) |
+| [p11](../p11.jpg) | 七湖盆地 | Graham Wall | Public domain | 2026-12-28 23:59:52 | [声明](p11.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1239884998) |
+| [p12](../p12.jpg) | 冬日库克山 | lumoplank | CC0 1.0 | 2026-12-29 00:00:04 | [声明](p12.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1297482065) |
+| [p13](../p13.jpg) | 秋日普卡基湖 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-29 00:00:21 | [声明](p13.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=951035532) |
+| [p14](../p14.jpg) | 马瑟森湖的倒影 | Pseudopanax | Public domain | 2026-12-29 00:00:08 | [声明](p14.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1148821577) |
+| [p15](../p15.jpg) | 格伦峡谷 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-29 00:00:07 | [声明](p15.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1274153731) |
+| [p16](../p16.jpg) | 瓦卡蒂普湖与塞西尔峰 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-28 23:59:54 | [声明](p16.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=918935080) |
+| [p17](../p17.jpg) | 玛丽安湖 | Pseudopanax | Public domain | 2026-12-28 23:59:56 | [声明](p17.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1205411532) |
+| [p18](../p18.jpg) | 大提顿国家公园 | The People's Internet | CC0 1.0 | 2026-12-28 23:59:59 | [声明](p18.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=972628212) |
+| [p19](../p19.jpg) | 特卡波湖日暮 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-29 00:00:00 | [声明](p19.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1180487471) |
+| [p20](../p20.jpg) | 朱砂湖 | Fairsing | Public domain | 2026-12-29 00:00:05 | [声明](p20.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1111889466) |
+| [p21](../p21.jpg) | 峡湾国家公园 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-29 00:00:16 | [声明](p21.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=955437324) |
+| [p22](../p22.jpg) | 库克山 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-29 00:00:24 | [声明](p22.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=902395984) |
+| [p23](../p23.jpg) | 太浩湖秋色 | Lisafern | CC0 1.0 | 2026-12-28 23:59:54 | [声明](p23.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=991376431) |
+| [p24](../p24.jpg) | 南阿尔卑斯山的夏季 | lumoplank | CC0 1.0 | 2026-12-29 00:00:29 | [声明](p24.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1297482056) |
+| [p25](../p25.jpg) | 下龙湾 | Balon Greyjoy | CC0 1.0 | 2026-12-29 00:00:02 | [声明](p25.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1016322794) |
+| [p26](../p26.jpg) | 塞西尔峰 | Bernard Spragg. NZ | CC0 1.0 | 2026-12-29 00:00:18 | [声明](p26.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=887960287) |
+| [p27](../p27.jpg) | 波拉波拉岛 | Taka-0905 | Public domain | 2026-12-29 00:00:19 | [声明](p27.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1091857096) |
+| [p28](../p28.jpg) | 神奇峡湾 | lumoplank | CC0 1.0 | 2026-12-29 00:00:27 | [声明](p28.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1281834175) |
+| [p29](../p29.jpg) | 马特洪峰 | 風景写真が好き | CC0 1.0 | 2026-12-29 00:00:14 | [声明](p29.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1324525187) |
+| [p30](../p30.jpg) | 火山口湖 | Sushant Sakhalkar | CC0 1.0 | 2026-12-28 23:59:56 | [声明](p30.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1069917166) |
+| [p31](../p31.jpg) | 日出时的马瑟森湖 | Pseudopanax | Public domain | 2026-12-29 00:00:26 | [声明](p31.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1100357212) |
+| [p32](../p32.jpg) | 纪念碑谷 | Romain Guy | CC0 1.0 | 2026-12-28 23:59:40 | [声明](p32.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1252213818) |
+| [p33](../p33.jpg) | 佩托湖上空 | Ethan Conley | CC0 1.0 | 2026-12-28 23:59:38 | [声明](p33.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=862442820) |
+| [p34](../p34.jpg) | 托里海峡的落日 | Pseudopanax | Public domain | 2026-12-28 23:59:42 | [声明](p34.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1101523654) |
+| [p35](../p35.jpg) | 马特洪峰 | 風景写真が好き | CC0 1.0 | 2026-12-28 23:59:35 | [声明](p35.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1010321663) |
