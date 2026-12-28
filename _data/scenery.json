@@ -1,0 +1,86 @@
+{
+  "photos": [
+    {
+      "id": "p01",
+      "date": "2026-12-29",
+      "name": "梦莲湖",
+      "author": "Gorgo",
+      "license": "Public domain",
+      "src": "/scenery/p01.jpg",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1306932333",
+      "proof": "/scenery/credits/?photo=p01"
+    },
+    {
+      "id": "p35",
+      "date": "2026-12-28",
+      "name": "马特洪峰",
+      "author": "風景写真が好き",
+      "license": "CC0 1.0",
+      "src": "/scenery/p35.jpg",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1010321663",
+      "proof": "/scenery/credits/?photo=p35"
+    },
+    {
+      "id": "p34",
+      "date": "2026-12-27",
+      "name": "托里海峡的落日",
+      "author": "Pseudopanax",
+      "license": "Public domain",
+      "src": "/scenery/p34.jpg",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1101523654",
+      "proof": "/scenery/credits/?photo=p34"
+    },
+    {
+      "id": "p33",
+      "date": "2026-12-26",
+      "name": "佩托湖上空",
+      "author": "Ethan Conley",
+      "license": "CC0 1.0",
+      "src": "/scenery/p33.jpg",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=862442820",
+      "proof": "/scenery/credits/?photo=p33"
+    },
+    {
+      "id": "p32",
+      "date": "2026-12-25",
+      "name": "纪念碑谷",
+      "author": "Romain Guy",
+      "license": "CC0 1.0",
+      "src": "/scenery/p32.jpg",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1252213818",
+      "proof": "/scenery/credits/?photo=p32"
+    },
+    {
+      "id": "p31",
+      "date": "2026-12-24",
+      "name": "日出时的马瑟森湖",
+      "author": "Pseudopanax",
+      "license": "Public domain",
+      "src": "/scenery/p31.jpg",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1100357212",
+      "proof": "/scenery/credits/?photo=p31"
+    },
+    {
+      "id": "p30",
+      "date": "2026-12-23",
+      "name": "火山口湖",
+      "author": "Sushant Sakhalkar",
+      "license": "CC0 1.0",
+      "src": "/scenery/p30.jpg",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1069917166",
+      "proof": "/scenery/credits/?photo=p30"
+    }
+  ],
+  "checked": "wikimedia-api",
+  "skipped": [],
+  "fallback": {
+    "id": "p30",
+    "date": "2026-12-23",
+    "name": "火山口湖",
+    "author": "Sushant Sakhalkar",
+    "license": "CC0 1.0",
+    "src": "/scenery/p30.jpg",
+    "source": "https://commons.wikimedia.org/w/index.php?oldid=1069917166",
+    "proof": "/scenery/credits/?photo=p30"
+  }
+}
