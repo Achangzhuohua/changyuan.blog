@@ -1,0 +1,128 @@
+.reader-ready {
+  position: relative;
+}
+
+.reader-progress {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+}
+
+.reader-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.reader-outline {
+  margin-bottom: 22px;
+  padding: 7px 0;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.reader-outline summary {
+  cursor: pointer;
+  padding-block: 5px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .05em;
+}
+
+.reader-outline nav {
+  display: block;
+  margin-top: 4px;
+}
+
+.reader-outline ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reader-outline a {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 4px;
+  line-height: 1.45;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.reader-outline .reader-level-3 a { padding-inline-start: 20px; }
+.reader-outline .reader-level-4 a { padding-inline-start: 32px; }
+
+.reader-outline a:hover,
+.reader-outline a[aria-current] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  color: var(--accent);
+}
+
+.reader-outline a[aria-current]::after { content: none; }
+.reader-outline :focus-visible { outline-offset: -2px; }
+.reader-heading { scroll-margin-top: 24px; }
+
+.reader-resume {
+  display: block;
+  margin-bottom: 18px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--accent);
+  font: 14px/1.5 var(--sans);
+  cursor: pointer;
+}
+
+.reader-resume:hover { border-color: var(--accent); }
+
+.reader-math-source { white-space: pre-wrap; }
+
+.reader-math-display {
+  display: block;
+  margin-block: 1em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.reader-diagram {
+  margin: 1.4em 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: auto;
+  background: #fcfcf9;
+}
+
+.reader-diagram > iframe {
+  display: block;
+  margin-inline: auto;
+  border: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1180px) {
+  .reader-sidebar {
+    position: absolute;
+    inset: 0 auto 0 calc(100% + 24px);
+    width: min(190px, calc((100vw - 730px) / 2 - 44px));
+  }
+
+  .reader-outline {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    margin: 0;
+    padding: 0 0 0 13px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}

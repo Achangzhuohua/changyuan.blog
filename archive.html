@@ -10,7 +10,7 @@ section: archive
     <h1 id="archive-title">归档</h1>
     <label class="search" hidden>
       <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
-      <input type="search" placeholder="搜索文件夹、文章或标签" aria-label="搜索文件夹、文章或标签">
+      <input type="search" placeholder="搜索标题、正文或标签" aria-label="搜索文件夹、标题、正文或标签">
     </label>
   </header>
   {% assign folders = site.folders | sort: 'title' %}
@@ -50,6 +50,14 @@ section: archive
       }
       return {row, tags};
     });
+    let bodies = new Map();
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.BlogIndex) return;
+      window.BlogIndex.then(({posts}) => {
+        bodies = new Map(posts.map(p=>[p.url, p.text.toLowerCase()]));
+        filter();
+      }).catch(()=>{});
+    });
     if (selected) {
       document.getElementById('archive-title').textContent = '#' + selected;
       document.title = '#' + selected + ' · ' + document.title;
@@ -75,7 +83,9 @@ section: archive
       }
       for (const {row, tags} of articles) {
         const inScope = selected ? tags.has(selected) : term || !row.hasAttribute('data-filed');
-        row.hidden = !inScope || !row.textContent.toLowerCase().includes(term);
+        const href = row.querySelector('a')?.getAttribute('href');
+        const haystack = row.textContent.toLowerCase() + ' ' + (bodies.get(href) || '');
+        row.hidden = !inScope || !haystack.includes(term);
         if (!row.hidden) found = true;
       }
       document.getElementById('no-results').hidden = found || !(term || selected);
