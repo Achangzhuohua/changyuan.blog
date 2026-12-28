@@ -22,5 +22,9 @@ defaults:
       type: posts
     values:
       layout: default
+  - scope:
+      path: "googled018b5c0d0b1015e.html"
+    values:
+      sitemap: false
 exclude:
   - README.md
