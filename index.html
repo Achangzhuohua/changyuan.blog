@@ -2,22 +2,26 @@
 layout: default
 section: home
 profile:
-  role: "算法助理工程师"
-  email: "changyuan.apple@gmail.com"
+  name: "常灼华"
+  emails:
+    - "changyuan.apple@gmail.com"
+    - "schangchis@gmail.com"
 ---
 <div class="profile-cover">
   <img class="profile-lake" src="{{ '/moraine-lake.jpg' | relative_url }}" width="3840" height="2160" alt="晨光下的梦莲湖与群山，加拿大班夫国家公园" fetchpriority="high">
 </div>
 <div class="home-content shell">
   <section class="profile-copy" aria-labelledby="profile-name">
-    <h1 id="profile-name" translate="no">{{ site.title | escape }}</h1>
-    <p class="profile-role">{{ page.profile.role | escape }}</p>
-    <a class="profile-email" href="mailto:{{ page.profile.email | escape }}" translate="no">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="4.5" width="20" height="15" rx="2.8"/><path d="m3 6 9 7 9-7"/>
-      </svg>
-      <span>{{ page.profile.email | escape }}</span>
-    </a>
+    <h1 id="profile-name" translate="no">{{ page.profile.name | escape }}</h1>
+    <p class="profile-pinyin" lang="zh-Latn" translate="no">{{ site.title | escape }}</p>
+    {% for email in page.profile.emails %}
+      <a class="profile-email" href="mailto:{{ email | escape }}" translate="no">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.8"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        <span>{{ email | escape }}</span>
+      </a>
+    {% endfor %}
   </section>
   <section id="latest" class="latest" aria-labelledby="latest-title">
     <div class="section-top"><h2 id="latest-title">最新文章</h2><a href="{{ '/archive/' | relative_url }}">全部归档 <span aria-hidden="true">↗</span></a></div>
