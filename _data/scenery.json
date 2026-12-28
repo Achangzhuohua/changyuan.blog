@@ -1,86 +1,134 @@
 {
+  "version": 2,
   "photos": [
     {
       "id": "p01",
-      "date": "2026-12-29",
       "name": "梦莲湖",
       "author": "Gorgo",
       "license": "Public domain",
-      "src": "/scenery/p01.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1920px-Moraine_Lake_17092005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "https://commons.wikimedia.org/w/index.php?oldid=1306932333",
-      "proof": "/scenery/credits/?photo=p01"
+      "proof": "/scenery/credits/?photo=p01",
+      "date": "2026-12-29"
     },
     {
       "id": "p35",
-      "date": "2026-12-28",
       "name": "马特洪峰",
       "author": "風景写真が好き",
       "license": "CC0 1.0",
-      "src": "/scenery/p35.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/20240622_Matterhorn.jpg/1920px-20240622_Matterhorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "https://commons.wikimedia.org/w/index.php?oldid=1010321663",
-      "proof": "/scenery/credits/?photo=p35"
+      "proof": "/scenery/credits/?photo=p35",
+      "date": "2026-12-28"
     },
     {
       "id": "p34",
-      "date": "2026-12-27",
       "name": "托里海峡的落日",
       "author": "Pseudopanax",
       "license": "Public domain",
-      "src": "/scenery/p34.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Entrance_towards_Tory_Channel_at_sunset.jpg/1920px-Entrance_towards_Tory_Channel_at_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "https://commons.wikimedia.org/w/index.php?oldid=1101523654",
-      "proof": "/scenery/credits/?photo=p34"
+      "proof": "/scenery/credits/?photo=p34",
+      "date": "2026-12-27"
     },
     {
       "id": "p33",
-      "date": "2026-12-26",
       "name": "佩托湖上空",
       "author": "Ethan Conley",
       "license": "CC0 1.0",
-      "src": "/scenery/p33.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Clouds_Over_Lake_Peyto_%28178791681%29.jpeg/1920px-Clouds_Over_Lake_Peyto_%28178791681%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "https://commons.wikimedia.org/w/index.php?oldid=862442820",
-      "proof": "/scenery/credits/?photo=p33"
+      "proof": "/scenery/credits/?photo=p33",
+      "date": "2026-12-26"
     },
     {
       "id": "p32",
-      "date": "2026-12-25",
       "name": "纪念碑谷",
       "author": "Romain Guy",
       "license": "CC0 1.0",
-      "src": "/scenery/p32.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Fog_Valley_%2819489500310%29.jpg/1920px-Fog_Valley_%2819489500310%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "https://commons.wikimedia.org/w/index.php?oldid=1252213818",
-      "proof": "/scenery/credits/?photo=p32"
+      "proof": "/scenery/credits/?photo=p32",
+      "date": "2026-12-25"
     },
     {
       "id": "p31",
-      "date": "2026-12-24",
       "name": "日出时的马瑟森湖",
       "author": "Pseudopanax",
       "license": "Public domain",
-      "src": "/scenery/p31.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Calm_Lake_Matheson_with_mist_at_sunrise.jpg/1920px-Calm_Lake_Matheson_with_mist_at_sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "https://commons.wikimedia.org/w/index.php?oldid=1100357212",
-      "proof": "/scenery/credits/?photo=p31"
+      "proof": "/scenery/credits/?photo=p31",
+      "date": "2026-12-24"
     },
     {
       "id": "p30",
-      "date": "2026-12-23",
       "name": "火山口湖",
       "author": "Sushant Sakhalkar",
       "license": "CC0 1.0",
-      "src": "/scenery/p30.jpg",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Crater_Lake_%28114166705%29.jpeg/1920px-Crater_Lake_%28114166705%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "https://commons.wikimedia.org/w/index.php?oldid=1069917166",
-      "proof": "/scenery/credits/?photo=p30"
+      "proof": "/scenery/credits/?photo=p30",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "p29",
+      "name": "马特洪峰",
+      "author": "風景写真が好き",
+      "license": "CC0 1.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/20200110_1822_a7R3_F4_ISO200.jpg/1920px-20200110_1822_a7R3_F4_ISO200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1324525187",
+      "proof": "/scenery/credits/?photo=p29",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "p28",
+      "name": "神奇峡湾",
+      "author": "lumoplank",
+      "license": "CC0 1.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg/1920px-Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1281834175",
+      "proof": "/scenery/credits/?photo=p28",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "p27",
+      "name": "波拉波拉岛",
+      "author": "Taka-0905",
+      "license": "Public domain",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Borabora.jpg/1920px-Borabora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1091857096",
+      "proof": "/scenery/credits/?photo=p27",
+      "date": "2026-12-20"
     }
+  ],
+  "reserve": [
+    "p70224598",
+    "p124576524"
   ],
   "checked": "wikimedia-api",
   "skipped": [],
+  "scan": {
+    "cursor": 2,
+    "continuations": {
+      "Lake Tekapo": {
+        "gcmcontinue": "file|4556454e494e47204154204c414b452054454b41504f2e204e5a2e4a5047|77762486",
+        "continue": "gcmcontinue||"
+      },
+      "Ha Long Bay": {
+        "gcmcontinue": "file|3230313930393236204841204c4f4e47204241592d352e4a5047|124576892",
+        "continue": "gcmcontinue||"
+      }
+    }
+  },
   "fallback": {
-    "id": "p30",
-    "date": "2026-12-23",
-    "name": "火山口湖",
-    "author": "Sushant Sakhalkar",
+    "id": "p35",
+    "name": "马特洪峰",
+    "author": "風景写真が好き",
     "license": "CC0 1.0",
-    "src": "/scenery/p30.jpg",
-    "source": "https://commons.wikimedia.org/w/index.php?oldid=1069917166",
-    "proof": "/scenery/credits/?photo=p30"
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/20240622_Matterhorn.jpg/1920px-20240622_Matterhorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/w/index.php?oldid=1010321663",
+    "proof": "/scenery/credits/?photo=p35",
+    "date": "2026-12-28"
   }
 }
