@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.section == 'about' %}关于 · {% elsif page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 | escape }}">
-  <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}?v=peaks1">
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <script defer src="{{ '/metrics.js' | relative_url }}?v=1"></script>
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=tags1">
@@ -44,7 +44,7 @@
   <header class="top shell">
     <div class="brand-tools">
       <button class="studio-tree-open" type="button" title="知识目录 (B)" aria-label="打开知识目录" hidden></button>
-      <a class="brand" translate="no" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title | escape }}</a>
+      <a class="brand" translate="no" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}?v=peaks1" alt="" width="34" height="34">{{ site.title | escape }}</a>
     </div>
     <nav aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>首页</a>
