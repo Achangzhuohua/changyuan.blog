@@ -13,6 +13,10 @@ media:
         button: 确认删除
 
 components:
+  readingTarget:
+    label: 跳到正文小节
+    type: string
+    description: 可选。填写关联文章中的小标题原文或锚点 ID。未找到时仍会打开文章，也可以直接点开文章旁的小节列表。
   articleLinks:
     label: 文章
     type: reference
@@ -172,13 +176,14 @@ content:
           search: fields.title
       - name: toc
         label: 总归档（目录树）
-        description: 章、节、小节都能选择本文件夹已公开的文章。同一篇可以放在多处。没放进目录的文章会自动显示在「散页」。
+        description: 章、节、小节都能选择本文件夹已公开的文章。同一篇可以放在多处，分别跳到不同的小标题。没放进目录的文章自动显示在「散页」。
         type: object
         list:
           collapsible: { summary: '{index}. {title}' }
         fields:
           - { name: title, label: 章名, type: string, required: true }
           - { name: articles, component: articleLinks }
+          - { name: section_title, component: readingTarget }
           - name: children
             label: 节
             type: object
@@ -187,6 +192,7 @@ content:
             fields:
               - { name: title, label: 节名, type: string, required: true }
               - { name: articles, component: articleLinks }
+              - { name: section_title, component: readingTarget }
               - name: children
                 label: 小节
                 type: object
@@ -195,6 +201,7 @@ content:
                 fields:
                   - { name: title, label: 小节名, type: string, required: true }
                   - { name: articles, component: articleLinks }
+                  - { name: section_title, component: readingTarget }
 
 settings:
   content:

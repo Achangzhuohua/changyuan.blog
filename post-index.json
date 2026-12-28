@@ -10,6 +10,9 @@ sitemap: false
         "path": {{ post.relative_path | jsonify }},
         "title": {{ post.title | jsonify }},
         "date": {{ post.date | date: "%Y.%m.%d" | jsonify }},
+        "editCount": {{ post.edit_count | default: 0 | jsonify }},
+        "updated": {% if post.last_modified_at %}{{ post.last_modified_at | date: "%Y-%m-%d" | jsonify }}{% else %}""{% endif %},
+        "activity": {{ site.data.writing_days[post.relative_path] | jsonify }},
         "category": {{ post.category | jsonify }},
         "tags": {{ post.tags | jsonify }},
         "connections": {{ post.connections | jsonify }},
@@ -24,6 +27,7 @@ sitemap: false
         "url": {{ folder.url | relative_url | jsonify }},
         "path": {{ folder.relative_path | jsonify }},
         "title": {{ folder.title | jsonify }},
+        "toc": {{ folder.toc | jsonify }},
         "parentKey": {{ folder.parent_folder | jsonify }}
       }{% unless forloop.last %},{% endunless %}
     {% endfor %}
