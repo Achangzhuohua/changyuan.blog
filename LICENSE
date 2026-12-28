@@ -1,0 +1,64 @@
+Changyuan.blog Software License
+MITNC-1.1 + No Anthropic
+SPDX-License-Identifier: LicenseRef-MITNC-1.1-No-Anthropic
+
+Copyright (c) 2026 Chang Zhuohua
+
+1. License and scope
+
+This is a custom source-available license. The MIT + No Capture License
+(MITNC-1.1) in the accompanying file MITNC-1.1.txt (the "Base License")
+is incorporated into this license. The Base License and the terms below
+form one license. There is no separate grant under the Base License alone.
+If the terms conflict, the terms below control.
+
+The "Work" is the original software, theme templates, stylesheets and
+site configuration for changyuan.blog that the copyright holder has
+authority to license. The exclusions below also apply to Covered Artifacts
+as defined in the Base License.
+
+This grant does not cover blog posts, editorial content, images, branding
+or domain names. Third-party software, fonts and other third-party assets
+remain subject to their own licenses. Nothing here restricts rights
+independently granted by their respective rights holders.
+
+2. No Anthropic
+
+"Anthropic" means Anthropic, PBC, its successors and assigns, and any
+entity that controls, is controlled by or is under common control with
+Anthropic, PBC, using the control test in Section 2(a) of the Base License.
+
+Anthropic is always an Excluded Party under this license. Anyone acting
+on its behalf is also an Excluded Party while so acting. This exclusion
+applies independently of the conduct tests in Section 2(a) of the Base
+License. Neither the safe harbors in Section 2(b) nor the cure or
+reinstatement provisions in Section 2(e) remove this named exclusion.
+
+"Anthropic Service" means any AI model or AI service provided or operated
+by Anthropic, including Claude, Claude Code and the Anthropic API, and any
+deployment of an Anthropic model through a third party.
+
+As a condition of every permission granted here, no licensee, including
+an independent or individual user, may submit, upload, transmit or supply
+the Work or a Covered Artifact to an Anthropic Service, or cause such a
+service to process it. This covers direct and indirect submissions,
+including through an editor, agent, plugin, proxy or third-party platform.
+It applies even to a single prompt, temporary inference, prompt caching,
+personal use or a service configured for zero retention or no training.
+
+The independent-user inference exception in Section 2(d) of the Base
+License does not apply to Anthropic Services, notwithstanding any
+contrary language in that section. Its good-faith protection does not
+excuse a prohibited submission under this clause. Merely hosting the
+Work publicly, without directing it to an Anthropic Service, is not
+itself a prohibited submission. The rule for other services is unchanged.
+
+3. Redistribution and enforcement
+
+Every distribution of the Work or a Covered Artifact must preserve this
+LICENSE and MITNC-1.1.txt together, including the copyright notices and
+license identifiers. The notice and downstream conditions in Section 1
+of the Base License apply to both files. A breach of the additional terms
+is subject to Section 2(e) of the Base License, without lifting the named
+exclusion above. Nothing in this license limits rights that applicable
+law does not permit the parties to waive or restrict.
