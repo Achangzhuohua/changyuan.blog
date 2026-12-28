@@ -87,7 +87,9 @@
         // The same article may be linked from different chapters or subheadings.
         for (const path of new Set(Array.isArray(node.articles) ? node.articles : [])) {
           if (!available.has(path)) continue;
-          entries.append(available.get(path).cloneNode(true));
+          const row=available.get(path).cloneNode(true);
+          if (typeof node.section_title === 'string') row.dataset.heading=node.section_title.trim();
+          entries.append(row);
           filed.add(path);
         }
         addSections(node.children, entries, number + '.');
