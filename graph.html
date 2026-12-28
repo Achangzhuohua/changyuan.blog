@@ -9,10 +9,19 @@ permalink: /graph/
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="light dark">
   <title>知识图谱 · {{ site.title | escape }}</title>
   <link rel="icon" href="{{ '/mark.svg' | relative_url }}">
-  <script>try {if(localStorage.getItem('cy-graph-mode')==='light')document.documentElement.dataset.mode='light'} catch(_) {}</script>
+  <script>
+    (() => {
+      let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('cy-graph-mode') || localStorage.getItem('cy-theme');
+        if (saved === 'light' || saved === 'dark') mode = saved;
+      } catch (_) {}
+      document.documentElement.dataset.mode = mode;
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/graph.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script defer src="{{ '/knowledge.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/post-index.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script defer src="{{ '/force-engine.js' | relative_url }}?v=1.52.1"></script>

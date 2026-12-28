@@ -73,15 +73,15 @@
     const settings=$('settings'),input=$('lookup'),results=$('results');
     const mainFocus=()=>dragging||locked||hover;
     const linked=(n,a)=>!a || a===n || a.adj.has(n);
-    const color=n=>n.tag?colors.tag:colors.article;
+    const color=n=>n===locked?colors.gold:n.tag?colors.tag:colors.article;
     const rad=n=>Math.min(17,(n.tag?5.5:8.5)+2.45*Math.sqrt(n.adj.size));
     const visibleNeighbors=n=>[...n.adj].filter(t=>showTags||!t.tag);
     function palette(){
       const css=getComputedStyle(document.documentElement);
-      colors={article:css.getPropertyValue('--article').trim(),tag:css.getPropertyValue('--tag').trim(),
-        paper:css.getPropertyValue('--surface').trim(),text:css.getPropertyValue('--text').trim(),
-        edge:light()?'#a2a4b4':'#696b7f', tagText:light()?'#166e62':'#99d8cd',
-        focus:light()?'#715bbb':'#c8bdff',dim:light()?'#747485':'#818198'};
+      const value = name => css.getPropertyValue('--'+name).trim();
+      colors={article:value('article'),tag:value('tag'),paper:value('surface'),text:value('text'),
+        edge:value('edge'),link:value('link'),tagText:value('tag-ink'),articleText:value('article-ink'),
+        gold:value('gold'),goldText:value('gold-ink'),goldEdge:value('gold-edge')};
       icon($('theme'),light()?'moon':'sun');
     }
     palette();
@@ -104,7 +104,7 @@
       const speed=reduced?1:1-Math.exp(-clamp(now-lastTime,8,40)/54);
       lastTime=now;
       for(const n of visible){
-        const target=linked(n,focus)?1:.17;
+        const target=linked(n,focus)?1:.25;
         n.alpha=(n.alpha??1)+(target-(n.alpha??1))*speed;
         n.focus=(n.focus||0)+((focus===n?1:0)-(n.focus||0))*speed;
         n.r=rad(n)*clamp(Math.pow(k/fitScale,.33),.64,1.65)*(width<550?.83:1)*(1+.27*n.focus);
@@ -114,8 +114,8 @@
       const a=l.source,b=l.target, focus=mainFocus(),active=a===focus||b===focus;
       c.save();
       c.lineCap='round';
-      c.strokeStyle=active ? color(focus) : (!a.tag&&!b.tag?colors.focus:colors.edge);
-      c.globalAlpha=active?.96:focus?.15:visible.length>80?.45:.74;
+      c.strokeStyle=active ? (focus===locked?colors.goldEdge:color(focus)) : (!a.tag&&!b.tag?colors.link:colors.edge);
+      c.globalAlpha=active?.96:focus?.18:visible.length>80?.43:.78;
       c.lineWidth=(active?2.05:visible.length>80?.95:1.4)/k;
       c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
       c.restore();
@@ -130,14 +130,14 @@
       circle(c,n.x,n.y,r+1.8/k);
       c.fillStyle=colors.paper;c.fill();
       if(visible.length<120 || neighbor || n===active){
-        c.shadowColor=tint+(light()?'48':'62');
-        c.shadowBlur=window.devicePixelRatio*(n===active?22:neighbor?14:7);
+        c.shadowColor=tint+(n===locked?'66':light()?'28':'39');
+        c.shadowBlur=window.devicePixelRatio*(n===locked?19:n===active?13:neighbor?9:5);
       }
       c.fillStyle=tint;
       circle(c,n.x,n.y,r);c.fill();c.shadowBlur=0;
       if (n.focus>.04 || neighbor) {
         circle(c,n.x,n.y,r+(4.5+3*n.focus)/k);
-        c.strokeStyle=tint;c.lineWidth=(1+1.1*n.focus)/k;
+        c.strokeStyle=n===locked?colors.goldEdge:tint;c.lineWidth=(1+1.1*n.focus)/k;
         c.globalAlpha=neighbor?.45:n.focus*.94;c.stroke();
       }
       c.restore();
@@ -204,7 +204,7 @@
         const [a,b]=pos||opts[0];
         n.hit=[(a-w-3)/k,(b-h-2)/k,(2*w+6)/k,(2*h+4)/k];
         c.globalAlpha=n.alpha;c.strokeStyle=colors.paper;c.lineWidth=5;c.strokeText(label,a,b);
-        c.fillStyle=n===focus?color(n):n.tag?colors.tagText:colors.text;
+        c.fillStyle=n===locked?colors.goldText:n.tag?colors.tagText:n===focus?colors.articleText:colors.text;
         c.fillText(label,a,b);
       }
       c.restore();
