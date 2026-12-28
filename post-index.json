@@ -1,0 +1,31 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "posts": [
+    {% for post in site.posts %}
+      {
+        "url": {{ post.url | relative_url | jsonify }},
+        "path": {{ post.relative_path | jsonify }},
+        "title": {{ post.title | jsonify }},
+        "date": {{ post.date | date: "%Y.%m.%d" | jsonify }},
+        "category": {{ post.category | jsonify }},
+        "tags": {{ post.tags | jsonify }},
+        "connections": {{ post.connections | jsonify }},
+        "folderKey": {{ post.folder | jsonify }},
+        "html": {{ post.content | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "folders": [
+    {% for folder in site.folders %}
+      {
+        "url": {{ folder.url | relative_url | jsonify }},
+        "path": {{ folder.relative_path | jsonify }},
+        "title": {{ folder.title | jsonify }},
+        "parentKey": {{ folder.parent_folder | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
