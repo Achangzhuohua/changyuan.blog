@@ -14,13 +14,28 @@ profile:
   {% assign first_photo = scenery_photos | first %}
 <figure class="scenery" data-scenery aria-label="每日风景">
   <div class="profile-cover" data-scenery-cover>
-    <img class="profile-lake" data-scenery-image referrerpolicy="no-referrer" src="{{ first_photo.src | escape }}" alt="{{ first_photo.name | escape }}" fetchpriority="high">
-    <div class="scenery-overlay shell">
+    <a class="scenery-open" data-scenery-open href="{{ first_photo.src | escape }}" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · {{ first_photo.name | escape }}" title="点击查看大图">
+      <img class="profile-lake" data-scenery-image referrerpolicy="no-referrer" src="{{ first_photo.src | escape }}" alt="{{ first_photo.name | escape }}" fetchpriority="high" draggable="false">
+    </a>
+  </div>
+  <template data-scenery-photos>
+    {% for photo in scenery_photos limit: 10 %}
+      <span data-src="{{ photo.src | escape }}" data-date="{{ photo.date | escape }}" data-name="{{ photo.name | escape }}" data-author="{{ photo.author | escape }}" data-license="{{ photo.license | escape }}" data-source="{{ photo.source | escape }}" data-proof="{{ photo.proof | relative_url | escape }}"></span>
+    {% endfor %}
+  </template>
+  <span hidden data-scenery-fallback data-src="{{ fallback_photo.src | escape }}" data-name="{{ fallback_photo.name | escape }}" data-author="{{ fallback_photo.author | escape }}" data-license="{{ fallback_photo.license | escape }}" data-source="{{ fallback_photo.source | escape }}" data-proof="{{ fallback_photo.proof | relative_url | escape }}"></span>
+  <figcaption class="scenery-credit shell">
+    <div class="scenery-toolbar">
       <div class="scenery-title">
         <time data-scenery-date{% if first_photo.date %} datetime="{{ first_photo.date | escape }}"{% else %} hidden{% endif %}>{{ first_photo.date | escape }}</time>
         <span class="scenery-name" data-scenery-name>{{ first_photo.name | escape }}</span>
       </div>
-      {% if scenery_count > 1 %}
+      <div class="scenery-actions">
+        <button type="button" class="scenery-expand" data-scenery-expand aria-label="查看大图" title="查看大图" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+          <span>查看大图</span>
+        </button>
+        {% if scenery_count > 1 %}
         <div class="scenery-controls" data-scenery-controls role="group" aria-label="切换风景照片" hidden>
           <button type="button" data-scenery-direction="-1" aria-label="较新一张" aria-disabled="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
@@ -30,16 +45,9 @@ profile:
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
           </button>
         </div>
-      {% endif %}
+        {% endif %}
+      </div>
     </div>
-  </div>
-  <template data-scenery-photos>
-    {% for photo in scenery_photos limit: 10 %}
-      <span data-src="{{ photo.src | escape }}" data-date="{{ photo.date | escape }}" data-name="{{ photo.name | escape }}" data-author="{{ photo.author | escape }}" data-license="{{ photo.license | escape }}" data-source="{{ photo.source | escape }}" data-proof="{{ photo.proof | relative_url | escape }}"></span>
-    {% endfor %}
-  </template>
-  <span hidden data-scenery-fallback data-src="{{ fallback_photo.src | escape }}" data-name="{{ fallback_photo.name | escape }}" data-author="{{ fallback_photo.author | escape }}" data-license="{{ fallback_photo.license | escape }}" data-source="{{ fallback_photo.source | escape }}" data-proof="{{ fallback_photo.proof | relative_url | escape }}"></span>
-  <figcaption class="scenery-credit shell">
     <div class="scenery-credit-row">
       <p class="scenery-byline"><span data-scenery-author>{{ first_photo.author | escape }}</span><span aria-hidden="true"> · </span><span data-scenery-license>{{ first_photo.license | escape }}</span></p>
       <div class="scenery-links">
@@ -51,6 +59,32 @@ profile:
     <p class="sr-only" data-scenery-status role="status"></p>
   </figcaption>
 </figure>
+<dialog class="scenery-viewer" aria-label="风景大图" data-scenery-viewer>
+  <div class="viewer-top">
+    <div class="viewer-caption" aria-live="polite">
+      <strong data-view-title></strong>
+      <span data-view-author></span>
+    </div>
+    <button type="button" data-view-close aria-label="关闭大图" title="关闭大图 (Esc)" autofocus>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+  <div class="viewer-stage" data-view-stage tabindex="0" aria-label="点击照片放大或还原，放大后可拖动"></div>
+  <div class="viewer-toolbar">
+    <div class="viewer-cluster" data-view-nav>
+      <button type="button" data-view-newer aria-label="较新一张" title="较新一张 (←)">‹</button>
+      <span data-view-count></span>
+      <button type="button" data-view-older aria-label="较早一张" title="较早一张 (→)">›</button>
+    </div>
+    <div class="viewer-cluster">
+      <button type="button" data-view-out aria-label="缩小" title="缩小 (−)">−</button>
+      <button type="button" data-view-fit aria-label="适应窗口" title="还原全图 (0)">1×</button>
+      <button type="button" data-view-in aria-label="放大" title="放大 (+)">+</button>
+    </div>
+    <a data-view-original target="_blank" rel="noopener noreferrer" hidden>原图 ↗</a>
+  </div>
+  <span class="sr-only" aria-live="polite" data-view-message></span>
+</dialog>
 <script defer src="{{ '/scenery.js' | relative_url | escape }}?v={{ site.time | date: '%s' }}"></script>
 {% else %}
 <div class="scenery-paused" aria-hidden="true"></div>

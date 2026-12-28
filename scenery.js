@@ -18,11 +18,16 @@
   const status = gallery.querySelector('[data-scenery-status]');
   const controls = gallery.querySelector('[data-scenery-controls]');
   const count = gallery.querySelector('[data-scenery-count]');
+  const opener = gallery.querySelector('[data-scenery-open]');
+  const expand = gallery.querySelector('[data-scenery-expand]');
+  const viewer = document.querySelector('[data-scenery-viewer]');
 
   let image = initialImage;
   let displayedIndex = photos.length ? 0 : -1;
   let requestedIndex = 0;
   let requestId = 0;
+  let suppressClickUntil = 0;
+  let lightbox = null;
 
   function waitForImage(picture, src) {
     return new Promise((resolve, reject) => {
@@ -51,6 +56,7 @@
     next.setAttribute('data-scenery-image', '');
     next.alt = photo.name;
     next.decoding = 'async';
+    next.draggable = false;
     next.referrerPolicy = 'no-referrer';
     try {
       await waitForImage(next, photo.src);
@@ -62,9 +68,16 @@
   }
 
   function display(next, photo, index) {
+    const keepControls = !viewer?.open && controls?.getBoundingClientRect?.();
     image.replaceWith(next);
     image = next;
     displayedIndex = index;
+    if (opener) {
+      opener.hidden = false;
+      opener.href = photo.src;
+      opener.setAttribute('aria-label', '查看大图 · ' + photo.name);
+    }
+    if (lightbox) expand.hidden = false;
     cover.removeAttribute('data-photo-unavailable');
     credits.hidden = false;
     date.hidden = !photo.date;
@@ -85,6 +98,12 @@
         ? `已显示备用风景，${photo.name}`
         : `${photo.date}，${photo.name}，第 ${index + 1} 张，共 ${photos.length} 张`;
     }
+    if (viewer?.open) lightbox.refresh();
+    // Keep the paging controls under the pointer when image ratios change.
+    if (keepControls?.height > 0 && keepControls.top >= 0 && keepControls.bottom <= window.innerHeight) {
+      const delta = controls.getBoundingClientRect().top - keepControls.top;
+      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+    }
   }
 
   function showError() {
@@ -92,6 +111,7 @@
     error.textContent = message;
     error.hidden = false;
     status.textContent = message;
+    if (viewer?.open) lightbox.message(message);
   }
 
   async function recoverInitialImage() {
@@ -100,6 +120,8 @@
     const failedSrc = initialImage.getAttribute('src');
     initialImage.removeAttribute('src');
     initialImage.hidden = true;
+    if (opener) opener.hidden = true;
+    if (expand) expand.hidden = true;
     cover.setAttribute('data-photo-unavailable', '');
     date.hidden = true;
     name.textContent = '每日风景';
@@ -117,6 +139,10 @@
     }
   }
 
+  if (opener && expand && viewer && typeof viewer.showModal === 'function') {
+    lightbox = makeViewer();
+    expand.hidden = false;
+  }
   waitForImage(initialImage).catch(recoverInitialImage);
   if (!controls) return;
 
@@ -126,6 +152,7 @@
   function updateButtons() {
     newer.setAttribute('aria-disabled', requestedIndex === 0);
     older.setAttribute('aria-disabled', requestedIndex === photos.length - 1);
+    if (viewer?.open) lightbox.buttons();
   }
 
   async function move(step) {
@@ -163,22 +190,156 @@
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
 
-  let swipe = null;
-  cover.addEventListener('touchstart', event => {
-    swipe = event.touches.length === 1 && !event.target.closest('button') ? event.touches[0] : null;
-  }, { passive: true });
-  cover.addEventListener('touchend', event => {
-    const start = swipe;
-    swipe = null;
-    if (!start || event.touches.length) return;
-    const end = Array.from(event.changedTouches).find(touch => touch.identifier === start.identifier);
-    if (!end) return;
-    const dx = end.clientX - start.clientX;
-    const dy = end.clientY - start.clientY;
-    if (Math.abs(dx) >= 46 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
-  }, { passive: true });
-  cover.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
-
+  bindSwipe(cover, () => true);
   cover.setAttribute('data-swiping', '');
   controls.hidden = false;
+
+  function bindSwipe(el, enabled) {
+    let swipe = null;
+    el.addEventListener('touchstart', event => {
+      swipe = enabled() && event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    el.addEventListener('touchend', event => {
+      const start = swipe;
+      swipe = null;
+      if (!start || event.touches.length || !enabled()) return;
+      const end = Array.from(event.changedTouches).find(t => t.identifier === start.identifier);
+      if (!end) return;
+      const dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+      if (Math.abs(dx) >= 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        suppressClickUntil = Date.now() + 400;
+        move(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    el.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
+  }
+
+  function makeViewer() {
+    const part = key => viewer.querySelector('[data-view-' + key + ']');
+    const stage = part('stage'), full = part('original');
+    const picture = new Image();
+    picture.referrerPolicy = 'no-referrer';
+    picture.draggable = false;
+    stage.append(picture);
+    let scale = 1, drag = null, sourceId = 0, trigger = null;
+    const message = text => { part('message').textContent = text; };
+    const buttons = () => {
+      part('newer').setAttribute('aria-disabled', requestedIndex === 0);
+      part('older').setAttribute('aria-disabled', requestedIndex >= photos.length - 1);
+      part('in').setAttribute('aria-disabled', scale >= 4);
+      part('out').setAttribute('aria-disabled', scale <= 1);
+      part('fit').textContent = scale + '×';
+    };
+    function zoom(value, point) {
+      const w = image.naturalWidth, h = image.naturalHeight;
+      if (!w || !h) return;
+      const rect = stage.getBoundingClientRect();
+      const x = point ? point.clientX - rect.left : stage.clientWidth / 2;
+      const y = point ? point.clientY - rect.top : stage.clientHeight / 2;
+      const fit = Math.min(rect.width / w, rect.height / h);
+      const left = Math.max(0, (stage.clientWidth - w * fit * scale) / 2);
+      const top = Math.max(0, (stage.clientHeight - h * fit * scale) / 2);
+      const u = (stage.scrollLeft + x - left) / scale;
+      const v = (stage.scrollTop + y - top) / scale;
+      scale = Math.max(1, Math.min(4, value));
+      stage.classList.toggle('is-zoomed', scale > 1);
+      picture.style.width = scale === 1 ? '' : w * fit * scale + 'px';
+      picture.style.height = scale === 1 ? '' : h * fit * scale + 'px';
+      stage.scrollLeft = scale === 1 ? 0 : u * scale - x;
+      stage.scrollTop = scale === 1 ? 0 : v * scale - y;
+      buttons();
+    }
+    // The full-resolution Commons file is only fetched on explicit navigation.
+    async function originalLink() {
+      const id = ++sourceId;
+      full.hidden = true;
+      full.removeAttribute('href');
+      try {
+        const key = new URL(proof.href).searchParams.get('photo');
+        if (!/^p[0-9]{2,12}$/.test(key)) return;
+        const r = await fetch('/scenery/licenses/' + key + '.json', {credentials:'omit',redirect:'error'});
+        if (!r.ok || id !== sourceId) return;
+        const record = await r.json();
+        const url = new URL(record.original_file);
+        if (id !== sourceId || record.permanent_link !== source.href ||
+            record.used_image_url !== image.getAttribute('src') ||
+            url.origin !== 'https://upload.wikimedia.org' || url.username || url.password ||
+            !/^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/.+\.jpe?g$/i.test(url.pathname)) return;
+        full.href = url.href;
+        full.hidden = false;
+      } catch { /* The displayed photo can still be enlarged without metadata. */ }
+    }
+    function refresh() {
+      picture.alt = image.alt;
+      picture.src = image.currentSrc || image.src;
+      part('title').textContent = name.textContent;
+      part('author').textContent = [date.textContent, author.textContent, license.textContent].filter(Boolean).join(' · ');
+      part('nav').hidden = !controls;
+      part('count').textContent = displayedIndex < 0 ? '备用' : (displayedIndex+1) + ' / ' + photos.length;
+      message('');
+      zoom(1);
+      originalLink();
+    }
+    function open(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (Date.now() < suppressClickUntil || image.hidden || viewer.open) return;
+      trigger = event.currentTarget;
+      viewer.showModal();
+      refresh();
+    }
+    opener.addEventListener('click', open);
+    expand.addEventListener('click', open);
+    part('close').addEventListener('click', () => viewer.close());
+    part('newer').addEventListener('click', () => move(-1));
+    part('older').addEventListener('click', () => move(1));
+    part('in').addEventListener('click', () => zoom(scale * 2));
+    part('out').addEventListener('click', () => zoom(scale / 2));
+    part('fit').addEventListener('click', () => zoom(1));
+    stage.addEventListener('click', e => {
+      if (Date.now() < suppressClickUntil) return;
+      if (e.target === stage && scale === 1) { viewer.close(); return; }
+      zoom(scale === 1 ? 2 : 1, e);
+    });
+    stage.addEventListener('pointerdown', e => {
+      if (scale === 1 || e.pointerType === 'touch' || e.button !== 0) return;
+      drag = {id:e.pointerId,x:e.clientX,y:e.clientY,left:stage.scrollLeft,top:stage.scrollTop};
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+      if (Math.abs(dx)+Math.abs(dy) < 4) return;
+      suppressClickUntil = Date.now()+300;
+      stage.classList.add('is-dragging');
+      stage.scrollLeft = drag.left-dx;
+      stage.scrollTop = drag.top-dy;
+    });
+    stage.addEventListener('lostpointercapture', () => {
+      if (stage.classList.contains('is-dragging')) suppressClickUntil = Date.now()+300;
+      stage.classList.remove('is-dragging');
+      drag = null;
+    });
+    if (controls) bindSwipe(stage, () => scale === 1);
+    viewer.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        if (!controls) return;
+        move(e.key === 'ArrowLeft' ? -1 : 1);
+      } else if (e.key === '+' || e.key === '=') zoom(scale * 2);
+      else if (e.key === '-') zoom(scale / 2);
+      else if (e.key === '0') zoom(1);
+      else if (e.target === stage && (e.key === 'Enter' || e.key === ' ')) zoom(scale === 1 ? 2 : 1);
+      else return;
+      e.preventDefault();
+    });
+    window.addEventListener('resize', () => { if (viewer.open) zoom(1); });
+    viewer.addEventListener('close', () => {
+      ++sourceId;
+      drag = null;
+      picture.removeAttribute('src');
+      trigger?.focus({preventScroll:true});
+    });
+    return {refresh, buttons, message};
+  }
 })();

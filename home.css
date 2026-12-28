@@ -1,107 +1,68 @@
-/* Homepage only. Keep the center of the photo clear. */
+/* A full-width photograph keeps its own aspect ratio at every breakpoint. */
 #content.shell { width: 100%; }
-.top.shell {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  --ink: #fffdf7;
-  --sun: #ffc598;
-  --accent: #ffe2c2;
-  color: var(--ink);
-  text-shadow: 0 1px 5px #08253190;
-}
-.top a[aria-current] { color: var(--ink); }
-.top .brand img {
-  color-scheme: dark;
-  filter: drop-shadow(0 1px 3px #071b3066);
-}
-.top :focus-visible { outline-color: #ffe2c2; }
-
 .scenery { margin: 0; }
-.scenery-paused { height: 9rem; background: #174650; }
-.profile-cover {
-  position: relative;
-  height: 65vh;
-  height: clamp(21rem, max(65svh, min(36vw, 70svh)), 56rem);
-  background: #174650;
-}
+.scenery-paused { border-top: 1px solid var(--line); }
+.profile-cover { background: var(--line); }
 .profile-cover[data-photo-unavailable] {
+  height: min(30vh, 12rem);
   background: linear-gradient(165deg, #123743, #387470 62%, #185250);
 }
 .profile-cover[data-swiping] { touch-action: pan-y pinch-zoom; }
+.scenery-open { display: block; cursor: zoom-in; }
+.scenery-open:focus-visible { outline-offset: -4px; }
 .profile-lake {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
+  height: auto;
+  object-fit: contain;
 }
-.profile-cover::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 10rem;
-  background: linear-gradient(180deg, #071e32b8, #081f3266 44%, transparent);
-  pointer-events: none;
-}
-.profile-cover::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: clamp(6rem, 20%, 9rem);
-  background: linear-gradient(0deg, #071e32d9, #081f3259 66%, transparent);
-  pointer-events: none;
-}
-.scenery-overlay {
-  position: absolute;
-  z-index: 1;
-  inset: auto 0 clamp(.875rem, 2.3vw, 1.75rem);
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-  color: #fffdf7;
-  pointer-events: none;
-}
-.scenery-title {
-  display: grid;
-  gap: .3rem;
-  text-shadow: 0 1px 6px #071e32;
-  overflow-wrap: anywhere;
-}
-.scenery-title time { color: #ffe2c2; font-size: .8125rem; }
-.scenery-name {
-  font: 600 clamp(1.2rem, 2.55vw, 2.125rem)/1.25 var(--serif);
-  letter-spacing: .06em;
-}
-.scenery-controls {
+.scenery-toolbar {
   display: flex;
   align-items: center;
-  flex: none;
-  pointer-events: auto;
-  border: 1px solid #fffdf757;
-  border-radius: 2rem;
-  background: #071e32bf;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
 }
+.scenery-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.scenery-title time { font-size: .8125rem; }
+.scenery-name {
+  order: -1;
+  font: 600 clamp(1.15rem, 1.5vw, 1.45rem)/1.3 var(--serif);
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.scenery-actions, .scenery-controls, .scenery-expand {
+  display: flex;
+  align-items: center;
+}
+.scenery-actions { gap: .5rem; margin-inline: auto -.625rem; }
+.scenery-actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: .4rem;
+  color: var(--accent);
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+.scenery-actions .scenery-expand { gap: .45rem; justify-content: center; padding-inline: .625rem; font: inherit; }
 .scenery-controls button {
   display: grid;
   place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #fffdf7;
-  cursor: pointer;
 }
-.scenery-controls button[aria-disabled="true"] { color: #fffdf780; cursor: default; }
-.scenery-controls button:not([aria-disabled="true"]):hover { background: #fffdf727; color: #fffdf7; }
-.scenery-controls button:focus-visible { outline-color: #ffe2c2; outline-offset: -3px; }
+.scenery-actions button[aria-disabled="true"] { color:var(--muted); opacity:.48; cursor:default; }
+.scenery-actions button:not([aria-disabled="true"]):hover { background: var(--line); }
+.scenery-actions button:focus-visible { outline-offset: -3px; }
 .scenery-count { font: .75rem/1 var(--mono); white-space: nowrap; }
 .scenery-credit {
-  padding-block: .5rem;
+  padding-block: .8rem 1.1rem;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-size: .8125rem;
@@ -123,6 +84,49 @@
   .profile-lake.scenery-reveal { animation: scenery-reveal .18s ease-out; }
   @keyframes scenery-reveal { from { opacity: .82; } }
 }
+
+/* The photo, title bar and controls have separate rows in the full-window viewer. */
+.scenery-viewer {
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none;
+  position: fixed; inset: 0; padding: 0; margin: 0; border: 0;
+  color: #fffdf7; background: #091618; overflow: hidden;
+}
+.scenery-viewer::backdrop { background: #091618; }
+.scenery-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.viewer-top, .viewer-toolbar, .viewer-cluster { display: flex; align-items: center; }
+.viewer-top, .viewer-toolbar {
+  padding: .45rem clamp(.65rem, 3vw, 2.5rem);
+  justify-content: space-between;
+  gap: .5rem;
+}
+.viewer-top { padding-top: max(.45rem, env(safe-area-inset-top)); }
+.viewer-toolbar { padding-bottom: max(.45rem, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+.viewer-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1rem; overflow-wrap: anywhere; }
+.viewer-caption strong { font: 600 1.1rem/1.4 var(--serif); }
+.viewer-caption span { color: #c2d5d1; font-size: .82rem; }
+.viewer-stage {
+  min-height: 0; min-width: 0; display: flex; overflow: auto;
+  overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+  cursor: zoom-in; scrollbar-width: thin; scrollbar-color: #66817f #091618;
+}
+.viewer-stage img {
+  margin: auto; flex: none; width: 100%; height: 100%;
+  object-fit: contain; max-width: none; user-select: none;
+}
+.viewer-stage.is-zoomed { touch-action: pan-x pan-y; cursor: grab; }
+.viewer-stage.is-dragging { cursor: grabbing; }
+.viewer-cluster { gap: .125rem; }
+.scenery-viewer button, .viewer-toolbar a {
+  cursor: pointer; display: grid; place-items: center; flex: none;
+  min-width: 44px; height: 44px; padding: 0; background: none;
+  border: none; border-radius: 50%; font: 1.5rem/1 var(--sans); color: inherit;
+}
+.scenery-viewer button[aria-disabled=true] { opacity: .35; cursor: default; }
+.scenery-viewer button:not([aria-disabled=true]):hover { background: #ffffff1c; }
+.scenery-viewer [data-view-fit], .viewer-cluster span { font: .875rem/1 var(--mono); white-space: nowrap; }
+.viewer-toolbar a { font-size: .875rem; border-radius: 0; color: #bde2db; }
+.viewer-toolbar a:hover { text-decoration: underline; }
+.scenery-viewer :focus-visible { outline: 2px solid #bde2db; outline-offset: -3px; }
 
 .home-content {
   display: grid;
@@ -159,14 +163,6 @@
 #latest-title { line-height: 2.25rem; }
 #latest .story h3 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); }
 
-@media (max-width: 840px) {
-  .profile-cover { height: clamp(17rem, 46svh, 32rem); }
-  .profile-lake { object-position: 65% 40%; }
-  .profile-cover::before {
-    height: 11.5rem;
-    background: linear-gradient(180deg, #061c2bc2, #061c2b85 55%, transparent);
-  }
-}
 @media (max-width: 759px) {
   .home-content {
     grid-template-columns: minmax(0, 1fr);
@@ -182,6 +178,17 @@
   .profile-email { min-height: 44px; }
   .scenery-links > a { padding-block: .5rem; }
 }
-@media (max-height: 540px) and (orientation: landscape) {
-  .profile-cover { height: clamp(14rem, 60svh, 20rem); }
+@media (max-width: 600px) {
+  .scenery-title { display: grid; gap: .2rem; flex: 1 1 6rem; }
+  .scenery-title time { font-size: .75rem; }
+  .scenery-actions { gap: 0; }
+  .scenery-expand span { display: none; }
+  .scenery-credit-row { margin-top: .5rem; }
+  .scenery-toolbar { column-gap: .375rem; }
+  .viewer-caption { display: grid; }
+  .viewer-toolbar { gap: .2rem; padding-inline: .4rem; }
+  .viewer-cluster { gap: 0; }
+  .viewer-cluster span, .scenery-viewer [data-view-fit] { font-size: .75rem; }
+  .viewer-toolbar button { min-width: 39px; }
+  .viewer-toolbar a { font-size: .8rem; }
 }
