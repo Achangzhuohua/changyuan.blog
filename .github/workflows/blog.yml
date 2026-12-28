@@ -43,6 +43,7 @@ jobs:
           cat > "$RUNNER_TEMP/blog-history.py" <<'PY'
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
+          import json
           import re
           import subprocess
           import yaml
@@ -102,7 +103,7 @@ jobs:
               return match, node, data.get("published", True)
 
 
-          def metadata(versions):
+          def metadata(versions, days):
               result = {}
               for blob, stamp in versions:
                   if not result:
@@ -115,6 +116,9 @@ jobs:
                       if not public:
                           continue
                   when = datetime.fromtimestamp(int(stamp), ZONE).isoformat()
+                  day = when[:10]
+                  counts = days.setdefault(day, {"day": day, "publishes": 0, "edits": 0})
+                  counts["edits" if result else "publishes"] += 1
                   if not result:
                       result = {"date": when, "edit_count": 0}
                   else:
@@ -150,6 +154,7 @@ jobs:
               raise ValueError("Full Git history required")
           live = histories()
           pending = {}
+          calendar = {}
           for entry in git("ls-files", "--stage", "-z", "--", "_posts").split(b"\0"):
               if not entry.endswith(b".md"):
                   continue
@@ -161,10 +166,13 @@ jobs:
                   raise ValueError(f"Unsafe post path {path!r}")
               try:
                   old = path.read_bytes().decode()
-                  parse(old)
-                  values = metadata(live[name])
+                  public_now = parse(old)[2]
+                  days = {}
+                  values = metadata(live[name], days)
                   if values is None:
                       continue
+                  if public_now and days:
+                      calendar[path.as_posix()] = list(days.values())
                   new = update(old, values)
                   if old != new:
                       parse(new)
@@ -173,6 +181,13 @@ jobs:
                   raise ValueError(f"Cannot sync {path!r}") from error
 
           # Validate all posts before writing any.
+          stats = Path("_data/writing_days.json")
+          if stats.parent.is_symlink() or stats.is_symlink():
+              raise ValueError("Unexpected statistics path")
+          stats.parent.mkdir(exist_ok=True)
+          payload = json.dumps(calendar, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+          if not stats.exists() or stats.read_bytes() != payload.encode():
+              pending[stats] = payload.encode()
           for path, content in pending.items():
               path.write_bytes(content)
           PY
@@ -180,8 +195,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for try in 1 2 3; do
             python -I "$RUNNER_TEMP/blog-history.py"
-            if git diff --quiet -- _posts; then exit 0; fi
-            git add -u -- _posts
+            git add -- _data/writing_days.json
+            if [ -d _posts ]; then git add -u -- _posts; fi
+            if git diff --cached --quiet; then exit 0; fi
             git commit -qm 'chore: sync blog timestamps'
             if git push origin HEAD:main; then exit 0; fi
             sleep 3
