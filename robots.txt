@@ -1,0 +1,7 @@
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Claude-Agent
+Disallow: /
+
+Sitemap: https://changyuan.blog/sitemap.xml
