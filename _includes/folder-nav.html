@@ -1,0 +1,94 @@
+{% comment %}
+  Links use the stable source path, so renaming or moving a folder never moves
+  its posts or changes a permalink. A missing parent is a root. Break one edge
+  per cycle in path order to keep every branch reachable after a bad selection.
+{% endcomment %}
+{% assign nodes = site.folders | sort: 'relative_path' %}
+{% assign folder_keys = nodes | map: 'relative_path' %}
+{% assign checked = '' | split: ',' %}
+{% assign cut = '' | split: ',' %}
+{% for start in nodes %}
+  {% if checked contains start.relative_path %}{% continue %}{% endif %}
+  {% assign trail = '' | split: ',' %}
+  {% assign cursor = start %}
+  {% for step in nodes %}
+    {% assign trail = trail | push: cursor.relative_path %}
+    {% unless folder_keys contains cursor.parent_folder %}{% break %}{% endunless %}
+    {% if checked contains cursor.parent_folder %}{% break %}{% endif %}
+    {% if trail contains cursor.parent_folder %}
+      {% assign cut = cut | push: cursor.parent_folder %}
+      {% break %}
+    {% endif %}
+    {% assign cursor = nodes | where: 'relative_path', cursor.parent_folder | first %}
+  {% endfor %}
+  {% assign checked = checked | concat: trail %}
+{% endfor %}
+{% assign ordered = nodes | sort: 'title' %}
+{% assign child_count = 0 %}
+{% capture folder_cards %}
+  {% for node in ordered %}
+    {% assign upstream = node.parent_folder %}
+    {% unless folder_keys contains upstream %}{% assign upstream = nil %}{% endunless %}
+    {% if cut contains node.relative_path %}{% assign upstream = nil %}{% endif %}
+    {% if page.section == 'folder' and upstream != page.relative_path %}{% continue %}{% endif %}
+    {% assign child_count = child_count | plus: 1 %}
+    {% assign members = site.posts | where: 'folder', node.relative_path %}
+    {% assign descendants = nodes | where: 'parent_folder', node.relative_path %}
+    {% assign direct = 0 %}
+    {% for child in descendants %}
+      {% unless cut contains child.relative_path %}{% assign direct = direct | plus: 1 %}{% endunless %}
+    {% endfor %}
+    <li{% if page.section == 'archive' and upstream %} data-nested hidden{% endif %}>
+      <a class="folder" href="{{ node.url | relative_url }}">
+        <svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true" fill="none">
+          <path d="M2.5 26V6A2.5 2.5 0 0 1 5 3.5h9L18 8h12A2.5 2.5 0 0 1 32.5 10.5V26Z" fill="currentColor" opacity=".75"/>
+          <path d="M5 11h25v11H5z" fill="var(--paper)"/>
+          <path d="M1.5 15a2 2 0 0 1 2-2h29a2 2 0 0 1 2 2L33 26a3 3 0 0 1-3 2.5H6A3 3 0 0 1 3 26Z" fill="currentColor"/>
+        </svg>
+        <strong>{{ node.title | escape }}{% if page.section == 'archive' and upstream %}
+          {% assign owner = nodes | where: 'relative_path', upstream | first %}
+          <small class="subpath">上级 · {{ owner.title | escape }}</small>{% endif %}</strong>
+        <span class="count">{% if direct > 0 %}{{ direct }} 个子文件夹{% if members.size > 0 %} · {% endif %}{% endif %}{% if direct == 0 or members.size > 0 %}{{ members.size }} 篇{% endif %}</span>
+        <span aria-hidden="true" class="chevron">›</span>
+      </a>
+    </li>
+  {% endfor %}
+{% endcapture %}
+<style>
+  .folder-path{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:17px;font-size:14px;color:var(--muted)}
+  .folder-path a{color:var(--accent);overflow-wrap:anywhere}
+  .folder-path a:hover{text-decoration:underline;text-underline-offset:4px}
+  .folder-path span{opacity:.6}
+  .folder-reader .folders{grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr))}
+  .folder-reader .folders:has(li){padding:22px 0 6px}
+  .folder-nav .subpath{display:block;color:var(--muted);font:13px/1.5 var(--sans);margin-top:4px}
+  .folder-nav .count{white-space:normal;text-align:right;max-width:10em}
+  @media(max-width:480px){
+    .folder-nav .folder{grid-template-columns:33px minmax(0,1fr) auto;gap:1px 12px;padding:15px}
+    .folder-nav svg{grid-column:1;grid-row:1/3}
+    .folder-nav strong,.folder-nav .count{grid-column:2;text-align:left;max-width:none}
+    .folder-nav .chevron{grid-column:3;grid-row:1/3}
+  }
+</style>
+{% if page.section == 'folder' %}
+  {% assign ancestors = '' | split: ',' %}
+  {% assign cursor = page %}
+  {% for step in nodes %}
+    {% if cut contains cursor.relative_path %}{% break %}{% endif %}
+    {% unless folder_keys contains cursor.parent_folder %}{% break %}{% endunless %}
+    {% assign cursor = nodes | where: 'relative_path', cursor.parent_folder | first %}
+    {% assign ancestors = ancestors | unshift: cursor %}
+  {% endfor %}
+  <div class="folder-path" role="navigation" aria-label="返回上级文件夹">
+    <a href="{{ '/archive/' | relative_url }}">← 全部归档</a>
+    {% for parent in ancestors %}
+      <span aria-hidden="true">/</span>
+      <a href="{{ parent.url | relative_url }}">{{ parent.title | escape }}</a>
+    {% endfor %}
+  </div>
+  <header class="section-top">
+    <h1>{{ page.title | escape }}</h1>
+    <span class="count">{% if child_count > 0 %}{{ child_count }} 个子文件夹{% if folder_posts.size > 0 %} · {% endif %}{% endif %}{% if child_count == 0 or folder_posts.size > 0 %}{{ folder_posts.size }} 篇{% endif %}</span>
+  </header>
+{% endif %}
+<ul class="folders folder-nav" aria-label="{% if page.section == 'folder' %}子文件夹{% else %}归档文件夹{% endif %}">{{ folder_cards }}</ul>
