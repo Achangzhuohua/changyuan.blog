@@ -1,12 +1,31 @@
 ---
 layout: default
 section: home
+profile:
+  role: "算法助理工程师"
+  email: "changyuan.apple@gmail.com"
 ---
-<section class="intro">
-  <h1 class="sr-only" translate="no">{{ site.title | escape }}</h1>
-  <img class="lake" src="{{ '/moraine-lake.jpg' | relative_url }}" width="3840" height="2160" alt="加拿大班夫国家公园，晨光下的梦莲湖和群山倒影" fetchpriority="high">
+<section class="profile-cover" aria-labelledby="profile-name">
+  <img class="profile-lake" src="{{ '/moraine-lake.jpg' | relative_url }}" width="3840" height="2160" alt="" fetchpriority="high">
+  <div class="profile-inner shell">
+    <div class="profile-copy">
+      <h1 id="profile-name" translate="no">{{ site.title | escape }}</h1>
+      <p class="profile-role">{{ page.profile.role | escape }}</p>
+      <a class="profile-email" href="mailto:{{ page.profile.email | escape }}" translate="no">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.8"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        <span>{{ page.profile.email | escape }}</span>
+      </a>
+    </div>
+    <a class="jump-latest" href="#latest" aria-label="跳到最新文章">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v17m-7-7 7 7 7-7"/>
+      </svg>
+    </a>
+  </div>
 </section>
-<section class="latest">
+<section id="latest" class="latest shell" tabindex="-1">
   <div class="section-top"><h2>最新文章</h2><a href="{{ '/archive/' | relative_url }}">全部归档 <span aria-hidden="true">↗</span></a></div>
   {% for post in site.posts limit:8 %}
     <article class="entry tagged">

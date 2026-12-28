@@ -1,0 +1,118 @@
+/* Loaded only on the homepage. The photograph sits behind the masthead. */
+#content.shell { width: 100%; }
+.top.shell {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  --ink: #fffdf7;
+  --sun: #ffc598;
+  --accent: #ffe2c2;
+  color: var(--ink);
+  text-shadow: 0 1px 6px #08253160;
+}
+.top a[aria-current] { color: var(--ink); }
+.top :focus-visible, .profile-cover :focus-visible { outline-color: #ffe2c2; }
+
+.profile-cover {
+  --softness: clamp(5px, .49vw, 10.5px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  min-height: 660px;
+  min-height: clamp(min(41.25rem, 86svh), 76svh, 64rem);
+  padding-block: 11rem clamp(5rem, 11svh, 9rem);
+  color: #fffdf7;
+  background: #174650;
+}
+/* Overscan by three blur radii to keep the outside edges solid. */
+.profile-lake {
+  position: absolute;
+  inset: calc(-3 * var(--softness));
+  width: calc(100% + 6 * var(--softness));
+  height: calc(100% + 6 * var(--softness));
+  object-fit: cover;
+  object-position: 54% 33%;
+  filter: blur(var(--softness));
+  z-index: -2;
+  pointer-events: none;
+}
+.profile-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8,25,36,.68), rgba(8,25,36,.06) 28%, transparent 40%, rgba(4,30,39,.48) 100%),
+    radial-gradient(ellipse 72% 76% at 16% 82%, rgba(4,26,35,.64), transparent 90%);
+}
+.profile-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.profile-copy { min-width: 0; text-shadow: 0 2px 16px #071d2838; }
+#profile-name {
+  font: 400 clamp(3.25rem, 6.4vw, 6rem)/1.12 Georgia, "Times New Roman", serif;
+  color: inherit;
+  letter-spacing: -.045em;
+  margin-inline-start: -.042em;
+}
+.profile-role {
+  margin-top: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  letter-spacing: .12em;
+}
+.profile-role::before { content: ""; width: 1.8em; height: 2px; background: #ffbf8e; }
+.profile-email {
+  display: inline-flex;
+  vertical-align: top;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  margin-top: 1.35rem;
+  font-size: 1rem;
+  letter-spacing: .014em;
+  color: #f1faf9;
+  max-width: 100%;
+}
+.profile-email span { overflow-wrap: anywhere; }
+.profile-email svg { flex: none; }
+.profile-email:hover { color: #ffdbb7; text-decoration: underline; text-underline-offset: .3em; }
+.jump-latest {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ffffff96;
+  border-radius: 50%;
+  background: #0b27332e;
+}
+.jump-latest:hover { background: #fffdf7; color: #103f47; }
+#latest { padding-top: clamp(2.25rem, 4vw, 3.75rem); }
+#latest:focus { outline: none; }
+@media (max-width: 840px) {
+  .profile-cover {
+    min-height: 540px;
+    min-height: clamp(29rem, 72svh, 46rem);
+    padding-block: 10.5rem clamp(3.5rem, 9svh, 6rem);
+  }
+  .profile-lake { object-position: 71% 40%; }
+  .profile-cover::before {
+    background: linear-gradient(180deg, #061c2bc7, #091e2b7a 20%, #08232e14 39%, #0525319e 76%, #042736b3);
+  }
+  #profile-name { font-size: clamp(2rem, 10.5vw, 3.75rem); }
+  .profile-role { margin-top: .85rem; font-size: 1rem; }
+  .profile-email { font-size: .9375rem; margin-top: .7rem; }
+}
+@media (max-width: 600px) {
+  .profile-inner { display: block; }
+  .jump-latest { position: absolute; right: 5%; bottom: 1.25rem; border: none; background: none; }
+  .profile-cover { padding-bottom: max(4.5rem, 10svh); }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .profile-cover { min-height: 100svh; padding-bottom: 2rem; }
+  .profile-cover::before { background: linear-gradient(#061c2bc4, #08232e5e 45%, #042736ba); }
+  .jump-latest { display: none; }
+}
