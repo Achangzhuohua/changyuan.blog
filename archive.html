@@ -14,23 +14,7 @@ section: archive
     </label>
   </header>
   {% assign folders = site.folders | sort: 'title' %}
-  <ul class="folders">
-    {% for folder in folders %}
-      {% assign members = site.posts | where: 'folder', folder.relative_path %}
-      <li>
-        <a class="folder" href="{{ folder.url | relative_url }}">
-          <svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true" fill="none">
-            <path d="M2.5 26V6A2.5 2.5 0 0 1 5 3.5h9L18 8h12A2.5 2.5 0 0 1 32.5 10.5V26Z" fill="currentColor" opacity=".75"/>
-            <path d="M5 11h25v11H5z" fill="var(--paper)"/>
-            <path d="M1.5 15a2 2 0 0 1 2-2h29a2 2 0 0 1 2 2L33 26a3 3 0 0 1-3 2.5H6A3 3 0 0 1 3 26Z" fill="currentColor"/>
-          </svg>
-          <strong>{{ folder.title | escape }}</strong>
-          <span class="count">{{ members.size }} 篇</span>
-          <span aria-hidden="true" class="chevron">›</span>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
+  {% include folder-nav.html %}
   <div id="tag-cloud" aria-label="全部标签" hidden></div>
   <ul class="post-list">
     {% for post in site.posts %}
@@ -84,7 +68,9 @@ section: archive
       const term = search.value.trim().toLowerCase();
       let found = false;
       for (const row of folders) {
-        row.hidden = !!selected || !row.querySelector('strong').textContent.toLowerCase().includes(term);
+        row.hidden = !!selected || (term
+          ? !row.querySelector('strong').textContent.toLowerCase().includes(term)
+          : row.hasAttribute('data-nested'));
         if (!row.hidden) found = true;
       }
       for (const {row, tags} of articles) {
