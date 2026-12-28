@@ -1,4 +1,4 @@
-/* Homepage only. Leave the lake clear except for contrast behind navigation. */
+/* Homepage only. Keep the center of the photo clear. */
 #content.shell { width: 100%; }
 .top.shell {
   position: absolute;
@@ -17,12 +17,15 @@
 }
 .top :focus-visible { outline-color: #ffe2c2; }
 
+.scenery { margin: 0; }
+.scenery-paused { height: 9rem; background: #174650; }
 .profile-cover {
   position: relative;
   height: 65vh;
   height: clamp(21rem, max(65svh, min(36vw, 70svh)), 56rem);
   background: #174650;
 }
+.profile-cover[data-swiping] { touch-action: pan-y pinch-zoom; }
 .profile-lake {
   display: block;
   width: 100%;
@@ -30,13 +33,92 @@
   object-fit: cover;
   object-position: 50% 22%;
 }
-.profile-cover::after {
+.profile-cover::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 10rem;
   background: linear-gradient(180deg, #071e32b8, #081f3266 44%, transparent);
   pointer-events: none;
+}
+.profile-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(6rem, 20%, 9rem);
+  background: linear-gradient(0deg, #071e32d9, #081f3259 66%, transparent);
+  pointer-events: none;
+}
+.scenery-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 clamp(.875rem, 2.3vw, 1.75rem);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  color: #fffdf7;
+  pointer-events: none;
+}
+.scenery-title {
+  display: grid;
+  gap: .3rem;
+  text-shadow: 0 1px 6px #071e32;
+  overflow-wrap: anywhere;
+}
+.scenery-title time { color: #ffe2c2; font-size: .8125rem; }
+.scenery-name {
+  font: 600 clamp(1.2rem, 2.55vw, 2.125rem)/1.25 var(--serif);
+  letter-spacing: .06em;
+}
+.scenery-controls {
+  display: flex;
+  align-items: center;
+  flex: none;
+  pointer-events: auto;
+  border: 1px solid #fffdf757;
+  border-radius: 2rem;
+  background: #071e32bf;
+}
+.scenery-controls button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fffdf7;
+  cursor: pointer;
+}
+.scenery-controls button[aria-disabled="true"] { color: #fffdf780; cursor: default; }
+.scenery-controls button:not([aria-disabled="true"]):hover { background: #fffdf727; color: #fffdf7; }
+.scenery-controls button:focus-visible { outline-color: #ffe2c2; outline-offset: -3px; }
+.scenery-count { font: .75rem/1 var(--mono); white-space: nowrap; }
+.scenery-credit {
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.scenery-credit-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+.scenery-byline { overflow-wrap: anywhere; min-width: 0; }
+.scenery-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .875rem; }
+.scenery-credit a { color: var(--accent); }
+.scenery-credit a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.scenery-error { margin-top: .25rem; color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-lake.scenery-reveal { animation: scenery-reveal .18s ease-out; }
+  @keyframes scenery-reveal { from { opacity: .82; } }
 }
 
 .home-content {
@@ -77,7 +159,7 @@
 @media (max-width: 840px) {
   .profile-cover { height: clamp(17rem, 46svh, 32rem); }
   .profile-lake { object-position: 65% 40%; }
-  .profile-cover::after {
+  .profile-cover::before {
     height: 11.5rem;
     background: linear-gradient(180deg, #061c2bc2, #061c2b85 55%, transparent);
   }
@@ -95,6 +177,7 @@
 }
 @media (pointer: coarse) {
   .profile-email { min-height: 44px; }
+  .scenery-links > a { padding-block: .5rem; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   .profile-cover { height: clamp(14rem, 60svh, 20rem); }

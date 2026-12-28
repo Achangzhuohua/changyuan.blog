@@ -1,0 +1,5 @@
+---
+layout: none
+---
+{% assign cover = site.data.scenery.photos | first %}
+{"src":{{ cover.src | jsonify }}}

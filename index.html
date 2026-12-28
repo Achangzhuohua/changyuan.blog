@@ -7,9 +7,54 @@ profile:
     - "changyuan.apple@gmail.com"
     - "schangchis@gmail.com"
 ---
-<div class="profile-cover">
-  <img class="profile-lake" src="{{ '/moraine-lake.jpg' | relative_url }}" width="3840" height="2160" alt="晨光下的梦莲湖与群山，加拿大班夫国家公园" fetchpriority="high">
-</div>
+{% assign scenery_photos = site.data.scenery.photos %}
+{% assign scenery_count = scenery_photos.size | default: 0 | at_most: 7 %}
+{% assign fallback_photo = site.data.scenery.fallback %}
+{% if scenery_count > 0 %}
+  {% assign first_photo = scenery_photos | first %}
+<figure class="scenery" data-scenery aria-label="每日风景">
+  <div class="profile-cover" data-scenery-cover>
+    <img class="profile-lake" data-scenery-image src="{{ first_photo.src | relative_url | escape }}" alt="{{ first_photo.name | escape }}" fetchpriority="high">
+    <div class="scenery-overlay shell">
+      <div class="scenery-title">
+        <time data-scenery-date{% if first_photo.date %} datetime="{{ first_photo.date | escape }}"{% else %} hidden{% endif %}>{{ first_photo.date | escape }}</time>
+        <span class="scenery-name" data-scenery-name>{{ first_photo.name | escape }}</span>
+      </div>
+      {% if scenery_count > 1 %}
+        <div class="scenery-controls" data-scenery-controls role="group" aria-label="切换风景照片" hidden>
+          <button type="button" data-scenery-direction="-1" aria-label="较新一张" aria-disabled="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+          </button>
+          <span class="scenery-count" data-scenery-count aria-hidden="true">1 / {{ scenery_count }}</span>
+          <button type="button" data-scenery-direction="1" aria-label="较早一张" aria-disabled="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <template data-scenery-photos>
+    {% for photo in scenery_photos limit: 7 %}
+      <span data-src="{{ photo.src | relative_url | escape }}" data-date="{{ photo.date | escape }}" data-name="{{ photo.name | escape }}" data-author="{{ photo.author | escape }}" data-license="{{ photo.license | escape }}" data-source="{{ photo.source | escape }}" data-proof="{{ photo.proof | relative_url | escape }}"></span>
+    {% endfor %}
+  </template>
+  <span hidden data-scenery-fallback data-src="{{ fallback_photo.src | relative_url | escape }}" data-name="{{ fallback_photo.name | escape }}" data-author="{{ fallback_photo.author | escape }}" data-license="{{ fallback_photo.license | escape }}" data-source="{{ fallback_photo.source | escape }}" data-proof="{{ fallback_photo.proof | relative_url | escape }}"></span>
+  <figcaption class="scenery-credit shell">
+    <div class="scenery-credit-row">
+      <p class="scenery-byline"><span data-scenery-author>{{ first_photo.author | escape }}</span><span aria-hidden="true"> · </span><span data-scenery-license>{{ first_photo.license | escape }}</span></p>
+      <div class="scenery-links">
+        <a data-scenery-source href="{{ first_photo.source | escape }}">图片来源 <span aria-hidden="true">↗</span></a>
+        <a data-scenery-proof href="{{ first_photo.proof | relative_url | escape }}">授权存档</a>
+      </div>
+    </div>
+    <p class="scenery-error" data-scenery-error hidden></p>
+    <p class="sr-only" data-scenery-status role="status"></p>
+  </figcaption>
+</figure>
+<script defer src="{{ '/scenery.js' | relative_url | escape }}?v={{ site.time | date: '%s' }}"></script>
+{% else %}
+<div class="scenery-paused" aria-hidden="true"></div>
+{% endif %}
 <div class="home-content shell">
   <section class="profile-copy" aria-labelledby="profile-name">
     <h1 id="profile-name" translate="no">{{ page.profile.name | escape }}</h1>

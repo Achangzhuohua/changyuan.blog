@@ -242,13 +242,18 @@
     });
     return qrEngine;
   }
-  function photo() {
+  async function photo() {
+    // Share cards use the same checked daily photograph as the blog.
+    const cover = await limit(fetch(new URL('scenery-card.json', assets), {
+      credentials: 'omit', cache: 'no-cache', redirect: 'error'
+    }).then(r => r.ok ? r.json() : null).catch(() => null), 2500, null);
+    if (!/^\/scenery\/p[0-9]{2,4}\.jpg$/.test(cover?.src || '')) return null;
     return limit(new Promise(resolve => {
       const image = new Image();
       image.crossOrigin = 'anonymous';
       image.onload = () => resolve(image);
       image.onerror = () => resolve(null);
-      image.src = new URL('moraine-lake.jpg', assets).href;
+      image.src = new URL(cover.src.slice(1), assets).href;
     }), 6000, null);
   }
 

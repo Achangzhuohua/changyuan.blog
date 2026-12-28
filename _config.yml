@@ -28,3 +28,4 @@ defaults:
       sitemap: false
 exclude:
   - README.md
+  - moraine-lake.jpg
