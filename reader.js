@@ -3,7 +3,6 @@
 
   const article = document.querySelector('main.shell > article.reading');
   const prose = article?.querySelector(':scope > .prose');
-  if (!prose) return;
 
   const assets = new URL('.', document.currentScript?.src || new URL('/', location.href));
   const element = (tag, className) => {
@@ -12,8 +11,10 @@
     return node;
   };
 
+  const loaded = new Map();
   function loadAsset(filename, tag) {
-    return new Promise((resolve, reject) => {
+    if (loaded.has(filename)) return loaded.get(filename);
+    const task = new Promise((resolve, reject) => {
       const node = element(tag);
       const url = new URL(filename, assets).href;
       if (tag === 'link') {
@@ -23,9 +24,11 @@
         node.src = url;
       }
       node.onload = resolve;
-      node.onerror = reject;
+      node.onerror = error => { loaded.delete(filename); reject(error); };
       document.head.append(node);
     });
+    loaded.set(filename,task);
+    return task;
   }
 
   function articleOutline() {
@@ -201,9 +204,9 @@
     return schedule;
   }
 
-  function fencedBlocks(language) {
+  function fencedBlocks(language, scope) {
     const marker = `.language-${language}`;
-    return [...prose.querySelectorAll('pre')].filter(pre =>
+    return [...scope.querySelectorAll('pre')].filter(pre =>
       pre.matches(marker) || pre.querySelector(`code${marker}`) || pre.closest(`div${marker}.highlighter-rouge`)
     );
   }
@@ -251,8 +254,8 @@
     return formulas;
   }
 
-  function mathSources() {
-    const formulas = [...fencedBlocks('math'), ...fencedBlocks('latex')]
+  function mathSources(prose) {
+    const formulas = [...fencedBlocks('math', prose), ...fencedBlocks('latex', prose)]
       .map(node => ({ node, source: node.textContent.trim(), display: true }));
     const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
     const textNodes = [];
@@ -288,8 +291,8 @@
     return formulas;
   }
 
-  async function renderMath() {
-    const formulas = mathSources();
+  async function renderMath(scope) {
+    const formulas = mathSources(scope);
     if (!formulas.some(formula => formula.source)) return;
     await Promise.all([loadAsset('math-engine.js', 'script'), loadAsset('math-engine.css', 'link')]);
     for (const { node, source, display } of formulas) {
@@ -329,8 +332,9 @@
     return frame;
   }
 
-  async function renderDiagrams() {
-    const blocks = fencedBlocks('mermaid').filter(node => node.textContent.trim());
+  let chartId = 0;
+  async function renderDiagrams(scope) {
+    const blocks = fencedBlocks('mermaid',scope).filter(node => node.textContent.trim());
     if (!blocks.length) return;
     await loadAsset('diagram-engine.js', 'script');
     const mermaid = window.mermaid;
@@ -344,7 +348,7 @@
     });
     for (const [index, block] of blocks.entries()) {
       try {
-        const result = await mermaid.render(`cy-mermaid-${index + 1}`, block.textContent.trim());
+        const result = await mermaid.render(`cy-mermaid-${++chartId}`, block.textContent.trim());
         const frame = diagramFrame(result);
         const figure = element('figure', 'reader-diagram');
         figure.setAttribute('tabindex', '0');
@@ -357,8 +361,23 @@
     }
   }
 
+  window.BlogRender = scope => Promise.allSettled([renderMath(scope), renderDiagrams(scope)]);
+  if(!prose)return;
   article.classList.add('reader-ready');
-  const refreshProgress = readingProgress(articleOutline());
-  renderMath().catch(() => {}).finally(refreshProgress);
-  renderDiagrams().catch(() => {}).finally(refreshProgress);
+  const outline = articleOutline();
+  const refreshProgress = readingProgress(outline);
+  function alignHash(){
+    if(!location.hash)return;
+    let term;
+    try {term=decodeURIComponent(location.hash.slice(1));}catch(_){return;}
+    const found=outline.find(x=>x.heading.id===term)||outline.find(x=>x.link.textContent===term);
+    if(found)found.heading.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange',alignHash);
+  const initialHash=location.hash;
+  let moved=false;
+  for(const name of ['pointerdown','wheel','touchstart','keydown'])window.addEventListener(name,()=>{moved=true},{once:true,passive:true});
+  const align=()=>{if(!moved&&initialHash&&location.hash===initialHash)alignHash()};
+  window.addEventListener('load',align,{once:true});
+  window.BlogRender(prose).finally(()=>{refreshProgress();align()});
 })();

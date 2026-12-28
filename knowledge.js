@@ -27,10 +27,24 @@
     const byFile = new Map(), byURL = new Map(), byTitle = new Map();
     const folderURLs = new Map(data.folders.map(folder => [folder.path,folder.url]));
     const folders = data.folders.map(f => ({...f, parent:folderURLs.get(f.parentKey)||''}));
+    const parentMap=new Map(folders.map(f=>[f.url,f]));
+    for(const f of [...folders].sort((a,b)=>a.path.localeCompare(b.path))){
+      let node=f;
+      const visited=new Set();
+      while(node?.parent){
+        if(visited.has(node.url)){node.parent='';break}
+        visited.add(node.url);
+        node=parentMap.get(node.parent);
+      }
+    }
     const posts = data.posts.map(item => {
       const tags = [...new Set([item.category,...(item.tags || [])].filter(Boolean)
         .flatMap(s=>String(s).split(/[,，、]/)).map(plain).filter(Boolean))];
-      const post = {...item, tags, folder:folderURLs.get(item.folderKey)||'', links:[], incoming:[]};
+      const post = {...item, tags, folder:folderURLs.get(item.folderKey)||'', links:[], incoming:[], headings:[]};
+      if(!Array.isArray(post.activity)||!post.activity.length){
+        const day=post.date.replaceAll('.','-');
+        post.activity=[{day,publishes:1,edits:0}];
+      }
       byFile.set(post.path,post);
       byURL.set(pathKey(post.url),post);
       const id=key(post.title);
@@ -47,7 +61,17 @@
       const template=el('template');
       template.innerHTML=post.html || '';
       const root=template.content;
-      root.querySelectorAll('script,style,iframe,noscript').forEach(n=>n.remove());
+      root.querySelectorAll('script,style,iframe,noscript,object').forEach(n=>n.remove());
+      const ids=new Set();
+      for(const heading of root.querySelectorAll('h2,h3,h4')){
+        const title=plain(heading.textContent);
+        if(!title||heading.closest('[hidden]'))continue;
+        const base=heading.id||title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu,'-').replace(/^-|-$/g,'')||'section';
+        let id=base;
+        for(let suffix=2;ids.has(id);suffix++)id=base+'-'+suffix;
+        ids.add(id);
+        post.headings.push({title,id,level:Number(heading.tagName[1]),url:post.url+'#'+encodeURIComponent(id)});
+      }
       const linked=new Set();
       const add=p=>{if (p && p!==post) linked.add(p.url)};
       for (const ref of post.connections || []) add(byFile.get(ref));
@@ -58,12 +82,15 @@
         } catch (_) {}
       }
       for (const node of root.querySelectorAll('p,li,div,h1,h2,h3,h4,td,br')) node.append(' ');
-      post.text=plain(root.textContent);
+      const readText=()=>Array.from(root.childNodes,n=>n.textContent||'').join(' ');
+      post.text=plain(readText());
       post.excerpt=post.text.slice(0,100);
+      const spaced=post.text.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu,' $& ');
+      post.words=(spaced.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]).length;
+      post.minutes=Math.max(1,Math.ceil(post.words/350));
       root.querySelectorAll('code,pre,a,kbd,samp').forEach(n=>n.remove());
-      for (const match of root.textContent.matchAll(wiki)) add(resolve(match[1])?.post);
+      for (const match of readText().matchAll(wiki)) add(resolve(match[1])?.post);
       post.links=[...linked];
-      delete post.html;
     }
     for (const post of posts) {
       for (const target of post.links) byURL.get(pathKey(target))?.incoming.push(post.url);

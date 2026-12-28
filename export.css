@@ -1,0 +1,100 @@
+.cy-export-status {
+  position: fixed;
+  inset: auto 50% 24px auto;
+  transform: translateX(50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 24px #10292d24;
+  z-index: 20;
+}
+.cy-card {
+  width: min(480px, calc(100% - 28px));
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 18px 80px #06151544;
+  overscroll-behavior: contain;
+}
+.cy-card::backdrop { background: #102b30a8; }
+.cy-card-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.cy-card button, .cy-card a { font: 15px/1.6 var(--sans); cursor: pointer; }
+.cy-card button { border: 0; color: var(--accent); background: none; padding: 4px; }
+.cy-card img {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  max-height: 65dvh;
+  object-fit: contain;
+}
+.cy-card a {
+  display: block;
+  margin-top: 18px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-align: center;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+}
+.cy-card p { padding: 44px 0; text-align: center; color: var(--muted); }
+
+/* Keep the same line length during font loading and print layout. */
+.cy-pages {
+  position: fixed;
+  top: 0;
+  left: -300mm;
+  width: 172mm;
+  visibility: hidden;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  font: 11pt/1.75 var(--sans);
+}
+.cy-pages header, .cy-pages .cy-contents h1 { border-bottom: 1px solid #a4bcb4; padding-bottom: 5mm; margin-bottom: 7mm; }
+.cy-pages h1 { font-size: 24pt; margin: 3mm 0; }
+.cy-imprint, .cy-source, .cy-contents small { font: 10pt/1.65 var(--sans); color: #496869; }
+.cy-contents ol { padding-left: 7mm; }
+.cy-contents li { margin-bottom: 4mm; break-inside: avoid; }
+.cy-contents a { font: 600 13pt/1.6 var(--serif); }
+.cy-contents small { display: block; }
+.cy-pages .prose { font: inherit; }
+.cy-pages .prose p, .cy-pages .prose ul, .cy-pages .prose ol { margin-block: .85em; }
+.cy-pages .prose table { display: table; max-width: 100%; font-size: 10pt; overflow: visible; }
+.cy-pages .prose td, .cy-pages .prose th { padding: 1.5mm 2.5mm; }
+.cy-pages .prose pre { white-space: pre-wrap; overflow: visible; border: 1px solid #ccd6d4; }
+.cy-pages .prose code, .cy-pages .prose pre { background: transparent; overflow-wrap: anywhere; }
+.cy-pages .prose img { max-height: 230mm; object-fit: contain; }
+.cy-pages .prose figure { margin: 5mm 0; }
+.cy-pages .reader-diagram { padding: 0; border: 0; overflow: visible; }
+.cy-pages .reader-diagram iframe { display: block; max-width: 100%; max-height: 230mm; margin: auto; border: 0; }
+.cy-pages .reader-math-display { display: block; overflow: visible; }
+.cy-pages :is(header,h1,h2,h3,h4,h5,h6) { break-after: avoid; }
+.cy-pages :is(header,tr,img,figure,.reader-math-display) { break-inside: avoid; }
+.cy-pages p { orphans: 2; widows: 2; }
+
+@media print {
+  @page { size: A4; margin: 18mm 19mm 20mm; }
+  html:has(body.cy-printing), body.cy-printing {
+    color-scheme: light;
+    --paper: white;
+    --ink: #192f34;
+    --text: #1e2e31;
+    --muted: #435b5c;
+    --accent: #10585b;
+    --line: #b4c3c0;
+    background: white;
+    color: var(--text);
+  }
+  body.cy-printing { display: block; min-height: 0; margin: 0; padding: 0; }
+  body.cy-printing > :not(.cy-pages), .cy-export-status, .cy-card, .cy-card::backdrop { display: none !important; }
+  body.cy-printing > .cy-pages { position: static; width: auto; visibility: visible; }
+  .cy-pages > * + * { break-before: page; }
+}

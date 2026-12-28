@@ -1,0 +1,78 @@
+---
+layout: default
+section: insights
+title: 创作足迹
+permalink: /insights/
+---
+<div class="insights">
+  <header class="insights-intro">
+    <h1>创作足迹</h1>
+    <p>按北京时间统计公开文章的发布和修改，自动维护不计入活动。</p>
+  </header>
+  <p id="insights-status" class="insights-muted" role="status">正在加载创作记录…</p>
+  <noscript>
+    <style>#insights-status{display:none}</style>
+    <p>开启 JavaScript 后可查看创作统计，或直接<a href="{{ '/archive/' | relative_url }}">浏览文章归档</a>。</p>
+  </noscript>
+  <div id="insights-content" hidden>
+    <dl class="insights-totals" aria-label="创作概览">
+      <div><dt>公开文章</dt><dd id="insights-posts"></dd></div>
+      <div><dt>累计字数</dt><dd id="insights-words"></dd></div>
+      <div><dt>独立标签</dt><dd id="insights-tags"></dd></div>
+      <div><dt>运行天数</dt><dd id="insights-days"></dd></div>
+    </dl>
+
+    <section class="insights-calendar" aria-labelledby="insights-calendar-title">
+      <header class="insights-section-head">
+        <div>
+          <h2 id="insights-calendar-title">创作热力图</h2>
+          <p class="insights-muted" id="insights-year-summary"></p>
+        </div>
+        <label class="insights-field">年份 <select id="insights-year"></select></label>
+      </header>
+      <div class="insights-calendar-body">
+        <div class="insights-weekdays" aria-hidden="true">
+          <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span>
+        </div>
+        <div class="insights-calendar-scroll" id="insights-calendar-scroll">
+          <div class="insights-heatmap" id="insights-heatmap" role="group" aria-label="每日创作活动" aria-describedby="insights-calendar-help"></div>
+        </div>
+      </div>
+      <footer class="insights-calendar-foot">
+        <p class="insights-muted" id="insights-calendar-help">选择日期查看记录，可用方向键移动。<span class="insights-swipe">窄屏可左右滑动。</span></p>
+        <div class="insights-legend" role="img" aria-label="每日活动次数从 0 到 4 次及以上">
+          <span aria-hidden="true">0</span>
+          <i data-level="0" aria-hidden="true"></i><i data-level="1" aria-hidden="true"></i><i data-level="2" aria-hidden="true"></i><i data-level="3" aria-hidden="true"></i><i data-level="4" aria-hidden="true"></i>
+          <span aria-hidden="true">4+</span>
+        </div>
+      </footer>
+      <div class="insights-day">
+        <div class="insights-day-head">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="insights-date"></h3>
+            <p class="insights-muted" id="insights-day-count"></p>
+          </div>
+          <div class="insights-day-controls">
+            <button id="insights-day-before" type="button" aria-label="前一天">←</button>
+            <button id="insights-day-after" type="button" aria-label="后一天">→</button>
+          </div>
+        </div>
+        <ul class="insights-activity" id="insights-activity"></ul>
+      </div>
+    </section>
+
+    <section class="insights-timeline" aria-labelledby="insights-timeline-title">
+      <header class="insights-section-head">
+        <div>
+          <h2 id="insights-timeline-title">知识时间线</h2>
+          <p class="insights-muted" id="insights-timeline-count" role="status"></p>
+        </div>
+        <div class="insights-filters">
+          <label class="insights-field"><span class="sr-only">搜索文章标题</span><input id="insights-search" type="search" placeholder="搜索文章标题" autocomplete="off"></label>
+          <label class="insights-field"><span class="sr-only">按标签筛选</span><select id="insights-tag-filter"><option value="">全部标签</option></select></label>
+        </div>
+      </header>
+      <div id="insights-timeline"></div>
+    </section>
+  </div>
+</div>

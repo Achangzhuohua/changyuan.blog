@@ -17,7 +17,8 @@
   let pending = false;
   let checkedAt = -Infinity;
   const hidden = () => document.visibilityState === 'hidden';
-  const searching = () => !!document.querySelector('input[type="search"]')?.value;
+  const searching = () => !!document.querySelector('dialog[open],.cy-printing,.focus-mode') ||
+    !!document.querySelector('main input[type="search"]')?.value;
   async function check() {
     if (hidden() || pending || Date.now() - checkedAt < 1200) return;
     pending = true;
