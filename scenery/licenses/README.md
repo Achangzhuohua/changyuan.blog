@@ -1,26 +1,27 @@
 # 每日风景使用说明与授权索引
 
-在 [博客首页](https://changyuan.blog/) 点击「授权存档」，可以查看当前照片的作者、取得时的授权原文、保存时间、文件版本和校验值。下表汇总整个图库。点编号看照片，点「声明」看单张照片的存档。
+在 [博客首页](https://changyuan.blog/) 点击「授权存档」，可以查看当前照片的作者、取得时的声明原文、保存时间、文件版本和校验值。[新照片记录](#每日新增记录) 由 GitHub Actions 自动追加。原来 35 张照片的历史声明保留在本页，退出轮播后不重新排队。
 
 ## 每日更新
 
 - 北京时间每天 00:23 计划换图，08:23 再检查一次。GitHub 调度和发布可能延后。同一天按日期选图，重跑不会额外翻一页。
-- 首页按日期倒序保留七天，可用左右按钮或在触屏上横向滑动。首批七天的日期用于初始化轮播，不代表拍摄时间或此前的实际展示记录。
-- 轮换使用预审过的 35 张横幅。正常情况下每 35 天循环一次。访客从本站加载已保存的 JPG，不需要调用第三方接口。原始文件与授权声明不会随轮播移出而被删除。
-- [每日任务](https://github.com/Achangzhuohua/changyuan.blog/actions/workflows/scenery.yml) 通过 Wikimedia Commons API 比对文件页版本、图片摘要及许可字段。遇到改动会暂停选用相应照片，不会自动接受新协议。接口暂时不可达时，使用仓库中已校验的图库快照，保留上次的排除结果。合格照片少于七张时会缩减展示，全部暂停时隐藏照片。仓库内快照校验失败时会终止任务。
+- 首页最多展示最近 10 张照片，可用左右按钮或在触屏上横向滑动，另预备 2 张。每天用新图补位，超过 10 张时移走最早的一张。首批日期用于初始化顺序，不代表拍摄时间或此前的实际展示记录。
+- [每日任务](https://github.com/Achangzhuohua/changyuan.blog/actions/workflows/scenery.yml) 从 Wikimedia Commons 的自然风景分类中翻页查找新图，只选明确的 CC0 或作者全球公有领域声明，并比对历史文件编号和图片校验值，避免重复使用。
+- 新照片从 Wikimedia 的图片域名加载。脚本在内存中校验图片，只把网址、声明和校验值写入 GitHub，不保存新的 JPG。来源内容在两次检查间可能变化。访问者加载图片时会连接 Wikimedia 服务器。
+- 自动检查文件页版本、原图摘要和许可字段，有变化就暂停使用并保留旧记录。CC0 法律文本与已存副本不一致时不再自动引入新的 CC0 图片。复核失败时保留上次发布。新图不足时不循环使用旧图库，合格照片少于 10 张时只显示合格的部分。
 - 在 [每日数据的提交记录](https://github.com/Achangzhuohua/changyuan.blog/commits/main/_data/scenery.json) 查看某天展示的图片编号。若定时任务停用，可从上方每日任务页面重新启用并选择 Run workflow。
 - [更改前的博客版本](https://github.com/Achangzhuohua/changyuan.blog/tree/8be4677e5df6fe8bb9c0e3adb4095ad29be30d79) 保留在 Git 历史。旧版必应壁纸不属于本图库或下列授权范围。
 
 ## 如何核对授权
 
-每个编号对应一张照片和一个同名 JSON 文件。文件中的 statement 是获取时从该文件页面提取的英文授权声明，合并了空白和换行。permanent_link 指向取得时的历史版本。历史页面引用的模板可能更新，因此这里另存了声明文本。original_sha1 对应 Commons 原文件，used_image_sha256 对应博客实际使用的 JPG。[校验清单](../catalog.json) 中的 proof_sha256 对应每份 JSON 的原始字节。UTC 时间和版本号见 JSON，下表为北京时间。
+每个编号对应一张照片和一个同名 JSON 文件。statement 是取得时从文件页面提取的英文授权声明，合并了空白和换行。permanent_link 指向当时的历史版本。历史页面引用的模板可能更新，因此这里另存了声明文本。original_sha1 对应 Commons 原文件，used_image_sha256 对应取得时的 JPG。最初 35 张另有[校验清单](../catalog.json)。仓库的 [Git 提交历史](https://github.com/Achangzhuohua/changyuan.blog/commits/main/scenery/licenses) 记载每次追加。全站字体另见[字体与公式字体使用声明](../../FONT-LICENSES.txt)。
 
 - **Public domain** 只选取带作者本人全球公有领域声明的照片。完整声明和当地法律不允许放弃版权时的使用许可见各张照片的记录。
 - **CC0 1.0** 只选取明确标有 CC0 的照片。查看 [当时的 CC0 1.0 法律文本](cc0-1.0.txt)、[存档时间与 SHA-256](cc0-source.json) 和 [Creative Commons 官方页](https://creativecommons.org/publicdomain/zero/1.0/)。
 - **平台说明备份** 包括 [站外使用原文](commons-reuse.wiki.txt)（[版本、作者及校验信息](commons-reuse.json)）、[免责声明原文](commons-disclaimer.wiki.txt)（[来源记录](commons-disclaimer.json)）及 [PD-self 模板](PD-self.wiki.txt)（[来源记录](PD-self.json)）。这些文件保存的是 Wikimedia Commons 贡献者发布的原始维基文本，依照 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供，作者列表见各来源记录的 history 链接。该文本许可与照片自身的授权相互独立。
 - 本站软件许可不适用于这些图片、第三方说明和 CC0 条文。存档记录的是取得时的公开信息，不能保证上传者有权处分所有权利，也不代替对肖像、隐私、商标及当地规则的判断。
 
-## 逐图记录
+## 初始图库存档
 
 | 图片 | 景名 | 作者 | 授权声明 | 存档时间（北京） | 证据 |
 | --- | --- | --- | --- | --- | --- |
@@ -59,3 +60,10 @@
 | [p33](../p33.jpg) | 佩托湖上空 | Ethan Conley | CC0 1.0 | 2026-12-28 23:59:38 | [声明](p33.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=862442820) |
 | [p34](../p34.jpg) | 托里海峡的落日 | Pseudopanax | Public domain | 2026-12-28 23:59:42 | [声明](p34.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1101523654) |
 | [p35](../p35.jpg) | 马特洪峰 | 風景写真が好き | CC0 1.0 | 2026-12-28 23:59:35 | [声明](p35.json) · [当时版本](https://commons.wikimedia.org/w/index.php?oldid=1010321663) |
+
+## 每日新增记录
+
+点击编号查看取得时保存的完整 JSON。作者、图片网址和校验值都在记录里。这里也会提前记录候选图片，存档时间早于展示日期属于正常情况。
+
+| 授权记录 | 景名 | 声明 | 存档时间（UTC） | 来源 | 详情 |
+| --- | --- | --- | --- | --- | --- |
