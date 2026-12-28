@@ -1,462 +1,495 @@
+/* Interactive graph for Chang Zhuohua. Force Graph and D3 ship in force-engine.js. */
 (() => {
-  const root = document.getElementById('knowledge-graph');
-  if (!root) return;
-
-  const svgNamespace = 'http://www.w3.org/2000/svg';
-  const element = (name, className, text) => {
-    const node = document.createElement(name);
-    if (className) node.className = className;
-    if (text) node.textContent = text;
-    return node;
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+  if (!stage) return;
+  const clamp = (n, a, b) => Math.max(a, Math.min(b,n));
+  const paths = {
+    back:'M20 12H4m7-7-7 7 7 7',
+    search:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 5.5 5.5',
+    tune:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h2m4 0h12M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M9 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+    full:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+    shrink:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+    fit:'M10 3H5a2 2 0 0 0-2 2v5m11-7h5a2 2 0 0 1 2 2v5M3 14v5a2 2 0 0 0 2 2h5m11-7v5a2 2 0 0 1-2 2h-5m1-9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1',
+    moon:'M20.6 14A9 9 0 0 1 10 3.4 8.8 8.8 0 1 0 20.6 14Z',
+    plus:'M5 12h14M12 5v14',minus:'M5 12h14',close:'M6 6l12 12m0-12L6 18'
   };
-  const svgElement = (name, attributes = {}) => {
-    const node = document.createElementNS(svgNamespace, name);
-    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
-    return node;
-  };
-
-  const title = element('h1', '', '知识图谱');
-  const description = element('p', 'kg-description', '沿着标签和文章之间的链接，发现笔记的关联。');
-  const header = element('header', 'kg-header');
-  header.append(title, description);
-  const status = element('p', 'kg-status', '正在载入图谱…');
-  status.setAttribute('role', 'status');
-  root.replaceChildren(header, status);
-
-  function localURL(value) {
-    return typeof value === 'string' && /^\/(?!\/)/.test(value) && !/[\\\u0000-\u001f]/.test(value) ? value : '';
+  function icon(host,name){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    for(const [key,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-linejoin':'round','stroke-linecap':'round','stroke-width':1.75,'aria-hidden':'true'})) svg.setAttribute(key,value);
+    path.setAttribute('d',paths[name]);svg.append(path);host.replaceChildren(svg);
   }
-
-  function makeGraph(posts) {
-    const nodes = [];
-    const edges = [];
-    const articles = new Map();
-    const tags = new Map();
-    function addNode(kind, label, post) {
-      const node = { id: nodes.length, kind, label, post, neighbors: new Set(), x: 0, y: 0 };
-      nodes.push(node);
-      return node;
-    }
-    function connect(a, b) {
-      if (!b || a === b || a.neighbors.has(b)) return;
-      a.neighbors.add(b);
-      b.neighbors.add(a);
-      edges.push({ a, b, article: a.kind === b.kind });
-    }
-    for (const post of posts) {
-      if (!localURL(post.url) || articles.has(post.url)) continue;
-      articles.set(post.url, addNode('post', post.title || '未命名文章', post));
-    }
-    for (const article of articles.values()) {
-      for (const name of article.post.tags || []) {
-        if (typeof name !== 'string' || !name.trim()) continue;
-        if (!tags.has(name)) tags.set(name, addNode('tag', name));
-        connect(article, tags.get(name));
+  document.querySelectorAll('[data-icon]').forEach(n=>icon(n,n.dataset.icon));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse=matchMedia('(pointer: coarse)').matches;
+  const ease=reduced?0:230;
+  const light=()=>document.documentElement.dataset.mode==='light';
+  const isLocal=url=>typeof url==='string' && /^\/(?!\/)/.test(url) && !/[\\\u0000-\u001f]/.test(url);
+  const el=(name,text='')=>{ const n=document.createElement(name);n.textContent=text;return n };
+  function fail(message) {
+    const a=el('a','返回归档');a.href='/archive/';
+    $('status').hidden=false;$('status').replaceChildren(message+'　',a);
+  }
+  function makeNetwork(posts){
+    const nodes=[], edges=[], byId=new Map();
+    const node=(id,tag,label,url)=>{
+      if(!byId.has(id)){
+        const item={id,tag,label,url,adj:new Set(), order:nodes.length};
+        nodes.push(item);byId.set(id,item);
       }
-      for (const url of article.post.links || []) connect(article, articles.get(url));
-    }
-    return { nodes, edges, articles, tags };
-  }
-
-  function labelSize(character) {
-    return /^[\x20-\x7e]$/.test(character) ? 8 : 15;
-  }
-
-  function formatLabel(node) {
-    let width = 0;
-    let label = '';
-    for (const character of node.label) {
-      const next = width + labelSize(character);
-      if (next > 140) {
-        width += 12;
-        label += '…';
-        break;
+      return byId.get(id);
+    };
+    const join=(a,b)=>{
+      if(!a || !b || a===b || a.adj.has(b))return;
+      a.adj.add(b);b.adj.add(a);
+      edges.push({a,b});
+    };
+    for(const p of posts) if(isLocal(p.url))node(p.url,false,p.title||'未命名文章',p.url);
+    for(const p of posts){
+      const a=byId.get(p.url);
+      if(!a)continue;
+      for(const value of p.tags||[]){
+        const tag=String(value).trim();
+        if(tag)join(a,node('tag:'+tag,true,'#'+tag,'/archive/?tag='+encodeURIComponent(tag)));
       }
-      width = next;
-      label += character;
+      for(const href of p.links||[])join(a,byId.get(href));
     }
-    node.labelWidth = Math.max(34, width + 14);
-    return label;
+    return {nodes,edges};
   }
 
-  function placeGraph(nodes, edges, aspect) {
-    const ranked = [...nodes].sort((a, b) => b.neighbors.size - a.neighbors.size || a.id - b.id);
-    if (nodes.length > 120) {
-      const columns = Math.ceil(Math.sqrt(nodes.length * aspect));
-      const remaining = new Set(ranked);
-      let index = 0;
-      for (const start of ranked) {
-        if (!remaining.delete(start)) continue;
-        const queue = [start];
-        for (const node of queue) {
-          node.x = (index % columns) * 174;
-          node.y = Math.floor(index / columns) * 105;
-          index += 1;
-          for (const neighbor of node.neighbors) {
-            if (remaining.delete(neighbor)) queue.push(neighbor);
+  function start({posts}){
+    const {nodes,edges}=makeNetwork(posts);
+    if(!nodes.length){fail('还没有公开文章。');return}
+    const F=window.GraphForces;
+    const graph=new window.ForceGraph(stage);
+    let width=stage.clientWidth, height=stage.clientHeight;
+    let locked=null, hover=null, dragging=null, nearOnly=false, showTags=true, showText=true;
+    let visible=[], activeEdges=[], ordered=[], fitScale=1, fontSize=15, needsFit=false;
+    let colors, lastTime=0, nextAnimation=0, reheatTimeout=0;
+    let distance=132, repulsion=780;
+    const settings=$('settings'),input=$('lookup'),results=$('results');
+    const mainFocus=()=>dragging||locked||hover;
+    const linked=(n,a)=>!a || a===n || a.adj.has(n);
+    const color=n=>n.tag?colors.tag:colors.article;
+    const rad=n=>Math.min(17,(n.tag?5.5:8.5)+2.45*Math.sqrt(n.adj.size));
+    const visibleNeighbors=n=>[...n.adj].filter(t=>showTags||!t.tag);
+    function palette(){
+      const css=getComputedStyle(document.documentElement);
+      colors={article:css.getPropertyValue('--article').trim(),tag:css.getPropertyValue('--tag').trim(),
+        paper:css.getPropertyValue('--surface').trim(),text:css.getPropertyValue('--text').trim(),
+        edge:light()?'#a2a4b4':'#696b7f', tagText:light()?'#166e62':'#99d8cd',
+        focus:light()?'#715bbb':'#c8bdff',dim:light()?'#747485':'#818198'};
+      icon($('theme'),light()?'moon':'sun');
+    }
+    palette();
+    // Only repaint while physics or an interaction transition is active.
+    function refresh(){
+      graph.nodeCanvasObject(drawNode);
+    }
+    function animate(){
+      if(nextAnimation)cancelAnimationFrame(nextAnimation);
+      const start=performance.now();
+      function frame(now){
+        refresh();
+        if(!reduced && now-start<320) nextAnimation=requestAnimationFrame(frame);
+        else nextAnimation=0;
+      }
+      nextAnimation=requestAnimationFrame(frame);
+    }
+    function beforePaint(c,k){
+      const focus=mainFocus(),now=performance.now();
+      const speed=reduced?1:1-Math.exp(-clamp(now-lastTime,8,40)/54);
+      lastTime=now;
+      for(const n of visible){
+        const target=linked(n,focus)?1:.17;
+        n.alpha=(n.alpha??1)+(target-(n.alpha??1))*speed;
+        n.focus=(n.focus||0)+((focus===n?1:0)-(n.focus||0))*speed;
+        n.r=rad(n)*clamp(Math.pow(k/fitScale,.33),.64,1.65)*(width<550?.83:1)*(1+.27*n.focus);
+      }
+    }
+    function drawEdge(l,c,k){
+      const a=l.source,b=l.target, focus=mainFocus(),active=a===focus||b===focus;
+      c.save();
+      c.lineCap='round';
+      c.strokeStyle=active ? color(focus) : (!a.tag&&!b.tag?colors.focus:colors.edge);
+      c.globalAlpha=active?.96:focus?.15:visible.length>80?.45:.74;
+      c.lineWidth=(active?2.05:visible.length>80?.95:1.4)/k;
+      c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
+      c.restore();
+    }
+    function circle(c,x,y,r){
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+    }
+    function drawNode(n,c,k){
+      const r=n.r/k, tint=color(n), active=mainFocus(),neighbor=active&&active.adj.has(n);
+      c.save();
+      c.globalAlpha=n.alpha;
+      circle(c,n.x,n.y,r+1.8/k);
+      c.fillStyle=colors.paper;c.fill();
+      if(visible.length<120 || neighbor || n===active){
+        c.shadowColor=tint+(light()?'48':'62');
+        c.shadowBlur=window.devicePixelRatio*(n===active?22:neighbor?14:7);
+      }
+      c.fillStyle=tint;
+      circle(c,n.x,n.y,r);c.fill();c.shadowBlur=0;
+      if (n.focus>.04 || neighbor) {
+        circle(c,n.x,n.y,r+(4.5+3*n.focus)/k);
+        c.strokeStyle=tint;c.lineWidth=(1+1.1*n.focus)/k;
+        c.globalAlpha=neighbor?.45:n.focus*.94;c.stroke();
+      }
+      c.restore();
+    }
+
+    // Allocate screen-space label positions, keeping the focused neighborhood first.
+    function drawLabels(c,k){
+      const focus=mainFocus();
+      const scale=k/fitScale;
+      const base=clamp(fontSize*Math.pow(scale,.23),10,23)*(width<560?.89:1);
+      const items=focus?[focus,...visibleNeighbors(focus).filter(v=>visibleSet.has(v)),
+        ...ordered.filter(v=>v!==focus&&!focus.adj.has(v))]:ordered;
+      const occupied=new Map();
+      const cell=48;
+      function blocks(b,insert=false){
+        for(let x=Math.floor(b[0]/cell);x<=Math.floor(b[2]/cell);x++) {
+          for(let y=Math.floor(b[1]/cell);y<=Math.floor(b[3]/cell);y++) {
+            const id=x+':'+y;
+            let bucket=occupied.get(id);
+            if(insert){if(!bucket)occupied.set(id,bucket=[]);bucket.push(b);}
+            else if(bucket?.some(a=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]))return true;
           }
         }
+        return false;
       }
-    } else {
-      ranked.forEach((node, index) => {
-        const angle = index * Math.PI * (3 - Math.sqrt(5)) - Math.PI / 3;
-        const radius = 54 * Math.sqrt(index);
-        node.x = Math.cos(angle) * radius * Math.sqrt(aspect);
-        node.y = Math.sin(angle) * radius / Math.sqrt(aspect);
-        node.dx = 0;
-        node.dy = 0;
+      c.save();
+      c.scale(1/k,1/k);
+      const corner=graph.screen2GraphCoords(0,0);
+      const ox=-corner.x*k,oy=-corner.y*k;
+      for(const n of visible){
+        n.hit=null;
+        const r=n.r+4,x=n.x*k,y=n.y*k;
+        blocks([x-r,y-r,x+r,y+r],true);
+      }
+      c.textBaseline='middle';c.textAlign='center';c.lineJoin='round';
+      for(const n of items){
+        const preferred=n===focus||focus?.adj.has(n);
+        if(!showText && !preferred)continue;
+        if(!preferred && (scale<.33 || (visible.length>100 && scale<.94 && n.adj.size<2))) continue;
+        const x=n.x*k,y=n.y*k;
+        if(x+ox<0||x+ox>width||y+oy<0||y+oy>height)continue;
+        const size=Math.round(base+(n===focus?2:n.tag?-1:0));
+        c.font=(n===focus?'600 ':'500 ')+size+'px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+        let label=n.label;
+        const maxWidth=Math.min(width*.47,preferred?320:220);
+        if(c.measureText(label).width>maxWidth) {
+          let cut=Array.from(label).slice(0,40);
+          while(cut.length>1&&c.measureText(cut.join('')+'…').width>maxWidth)cut.pop();
+          label=cut.join('')+'…';
+        }
+        const w=c.measureText(label).width/2,h=size*.55;
+        const pad=n.r+(n===focus?14:9);
+        let pos;
+        const tx=clamp(x,w+10-ox,width-w-10-ox);
+        const opts=[[tx,y+pad+h],[tx,y-pad-h],[x+pad+w,y],[x-pad-w,y]];
+        for(const [a,b] of opts){
+          if(a+ox-w<4 || a+ox+w>width-4 || b+oy-h<4 || b+oy+h>height-4)continue;
+          const bounds=[a-w-5,b-h-4,a+w+5,b+h+4];
+          if(blocks(bounds))continue;
+          blocks(bounds,true);
+          pos=[a,b];break;
+        }
+        if(!pos && n!==focus)continue;
+        const [a,b]=pos||opts[0];
+        n.hit=[(a-w-3)/k,(b-h-2)/k,(2*w+6)/k,(2*h+4)/k];
+        c.globalAlpha=n.alpha;c.strokeStyle=colors.paper;c.lineWidth=5;c.strokeText(label,a,b);
+        c.fillStyle=n===focus?color(n):n.tag?colors.tagText:colors.text;
+        c.fillText(label,a,b);
+      }
+      c.restore();
+    }
+    function paintHit(n,paint,c,k){
+      c.fillStyle=paint;
+      circle(c,n.x,n.y,Math.max(n.r||10,coarse?23:15)/k);c.fill();
+      if(n.hit)c.fillRect(...n.hit);
+    }
+    let visibleSet=new Set();
+    function computeFit(list=visible){
+      if(!list.length)return null;
+      let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity;
+      for (const n of list){
+        xmin=Math.min(xmin,n.x);xmax=Math.max(xmax,n.x);ymin=Math.min(ymin,n.y);ymax=Math.max(ymax,n.y);
+      }
+      const side=width<560?34:Math.min(130,width*.115);
+      const bottom=locked?(width<=790?245:195):(width<560?121:126);
+      const top=width<560?103:112;
+      const k=clamp(Math.min((width-2*side)/Math.max(95,xmax-xmin),(height-top-bottom)/Math.max(90,ymax-ymin)),.07,3.8);
+      return {k,x:(xmin+xmax)/2,y:(ymin+ymax)/2+(bottom-top)/(2*k)};
+    }
+    function fit(ms=0,updateBase=true){
+      const view=computeFit();if(!view)return;
+      if (updateBase)fitScale=view.k;
+      graph.zoom(view.k,ms).centerAt(view.x,view.y,ms);
+      $('zoom').textContent=Math.round(view.k/fitScale*100)+'%';
+    }
+    function zoomBy(factor){
+      graph.zoom(clamp(graph.zoom()*factor,.035,20),ease);
+    }
+    function updateCounters(){
+      $('post-count').textContent=visible.filter(n=>!n.tag).length;
+      $('tag-count').textContent=visible.filter(n=>n.tag).length;
+    }
+    function configure(){
+      const aspect=clamp(width/height,.56,2.2);
+      graph.d3Force('link',F.forceLink([]).id(n=>n.id).distance(l=>distance*(l.source.tag||l.target.tag?1:1.14)).strength(.38));
+      graph.d3Force('charge',F.forceManyBody().strength(-repulsion).distanceMax(900));
+      graph.d3Force('center',null);
+      graph.d3Force('gravityX',F.forceX(0).strength(.025/aspect));
+      graph.d3Force('gravityY',F.forceY(0).strength(.025*aspect));
+      graph.d3Force('space',F.forceCollide(n=>rad(n)+29).iterations(2));
+    }
+    function rebuild(){
+      visible=nodes.filter(n=>(showTags||!n.tag) && (!nearOnly||linked(n,locked)));
+      visibleSet=new Set(visible);
+      ordered=visible.slice().sort((a,b)=>b.adj.size-a.adj.size||Number(a.tag)-Number(b.tag));
+      activeEdges=edges.filter(l=>visibleSet.has(l.a)&&visibleSet.has(l.b))
+        .map(l=>({source:l.a.id,target:l.b.id}));
+      needsFit=true;
+      hover=null;
+      graph.graphData({nodes:visible,links:activeEdges});
+      updateCounters();
+    }
+    function showFocus(){
+      const panel=$('focus');
+      panel.hidden=!locked;
+      $('hint').hidden=!!locked;
+      if(!locked)return;
+      const dot=el('i');if(locked.tag)dot.className='mint';
+      $('focus-title').replaceChildren(dot,locked.label);
+      $('focus-title').title=locked.label;
+      $('visit').href=locked.url;
+      $('visit').textContent=locked.tag?'查看标签文章 ↗':'打开文章 ↗';
+      $('local').textContent=nearOnly?'显示全图':'只看关联';
+      $('local').setAttribute('aria-pressed',String(nearOnly));
+      const related=visibleNeighbors(locked);
+      const list=$('neighbors');list.replaceChildren();
+      if(!related.length)list.textContent='暂无可见关联';
+      for(const n of related){
+        const b=el('button',n.label);b.type='button';b.title=n.label;
+        b.onclick=()=>select(n,true);list.append(b);
+      }
+    }
+    function select(n,center=false){
+      const update=nearOnly;
+      if(!n)nearOnly=false;
+      locked=n;hover=null;showFocus();
+      if (update)rebuild();
+      else if(n){
+        const point=graph.graph2ScreenCoords(n.x,n.y);
+        if (center||point.x<90||point.x>width-90||point.y>height-240||point.y<110){
+          graph.centerAt(n.x,n.y+Math.min(68,height*.11)/graph.zoom(),ease);
+        }
+      }
+      animate();
+    }
+    function setHover(n){
+      if(hover===n)return;
+      hover=n;animate();
+    }
+    // Hit-test current graph coordinates for clicks. The library's hover bitmap
+    // is throttled, so it can briefly lag behind a node that was just moved.
+    let press=null;
+    function pickAt(event){
+      const rect=stage.getBoundingClientRect();
+      const p=graph.screen2GraphCoords(event.clientX-rect.left,event.clientY-rect.top);
+      const k=graph.zoom();
+      let nearest=null, min=Infinity, label=null;
+      for (const n of visible) {
+        const d=Math.hypot(n.x-p.x,n.y-p.y)*k;
+        if(d<min&&d<=Math.max((n.r||10)+5,event.pointerType==='touch'?22:15)){
+          nearest=n;
+          min=d;
+        }
+        const b=n.hit;
+        if(b&&p.x>=b[0]&&p.x<=b[0]+b[2]&&p.y>=b[1]&&p.y<=b[1]+b[3])label=n;
+      }
+      return nearest||label;
+    }
+    stage.addEventListener('pointerdown',event=>{
+      if(event.button!==0 || event.isPrimary===false){press=null;return}
+      press={x:event.clientX,y:event.clientY,id:event.pointerId,node:pickAt(event)};
+    },true);
+    window.addEventListener('pointermove',event=>{
+      if(press && (event.pointerId!==press.id || Math.hypot(event.clientX-press.x,event.clientY-press.y)>6))press=null;
+    },true);
+    window.addEventListener('pointerup',event=>{
+      const start=press;
+      press=null;
+      if(!start||start.id!==event.pointerId||Math.hypot(event.clientX-start.x,event.clientY-start.y)>6)return;
+      const n=start.node;
+      select(n===locked?null:n);
+    },true);
+    stage.addEventListener('dblclick',event=>{
+      const n=pickAt(event);
+      if(n)location.assign(n.url);
+    });
+    window.addEventListener('blur',()=>{press=null;setHover(null)});
+    graph.width(width).height(height).backgroundColor('transparent')
+      .minZoom(.035).maxZoom(20).autoPauseRedraw(true)
+      .nodeLabel(()=>null).linkLabel(()=>null).linkPointerAreaPaint(()=>{})
+      .nodeCanvasObject(drawNode).nodePointerAreaPaint(paintHit).linkCanvasObject(drawEdge)
+      .onRenderFramePre(beforePaint).onRenderFramePost(drawLabels)
+      .enablePointerInteraction(true).enableNodeDrag(true).enableZoomInteraction(true).enablePanInteraction(true)
+      .showPointerCursor(obj=>!!obj)
+      .warmupTicks(reduced?170:70).cooldownTicks(175).cooldownTime(12000)
+      .d3AlphaDecay(.032).d3VelocityDecay(.35).d3AlphaMin(0)
+      .onEngineTick(()=>{if(needsFit){needsFit=false;fit();}})
+      .onZoom(({k})=>{
+        $('zoom').textContent=Math.round(k/fitScale*100)+'%';
+        $('plus').disabled=k>=19.99;$('minus').disabled=k<=.036;
+      })
+      .onNodeHover(n=>setHover(n||null))
+      .onNodeDrag(n=>{
+        press=null;
+        if(dragging!==n){dragging=n;graph.d3ReheatSimulation();animate();}
+      })
+      .onNodeDragEnd(()=>{dragging=null;setHover(null);animate()})
+      .onNodeClick(()=>{});
+    configure();
+    rebuild();
+    $('status').hidden=true;
+    const canvas=stage.querySelector('canvas');
+    canvas.addEventListener('pointerdown',()=>graph.nodePointerAreaPaint(paintHit),true);
+    stage.addEventListener('pointerleave',()=>{if(!dragging){setHover(null);graph.enablePointerInteraction(false)}});
+    const enable=()=>{if(!graph.enablePointerInteraction())graph.enablePointerInteraction(true)};
+    stage.addEventListener('pointerenter',enable);
+    stage.addEventListener('pointerdown',enable,true);
+    stage.addEventListener('pointercancel',()=>{press=null;dragging=null;setHover(null);animate()});
+    const resize=new ResizeObserver(()=>{
+      if (stage.clientWidth===width&&stage.clientHeight===height)return;
+      width=stage.clientWidth;height=stage.clientHeight;
+      graph.width(width).height(height);
+      const aspect=clamp(width/height,.56,2.2);
+      graph.d3Force('gravityX').strength(.025/aspect);graph.d3Force('gravityY').strength(.025*aspect);
+      graph.d3ReheatSimulation();fit();
+      clearTimeout(reheatTimeout);reheatTimeout=setTimeout(()=>fit(ease),520);
+    });
+    resize.observe(stage);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)graph.pauseAnimation();else graph.resumeAnimation()});
+    window.addEventListener('pageshow',()=>graph.resumeAnimation());
+
+    $('plus').onclick=()=>zoomBy(1.35);
+    $('minus').onclick=()=>zoomBy(1/1.35);
+    $('fit').onclick=()=>fit(ease);
+    $('zoom').onclick=()=>graph.zoom(fitScale,ease);
+    $('dismiss').onclick=()=>select(null);
+    $('local').onclick=()=>{nearOnly=!nearOnly;showFocus();rebuild()};
+    $('theme').onclick=()=>{
+      const value=light()?'dark':'light';document.documentElement.dataset.mode=value;
+      try{localStorage.setItem('cy-graph-mode',value)}catch(_){}
+      palette();animate();
+    };
+    const full=$('full');
+    if(!document.fullscreenEnabled)full.hidden=true;
+    full.onclick=async()=>{
+      try {if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+      catch(_){full.hidden=true}
+    };
+    document.addEventListener('fullscreenchange',()=>{
+      const on=!!document.fullscreenElement;
+      icon(full,on?'shrink':'full');full.title=on?'退出全屏 (F)':'进入全屏 (F)';
+      full.setAttribute('aria-label',full.title);
+    });
+    function toggleSettings(open){
+      settings.hidden=!open;
+      $('tune').setAttribute('aria-expanded',String(open));
+    }
+    $('tune').onclick=()=>toggleSettings(settings.hidden);
+    function tune(){
+      distance=+$('distance').value;repulsion=+$('repel').value;
+      graph.d3Force('link').distance(l=>distance*(l.source.tag||l.target.tag?1:1.14));
+      graph.d3Force('charge').strength(-repulsion);
+      graph.d3ReheatSimulation();
+    }
+    $('distance').oninput=$('repel').oninput=tune;
+    $('font').oninput=()=>{fontSize=+$('font').value;refresh()};
+    $('show-tags').onchange=()=>{
+      showTags=$('show-tags').checked;
+      if(locked?.tag){locked=null;nearOnly=false}
+      showFocus();rebuild();
+    };
+    $('show-text').onchange=()=>{showText=$('show-text').checked;refresh()};
+    $('reset').onclick=()=>{
+      showTags=showText=true;
+      $('show-tags').checked=$('show-text').checked=true;
+      $('distance').value=132;$('repel').value=780;$('font').value=fontSize=15;
+      nearOnly=false;select(null);tune();rebuild();
+    };
+
+    let matches=[],option=-1;
+    function closeSearch(){
+      results.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');
+    }
+    function pick(n){
+      closeSearch();input.value='';input.blur();
+      if(n.tag&&!showTags){showTags=true;$('show-tags').checked=true;rebuild()}
+      select(n,true);
+    }
+    function highlight(index){
+      if(!matches.length)return;
+      option=(index+matches.length)%matches.length;
+      [...results.children].forEach((e,i)=>e.setAttribute('aria-selected',String(i===option)));
+      input.setAttribute('aria-activedescendant','match-'+option);
+      results.children[option].scrollIntoView({block:'nearest'});
+    }
+    function search(){
+      toggleSettings(false);
+      results.hidden=false;input.setAttribute('aria-expanded','true');
+      const term=input.value.toLocaleLowerCase().trim();
+      matches=nodes.filter(n=>n.label.toLocaleLowerCase().includes(term))
+        .sort((a,b)=>b.adj.size-a.adj.size).slice(0,60);
+      results.replaceChildren();
+      if(!matches.length)results.append(el('p','没有找到匹配的节点'));
+      matches.forEach((n,i)=>{
+        const button=el('button');button.id='match-'+i;button.type='button';
+        button.setAttribute('role','option');button.tabIndex=-1;
+        const dot=el('i');if(n.tag)dot.className='mint';
+        button.append(dot,el('span',n.label),el('small',n.adj.size+' 个连接'));
+        button.onclick=()=>pick(n);results.append(button);
       });
-      for (let step = 0; step < 145; step += 1) {
-        for (let i = 0; i < ranked.length; i += 1) {
-          const a = ranked[i];
-          a.dx -= a.x / aspect * 0.006;
-          a.dy -= a.y * aspect * 0.006;
-          for (let j = i + 1; j < ranked.length; j += 1) {
-            const b = ranked[j];
-            const x = (a.x - b.x) || 0.01;
-            const y = a.y - b.y;
-            const squared = Math.max(25, x * x + y * y);
-            const force = 5600 / (squared * Math.sqrt(squared));
-            a.dx += x * force;
-            a.dy += y * force;
-            b.dx -= x * force;
-            b.dy -= y * force;
-          }
-        }
-        for (const { a, b } of edges) {
-          const x = b.x - a.x;
-          const y = b.y - a.y;
-          const distance = Math.hypot(x, y) || 1;
-          const force = (distance - 126) / distance * 0.045;
-          a.dx += x * force;
-          a.dy += y * force;
-          b.dx -= x * force;
-          b.dy -= y * force;
-        }
-        for (const node of ranked) {
-          node.x += node.dx * 0.7;
-          node.y += node.dy * 0.7;
-          node.dx *= 0.6;
-          node.dy *= 0.6;
-        }
+      highlight(0);
+    }
+    input.onfocus=input.oninput=input.onclick=search;
+    input.addEventListener('keydown',e=>{
+      if(e.isComposing)return;
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();highlight(option+(e.key==='ArrowDown'?1:-1))}
+      if(e.key==='Enter'&&matches[option]){e.preventDefault();pick(matches[option])}
+      if(e.key==='Escape'){e.preventDefault();input.value='';closeSearch();input.blur()}
+    });
+    document.addEventListener('pointerdown',e=>{
+      if(!e.target.closest('.lookup')){closeSearch();input.value=''}
+      if(!e.target.closest('#settings,#tune'))toggleSettings(false);
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(e.isComposing||e.defaultPrevented||e.target===input)return;
+      if(e.key==='Escape'){
+        if(!settings.hidden)toggleSettings(false);
+        else if(!results.hidden)closeSearch();
+        else select(null);
       }
-      for (let step = 0; step < 44; step += 1) {
-        let moved = false;
-        for (let i = 0; i < ranked.length; i += 1) {
-          const a = ranked[i];
-          for (let j = i + 1; j < ranked.length; j += 1) {
-            const b = ranked[j];
-            const dx = a.x - b.x;
-            const dy = a.y - b.y;
-            const overlapX = (a.labelWidth + b.labelWidth) / 2 - Math.abs(dx);
-            const overlapY = 62 - Math.abs(dy);
-            if (overlapX <= 0 || overlapY <= 0) continue;
-            moved = true;
-            if (overlapX < overlapY) {
-              const shift = (overlapX + 1) / 2 * (dx < 0 ? -1 : 1);
-              a.x += shift;
-              b.x -= shift;
-            } else {
-              const shift = (overlapY + 1) / 2 * (dy < 0 ? -1 : 1);
-              a.y += shift;
-              b.y -= shift;
-            }
-          }
-        }
-        if (!moved) break;
+      if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){
+        e.preventDefault();input.focus();input.select();return;
       }
-    }
-    let left = Infinity;
-    let right = -Infinity;
-    let top = Infinity;
-    let bottom = -Infinity;
-    for (const node of nodes) {
-      left = Math.min(left, node.x - node.labelWidth / 2);
-      right = Math.max(right, node.x + node.labelWidth / 2);
-      top = Math.min(top, node.y - 24);
-      bottom = Math.max(bottom, node.y + 36);
-    }
-    for (const node of nodes) {
-      node.x -= (right + left) / 2;
-      node.y -= (bottom + top) / 2;
-    }
-    return { width: right - left, height: bottom - top };
+      if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches?.('input,button,a'))return;
+      if(e.key.toLowerCase()==='f'&&!full.hidden)full.click();
+      if(e.key==='+'||e.key==='=')zoomBy(1.3);
+      if(e.key==='-')zoomBy(1/1.3);
+      if(e.key==='0')fit(ease);
+      if(e.key==='Enter'&&locked)location.assign(locked.url);
+    });
+    if(coarse)$('hint').textContent='拖动节点　·　双指缩放　·　轻触聚焦';
   }
-
-  function icon(type) {
-    const paths = { minus: 'M5 10h10', plus: 'M5 10h10m-5-5v10', reset: 'M7 4H4v3m9-3h3v3M4 13v3h3m6 0h3v-3M10 9v2m-1-1h2' };
-    const graphic = svgElement('svg', { viewBox: '0 0 20 20', width: 20, height: 20, 'aria-hidden': 'true' });
-    graphic.append(svgElement('path', { d: paths[type] }));
-    return graphic;
-  }
-
-  function render({ nodes, edges, articles, tags }) {
-    const shell = element('div', 'kg-grid');
-    const map = element('div', 'kg-map');
-    const stage = element('div', 'kg-stage');
-    const toolbar = element('div', 'kg-toolbar');
-    const count = element('p', 'kg-count', `${articles.size} 篇文章 · ${tags.size} 个标签`);
-    const controls = element('div', 'kg-controls');
-    const canvas = svgElement('svg', { class: 'kg-canvas', role: 'group', 'aria-label': '文章与标签的关系' });
-    const scene = svgElement('g');
-    const lines = svgElement('g', { 'aria-hidden': 'true' });
-    const markers = svgElement('g');
-    scene.append(lines, markers);
-    canvas.append(scene);
-    stage.append(canvas);
-    toolbar.append(count, controls);
-
-    const key = element('div', 'kg-legend');
-    for (const [name, kind] of [['文章', 'post'], ['标签', 'tag'], ['标签关联', 'edge'], ['文章链接', 'link']]) {
-      const item = element('span');
-      item.append(element('i', `kg-key kg-key-${kind}`), document.createTextNode(name));
-      key.append(item);
-    }
-    const details = element('aside', 'kg-details');
-    details.setAttribute('aria-label', '节点详情');
-    const notice = element('p', 'sr-only');
-    notice.setAttribute('role', 'status');
-    const chooser = element('select', 'kg-chooser');
-    chooser.setAttribute('aria-label', '定位图谱节点');
-    function addOption(label, value, parent) {
-      const option = element('option', '', label);
-      option.value = value;
-      parent.append(option);
-    }
-    addOption('选择节点', '', chooser);
-    for (const [label, group] of [['文章', articles], ['标签', tags]]) {
-      if (!group.size) continue;
-      const options = element('optgroup');
-      options.label = label;
-      for (const node of group.values()) addOption(node.label, node.id, options);
-      chooser.append(options);
-    }
-    const info = element('div', 'kg-info');
-    details.append(chooser, info, notice);
-    map.append(toolbar, stage, key);
-    shell.append(map, details);
-    status.replaceWith(shell);
-
-    let selected = null;
-    let width = 0;
-    let height = 0;
-    let fit = 1;
-    let zoom = 1;
-    let panX = 0;
-    let panY = 0;
-    let bounds;
-    let drag;
-    let skipClick = false;
-    let aspect;
-
-    function tool(name, type, action) {
-      const button = element('button');
-      button.type = 'button';
-      button.title = name;
-      button.setAttribute('aria-label', name);
-      button.append(icon(type));
-      button.addEventListener('click', action);
-      controls.append(button);
-      return button;
-    }
-    const zoomOut = tool('缩小', 'minus', () => changeZoom(1 / 1.3));
-    const zoomIn = tool('放大', 'plus', () => changeZoom(1.3));
-    tool('重置视图', 'reset', () => {
-      panX = panY = 0;
-      zoom = 1;
-      updateView();
-    });
-
-    function updateView() {
-      const scale = zoom * fit;
-      const maxX = Math.max(0, (bounds.width * scale - width) / 2 + 55);
-      const maxY = Math.max(0, (bounds.height * scale - height) / 2 + 55);
-      panX = Math.max(-maxX, Math.min(maxX, panX));
-      panY = Math.max(-maxY, Math.min(maxY, panY));
-      scene.setAttribute('transform', `translate(${width / 2 + panX} ${height / 2 + panY}) scale(${scale})`);
-      stage.classList.toggle('kg-pannable', zoom > 1);
-      zoomOut.disabled = zoom === 1;
-      zoomIn.disabled = zoom === maxZoom();
-    }
-
-    function maxZoom() {
-      return Math.max(3.5, 1.6 / fit);
-    }
-
-    function changeZoom(factor) {
-      const next = Math.min(maxZoom(), Math.max(1, zoom * factor));
-      panX *= next / zoom;
-      panY *= next / zoom;
-      zoom = next;
-      if (zoom === 1) panX = panY = 0;
-      updateView();
-    }
-
-    function resize() {
-      width = stage.clientWidth || 640;
-      height = stage.clientHeight || 445;
-      canvas.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      const nextAspect = width / height < 0.93 ? 0.7 : 1.5;
-      if (nextAspect !== aspect) {
-        aspect = nextAspect;
-        bounds = placeGraph(nodes, edges, aspect);
-        for (const node of nodes) node.marker.setAttribute('transform', `translate(${node.x} ${node.y})`);
-        for (const { a, b, line } of edges) {
-          line.setAttribute('x1', a.x);
-          line.setAttribute('y1', a.y);
-          line.setAttribute('x2', b.x);
-          line.setAttribute('y2', b.y);
-        }
-        panX = panY = 0;
-      }
-      fit = Math.min(1.37, Math.max(1, width - 32) / bounds.width, Math.max(1, height - 34) / bounds.height);
-      zoom = Math.min(maxZoom(), zoom);
-      updateView();
-    }
-
-    function showNode(node) {
-      const scale = zoom * fit;
-      const x = node.x * scale + panX;
-      const y = node.y * scale + panY;
-      const padX = node.labelWidth * scale / 2;
-      if (Math.abs(x) + padX > width / 2 || Math.abs(y) + 24 * scale > height / 2) {
-        panX = -node.x * scale;
-        panY = -node.y * scale;
-        updateView();
-      }
-    }
-
-    function articleLink(node, text, className) {
-      const link = element('a', className, text);
-      link.href = node.post.url;
-      return link;
-    }
-
-    function relatedList(heading, related, links) {
-      if (!related.length) return;
-      const list = element('ul', 'kg-related');
-      for (const node of related) {
-        const item = element('li');
-        if (links) {
-          item.append(articleLink(node, node.label, 'kg-neighbor'));
-        } else {
-          const button = element('button', 'kg-chip', node.label);
-          button.type = 'button';
-          button.addEventListener('click', () => {
-            select(node);
-            chooser.focus({ preventScroll: true });
-          });
-          item.append(button);
-        }
-        list.append(item);
-      }
-      info.append(element('h3', 'kg-subtitle', heading), list);
-    }
-
-    function select(node) {
-      selected = node;
-      chooser.value = node ? String(node.id) : '';
-      for (const current of nodes) {
-        current.marker.setAttribute('aria-pressed', String(current === node));
-        current.marker.classList.toggle('kg-active', current === node);
-        current.marker.classList.toggle('kg-muted', Boolean(node && current !== node && !node.neighbors.has(current)));
-      }
-      for (const edge of edges) {
-        edge.line.classList.toggle('kg-active', Boolean(node && (edge.a === node || edge.b === node)));
-        edge.line.classList.toggle('kg-muted', Boolean(node && edge.a !== node && edge.b !== node));
-      }
-      info.replaceChildren();
-      if (!node) {
-        info.append(element('h2', '', '探索关联'), element('p', '', '选择一个节点，查看对应文章或同一标签下的文章。放大后可以拖动图谱。'));
-        notice.textContent = '';
-        return;
-      }
-      showNode(node);
-      const adjacent = [...node.neighbors];
-      const relatedPosts = adjacent.filter(neighbor => neighbor.kind === 'post');
-      const relatedTags = adjacent.filter(neighbor => neighbor.kind === 'tag');
-      const meta = element('p', 'kg-node-type', node.kind === 'tag' ? `标签 · ${relatedPosts.length} 篇文章` : '文章');
-      if (node.post?.date) {
-        const date = element('time', '', node.post.date);
-        date.dateTime = node.post.date;
-        meta.append(document.createTextNode(' · '), date);
-      }
-      info.append(meta, element('h2', '', node.label));
-      if (node.post) {
-        if (node.post.excerpt) info.append(element('p', 'kg-excerpt', node.post.excerpt));
-        info.append(articleLink(node, '阅读文章 →', 'kg-read'));
-      }
-      relatedList('标签', relatedTags, false);
-      relatedList(node.kind === 'tag' ? '同标签文章' : '相连文章', relatedPosts, true);
-      notice.textContent = `已选中${node.kind === 'tag' ? '标签' : '文章'} ${node.label}`;
-    }
-
-    for (const edge of edges) {
-      edge.line = svgElement('line', { class: edge.article ? 'kg-edge kg-link' : 'kg-edge' });
-      lines.append(edge.line);
-    }
-    for (const node of nodes) {
-      const marker = svgElement('g', { class: `kg-marker kg-${node.kind}`, role: 'button', tabindex: 0, 'aria-label': `${node.kind === 'tag' ? '标签' : '文章'}：${node.label}` });
-      const halo = svgElement('circle', { class: 'kg-halo', r: 19 });
-      const hit = svgElement('rect', { class: 'kg-hit', x: -22, y: -22, width: 44, height: 44 });
-      const shape = node.kind === 'tag'
-        ? svgElement('path', { class: 'kg-symbol', d: 'M0 -7 7 0 0 7 -7 0Z' })
-        : svgElement('circle', { class: 'kg-symbol', r: 9 });
-      const tooltip = svgElement('title');
-      tooltip.textContent = node.label;
-      const label = svgElement('text', { class: 'kg-label', y: 29, 'aria-hidden': 'true' });
-      label.textContent = formatLabel(node);
-      marker.append(tooltip, hit, halo, shape, label);
-      marker.addEventListener('click', () => select(node));
-      marker.addEventListener('focus', () => showNode(node));
-      marker.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          select(node);
-        }
-      });
-      node.marker = marker;
-      markers.append(marker);
-    }
-    chooser.addEventListener('change', () => select(chooser.value === '' ? null : nodes[Number(chooser.value)]));
-    canvas.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && selected) select(null);
-    });
-    canvas.addEventListener('click', event => {
-      if (!event.target.closest('.kg-marker') && !skipClick && selected) select(null);
-    });
-    canvas.addEventListener('pointerdown', event => {
-      if (!event.isPrimary) return;
-      skipClick = false;
-      if (zoom === 1 || event.button !== 0 || event.target.closest('.kg-marker')) return;
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, panX, panY };
-      canvas.setPointerCapture(event.pointerId);
-    });
-    canvas.addEventListener('pointermove', event => {
-      if (drag?.id !== event.pointerId) return;
-      const dx = event.clientX - drag.x;
-      const dy = event.clientY - drag.y;
-      if (!skipClick && Math.hypot(dx, dy) < 4) return;
-      skipClick = true;
-      panX = drag.panX + dx;
-      panY = drag.panY + dy;
-      updateView();
-    });
-    canvas.addEventListener('lostpointercapture', event => {
-      if (drag?.id === event.pointerId) drag = null;
-    });
-    resize();
-    select(null);
-    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(stage);
-    else window.addEventListener('resize', resize);
-  }
-
-  Promise.resolve(window.BlogIndex).then(index => {
-    const graph = makeGraph(index.posts);
-    if (graph.nodes.length) render(graph);
-    else status.textContent = '有文章发布后，图谱会显示文章和标签。';
-  }).catch(() => {
-    status.textContent = '暂时无法载入图谱，请稍后重试。';
-    if (!status.isConnected) root.replaceChildren(header, status);
-  });
+  if(!window.ForceGraph || !window.GraphForces || !window.BlogIndex)fail('图谱组件未能加载。');
+  else window.BlogIndex.then(start).catch(err=>{console.error(err);fail('图谱暂时无法加载。')});
 })();

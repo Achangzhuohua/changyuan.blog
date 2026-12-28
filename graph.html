@@ -1,10 +1,79 @@
 ---
-layout: default
+layout: none
 section: graph
 title: 知识图谱
 permalink: /graph/
 ---
-<section id="knowledge-graph" aria-label="知识图谱">
-  <p class="empty">正在加载知识图谱…</p>
-</section>
-<noscript>打开知识图谱需要启用 JavaScript。也可以从<a href="{{ '/archive/' | relative_url }}">归档</a>按标签浏览文章。</noscript>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>知识图谱 · {{ site.title | escape }}</title>
+  <link rel="icon" href="{{ '/mark.svg' | relative_url }}">
+  <script>try {if(localStorage.getItem('cy-graph-mode')==='light')document.documentElement.dataset.mode='light'} catch(_) {}</script>
+  <link rel="stylesheet" href="{{ '/graph.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/knowledge.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/post-index.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/force-engine.js' | relative_url }}?v=1.52.1"></script>
+  <script defer src="{{ '/graph.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/fresh.js' | relative_url }}" data-build="{{ site.time | date: '%s' }}" data-version="{{ '/site-version.json' | relative_url }}"></script>
+</head>
+<body>
+  <main id="knowledge-graph" aria-label="知识图谱">
+    <div id="stage" role="img" aria-label="拖动节点调整布局，滚轮或双指缩放，点击节点聚焦。也可使用搜索框选择。"></div>
+    <header>
+      <div class="identity">
+        <a class="tool" href="{{ '/' | relative_url }}" aria-label="返回博客" title="返回博客" data-icon="back"></a>
+        <h1>知识图谱</h1>
+      </div>
+      <div class="actions">
+        <div class="lookup">
+          <label for="lookup" data-icon="search" aria-label="定位节点"></label>
+          <input id="lookup" type="search" autocomplete="off" placeholder="搜索文章或标签" role="combobox" aria-label="搜索文章或标签" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+          <kbd>/</kbd>
+          <div class="popover" id="results" role="listbox" aria-label="匹配节点" hidden></div>
+        </div>
+        <div class="tools">
+          <button id="tune" title="图谱设置" aria-label="图谱设置" data-icon="tune" aria-controls="settings" aria-expanded="false"></button>
+          <button id="theme" title="切换明暗" aria-label="切换明暗" data-icon="sun"></button>
+          <button id="full" title="进入全屏 (F)" aria-label="进入全屏" data-icon="full"></button>
+        </div>
+      </div>
+    </header>
+    <aside id="settings" class="popover" hidden>
+      <div class="split"><h2>图谱设置</h2><button class="plain" id="reset">恢复默认</button></div>
+      <label class="split">显示标签<input id="show-tags" type="checkbox" checked></label>
+      <label class="split">显示名称<input id="show-text" type="checkbox" checked></label>
+      <div class="line"></div>
+      <label for="distance">连线长度</label><input id="distance" type="range" min="65" max="210" value="132" step="1">
+      <label for="repel">节点斥力</label><input id="repel" type="range" min="100" max="2000" value="780" step="10">
+      <label for="font">文字大小</label><input id="font" type="range" min="11" max="22" value="15">
+    </aside>
+    <div id="status" role="status">正在连接笔记…</div>
+    <noscript><a class="fallback" href="{{ '/archive/' | relative_url }}">查看文章归档</a></noscript>
+    <div id="legend">
+      <span><i></i>文章 <b id="post-count">0</b></span>
+      <span><i class="mint"></i>标签 <b id="tag-count">0</b></span>
+    </div>
+    <span id="hint">拖动节点　·　滚轮缩放　·　点击聚焦</span>
+    <div id="viewport" class="tools">
+      <button id="minus" title="缩小" aria-label="缩小" data-icon="minus"></button>
+      <button id="zoom" title="恢复原始缩放">100%</button>
+      <button id="plus" title="放大" aria-label="放大" data-icon="plus"></button>
+      <button id="fit" title="适应窗口" aria-label="适应窗口" data-icon="fit"></button>
+    </div>
+    <section id="focus" aria-label="选中节点" hidden>
+      <div class="split">
+        <strong id="focus-title" aria-live="polite"></strong>
+        <button class="tool" aria-label="取消聚焦" title="取消聚焦 (Esc)" data-icon="close" id="dismiss"></button>
+      </div>
+      <div id="neighbors"></div>
+      <div class="split foot">
+        <button class="plain" id="local" aria-pressed="false">只看关联</button>
+        <a id="visit" href="{{ '/archive/' | relative_url }}">打开文章 ↗</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
