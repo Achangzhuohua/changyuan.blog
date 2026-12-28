@@ -9,7 +9,6 @@ on:
     paths:
       - '.github/workflows/scenery.yml'
       - 'scenery/_daily.py'
-      - 'scenery/catalog.json'
 permissions: {}
 concurrency:
   group: daily-scenery
@@ -27,7 +26,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
-      - name: Verify the rights snapshots and roll the seven-day window
+      - name: Discover new Commons images, verify rights and advance the daily window
         id: daily
         shell: bash
         run: |
@@ -36,9 +35,15 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
             python3 -I -B scenery/_daily.py
-            git add -- _data/scenery.json
+            git add -- _data/scenery.json scenery/licenses/README.md
+            # Historic evidence is append-only. Never stage a downloaded photo.
+            git add -- 'scenery/licenses/p[0-9]*.json'
+            if ! git diff --cached --quiet --diff-filter=MDTR -- 'scenery/licenses/p[0-9]*.json'; then
+              echo "Existing evidence must not be overwritten." >&2
+              exit 1
+            fi
             if git diff --cached --quiet; then exit 0; fi
-            git commit -qm '更新最近七天的风景照片'
+            git commit -qm '补充每日风景并归档取得时的授权声明'
             if git push origin HEAD:main; then
               echo 'updated=yes' >> "$GITHUB_OUTPUT"
               exit 0
