@@ -13,7 +13,9 @@
   <script defer src="{{ '/knowledge.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/post-index.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <link rel="stylesheet" href="{{ '/studio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script defer src="{{ '/studio.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-  {% if page.section == 'insights' %}
+  {% if page.section == 'home' and page.profile %}
+    <link rel="stylesheet" href="{{ '/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% elsif page.section == 'insights' %}
     <link rel="stylesheet" href="{{ '/insights.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <script defer src="{{ '/insights.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% elsif page.section == 'graph' %}
