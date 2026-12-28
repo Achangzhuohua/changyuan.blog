@@ -7,6 +7,7 @@
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <script defer src="{{ '/metrics.js' | relative_url }}?v=1"></script>
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=tags1">
   <link rel="stylesheet" href="{{ '/knowledge.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script defer src="{{ '/knowledge.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/post-index.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
