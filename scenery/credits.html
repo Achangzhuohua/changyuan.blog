@@ -54,7 +54,7 @@ sitemap: false
   const el = id => document.getElementById(id);
   try {
     const id = new URLSearchParams(location.search).get('photo');
-    if (!/^p[0-9]{2,4}$/.test(id)) throw new Error();
+    if (!/^p[0-9]{2,12}$/.test(id)) throw new Error();
     const url = '/scenery/licenses/' + id;
     const response = await fetch(url + '.json', {credentials:'omit'});
     if (!response.ok) throw new Error();
@@ -63,8 +63,13 @@ sitemap: false
       if (new URL(address).origin !== 'https://commons.wikimedia.org') throw new Error();
     }
     el('title').textContent = item.name;
+    const thumb = new URL(item.used_image_url);
+    if (!['https://thumb.wikimedia.org', 'https://upload.wikimedia.org'].includes(thumb.origin) ||
+        !thumb.pathname.startsWith('/wikipedia/commons/') || thumb.username || thumb.password) throw new Error();
     el('pic').alt = item.name;
-    el('pic').src = '/scenery/' + id + '.jpg';
+    el('pic').referrerPolicy = 'no-referrer';
+    el('pic').addEventListener('error', () => { el('pic').hidden = true; el('pic').style.display = 'none'; });
+    el('pic').src = item.image_in_repository ? '/scenery/' + id + '.jpg' : thumb.href;
     const date = new Date(item.retrieved_utc).toLocaleString('zh-CN', {timeZone:'Asia/Shanghai',hour12:false});
     el('meta').textContent = [item.author, item.license, '存档时间 ' + date].join(' · ');
     el('summary').textContent = item.license === 'CC0 1.0' ?
