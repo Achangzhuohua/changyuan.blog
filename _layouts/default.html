@@ -7,6 +7,16 @@
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=tags1">
+  <link rel="stylesheet" href="{{ '/knowledge.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/knowledge.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/post-index.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% if page.section == 'graph' %}
+    <link rel="stylesheet" href="{{ '/graph.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script defer src="{{ '/graph.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% elsif page.date and page.collection == 'posts' %}
+    <link rel="stylesheet" href="{{ '/reader.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script defer src="{{ '/reader.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script defer src="{{ '/history.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
   <script defer src="{{ '/fresh.js' | relative_url }}"
           data-build="{{ site.time | date: '%s' }}"
           data-version="{{ '/site-version.json' | relative_url }}"
@@ -25,7 +35,11 @@
     <nav aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.section == 'archive' or page.section == 'folder' %} aria-current="page"{% endif %}>归档</a>
+      <a href="{{ '/graph/' | relative_url }}"{% if page.section == 'graph' %} aria-current="page"{% endif %}>图谱</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.section == 'about' %} aria-current="page"{% endif %}>关于</a>
+      <button id="open-search" type="button" aria-label="全文搜索" title="全文搜索（Ctrl + K）" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+      </button>
       <button id="mode" type="button" hidden aria-label="切换明暗主题" title="切换明暗主题">
         <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.1A9 9 0 0 1 9.9 3.8 8.6 8.6 0 1 0 20.2 14.1Z"/></svg>
         <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
@@ -33,7 +47,7 @@
     </nav>
   </header>
   <main id="content" class="shell">
-    {% if page.section == 'home' or page.section == 'archive' %}
+    {% if page.section == 'home' or page.section == 'archive' or page.section == 'graph' %}
       {{ content }}
     {% elsif page.section == 'about' %}
       <article class="reading about"><h1 translate="no">{{ page.title | escape }}</h1>{{ content }}</article>
@@ -58,7 +72,7 @@
       </section>
     {% else %}
       {% assign parent_folder = site.folders | where: "relative_path", page.folder | first %}
-      <article class="reading">
+      <article class="reading" data-file="{{ page.relative_path | escape }}" data-first="{{ page.date | date_to_xmlschema }}" data-edits="{{ page.edit_count | default: 0 }}">
         {% if page.folder and parent_folder %}<a class="back" href="{{ parent_folder.url | relative_url }}">← {{ parent_folder.title | escape }}</a>{% endif %}
         <header>
           {% if page.date %}
@@ -72,11 +86,13 @@
                 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">最近修改 {{ page.last_modified_at | date: "%Y.%m.%d %H:%M" }}</time>
               {% endif %}
               <span>修改 {{ edits }} 次</span>
+              <button id="history-open" class="history-open" type="button" hidden>版本对比</button>
             </div>
           {% endif %}
           <h1>{{ page.title | escape }}</h1>
         </header>
         <div class="prose">{{ content }}</div>
+        <section id="linked-notes" aria-label="文章关联" hidden></section>
         <div class="end"><a href="{{ '/' | relative_url }}">← 返回首页</a>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">上一篇 · {{ page.previous.title | escape }} →</a>{% endif %}</div>
       </article>
     {% endif %}
