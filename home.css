@@ -25,6 +25,9 @@
   height: clamp(21rem, max(65svh, min(36vw, 70svh)), 56rem);
   background: #174650;
 }
+.profile-cover[data-photo-unavailable] {
+  background: linear-gradient(165deg, #123743, #387470 62%, #185250);
+}
 .profile-cover[data-swiping] { touch-action: pan-y pinch-zoom; }
 .profile-lake {
   display: block;

@@ -4,7 +4,7 @@
 
   const template = gallery.querySelector('[data-scenery-photos]');
   const photos = Array.from(template.content.querySelectorAll('[data-src]'), item => item.dataset);
-  const fallback = gallery.querySelector('[data-scenery-fallback]').dataset;
+  const fallback = gallery.querySelector('[data-scenery-fallback]')?.dataset;
   const cover = gallery.querySelector('[data-scenery-cover]');
   const initialImage = gallery.querySelector('[data-scenery-image]');
   const date = gallery.querySelector('[data-scenery-date]');
@@ -13,6 +13,7 @@
   const license = gallery.querySelector('[data-scenery-license]');
   const source = gallery.querySelector('[data-scenery-source]');
   const proof = gallery.querySelector('[data-scenery-proof]');
+  const credits = gallery.querySelector('.scenery-credit-row');
   const error = gallery.querySelector('[data-scenery-error]');
   const status = gallery.querySelector('[data-scenery-status]');
   const controls = gallery.querySelector('[data-scenery-controls]');
@@ -23,18 +24,40 @@
   let requestedIndex = 0;
   let requestId = 0;
 
+  function waitForImage(picture, src) {
+    return new Promise((resolve, reject) => {
+      const finish = callback => {
+        clearTimeout(timer);
+        picture.removeEventListener('load', loaded);
+        picture.removeEventListener('error', failed);
+        callback();
+      };
+      const failed = () => finish(() => reject(new Error('Image load failed')));
+      const loaded = () => {
+        if (src && typeof picture.decode === 'function') picture.decode().then(() => finish(resolve), failed);
+        else finish(resolve);
+      };
+      const timer = setTimeout(failed, 9000);
+      picture.addEventListener('load', loaded, { once: true });
+      picture.addEventListener('error', failed, { once: true });
+      if (src) picture.src = src;
+      else if (picture.complete) (picture.naturalWidth ? loaded : failed)();
+    });
+  }
+
   async function loadPhoto(photo) {
     const next = new Image();
     next.className = 'profile-lake scenery-reveal';
     next.setAttribute('data-scenery-image', '');
     next.alt = photo.name;
     next.decoding = 'async';
-    await new Promise((resolve, reject) => {
-      next.addEventListener('load', resolve, { once: true });
-      next.addEventListener('error', reject, { once: true });
-      next.src = photo.src;
-    });
-    if (typeof next.decode === 'function') await next.decode();
+    next.referrerPolicy = 'no-referrer';
+    try {
+      await waitForImage(next, photo.src);
+    } catch (error) {
+      next.removeAttribute('src');
+      throw error;
+    }
     return next;
   }
 
@@ -42,6 +65,8 @@
     image.replaceWith(next);
     image = next;
     displayedIndex = index;
+    cover.removeAttribute('data-photo-unavailable');
+    credits.hidden = false;
     date.hidden = !photo.date;
     date.textContent = photo.date || '';
     if (photo.date) date.setAttribute('datetime', photo.date);
@@ -72,7 +97,15 @@
   async function recoverInitialImage() {
     if (image !== initialImage) return;
     displayedIndex = -1;
-    if (!photos.length || initialImage.getAttribute('src') === fallback.src) {
+    const failedSrc = initialImage.getAttribute('src');
+    initialImage.removeAttribute('src');
+    initialImage.hidden = true;
+    cover.setAttribute('data-photo-unavailable', '');
+    date.hidden = true;
+    name.textContent = '每日风景';
+    credits.hidden = true;
+    if (count) count.hidden = true;
+    if (!fallback?.src || failedSrc === fallback.src) {
       showError();
       return;
     }
@@ -84,8 +117,7 @@
     }
   }
 
-  if (initialImage.complete && !initialImage.naturalWidth) recoverInitialImage();
-  else initialImage.addEventListener('error', recoverInitialImage, { once: true });
+  waitForImage(initialImage).catch(recoverInitialImage);
   if (!controls) return;
 
   const newer = controls.querySelector('[data-scenery-direction="-1"]');

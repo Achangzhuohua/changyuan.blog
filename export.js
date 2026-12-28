@@ -247,14 +247,41 @@
     const cover = await limit(fetch(new URL('scenery-card.json', assets), {
       credentials: 'omit', cache: 'no-cache', redirect: 'error'
     }).then(r => r.ok ? r.json() : null).catch(() => null), 2500, null);
-    if (!/^\/scenery\/p[0-9]{2,4}\.jpg$/.test(cover?.src || '')) return null;
-    return limit(new Promise(resolve => {
-      const image = new Image();
-      image.crossOrigin = 'anonymous';
-      image.onload = () => resolve(image);
-      image.onerror = () => resolve(null);
-      image.src = new URL(cover.src.slice(1), assets).href;
-    }), 6000, null);
+    const src = cover?.src;
+    const commons = /^https:\/\/(?:thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/|upload\.wikimedia\.org\/wikipedia\/commons\/)[^\s?#\\]+$/;
+    let url;
+    if (typeof src !== 'string') return null;
+    if (/^\/scenery\/p[0-9]{2,4}\.jpg$/.test(src)) {
+      url = new URL(src.slice(1), assets);
+    } else {
+      if (!commons.test(src)) return null;
+      url = new URL(src);
+      if (!commons.test(url.href)) return null;
+    }
+
+    const controller = new AbortController();
+    let objectURL;
+    const read = async () => {
+      const response = await fetch(url, {
+        mode: 'cors', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', signal: controller.signal
+      });
+      if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) return null;
+      const blob = await response.blob();
+      if (controller.signal.aborted) return null;
+      objectURL = URL.createObjectURL(blob);
+      return new Promise(resolve => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = objectURL;
+      });
+    };
+    try {
+      return await limit(read().catch(() => null), 6000, null);
+    } finally {
+      controller.abort();
+      if (objectURL) URL.revokeObjectURL(objectURL);
+    }
   }
 
   function lines(ctx, text, width, count) {

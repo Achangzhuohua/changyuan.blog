@@ -8,13 +8,13 @@ profile:
     - "schangchis@gmail.com"
 ---
 {% assign scenery_photos = site.data.scenery.photos %}
-{% assign scenery_count = scenery_photos.size | default: 0 | at_most: 7 %}
+{% assign scenery_count = scenery_photos.size | default: 0 | at_most: 10 %}
 {% assign fallback_photo = site.data.scenery.fallback %}
 {% if scenery_count > 0 %}
   {% assign first_photo = scenery_photos | first %}
 <figure class="scenery" data-scenery aria-label="每日风景">
   <div class="profile-cover" data-scenery-cover>
-    <img class="profile-lake" data-scenery-image src="{{ first_photo.src | relative_url | escape }}" alt="{{ first_photo.name | escape }}" fetchpriority="high">
+    <img class="profile-lake" data-scenery-image referrerpolicy="no-referrer" src="{{ first_photo.src | escape }}" alt="{{ first_photo.name | escape }}" fetchpriority="high">
     <div class="scenery-overlay shell">
       <div class="scenery-title">
         <time data-scenery-date{% if first_photo.date %} datetime="{{ first_photo.date | escape }}"{% else %} hidden{% endif %}>{{ first_photo.date | escape }}</time>
@@ -34,11 +34,11 @@ profile:
     </div>
   </div>
   <template data-scenery-photos>
-    {% for photo in scenery_photos limit: 7 %}
-      <span data-src="{{ photo.src | relative_url | escape }}" data-date="{{ photo.date | escape }}" data-name="{{ photo.name | escape }}" data-author="{{ photo.author | escape }}" data-license="{{ photo.license | escape }}" data-source="{{ photo.source | escape }}" data-proof="{{ photo.proof | relative_url | escape }}"></span>
+    {% for photo in scenery_photos limit: 10 %}
+      <span data-src="{{ photo.src | escape }}" data-date="{{ photo.date | escape }}" data-name="{{ photo.name | escape }}" data-author="{{ photo.author | escape }}" data-license="{{ photo.license | escape }}" data-source="{{ photo.source | escape }}" data-proof="{{ photo.proof | relative_url | escape }}"></span>
     {% endfor %}
   </template>
-  <span hidden data-scenery-fallback data-src="{{ fallback_photo.src | relative_url | escape }}" data-name="{{ fallback_photo.name | escape }}" data-author="{{ fallback_photo.author | escape }}" data-license="{{ fallback_photo.license | escape }}" data-source="{{ fallback_photo.source | escape }}" data-proof="{{ fallback_photo.proof | relative_url | escape }}"></span>
+  <span hidden data-scenery-fallback data-src="{{ fallback_photo.src | escape }}" data-name="{{ fallback_photo.name | escape }}" data-author="{{ fallback_photo.author | escape }}" data-license="{{ fallback_photo.license | escape }}" data-source="{{ fallback_photo.source | escape }}" data-proof="{{ fallback_photo.proof | relative_url | escape }}"></span>
   <figcaption class="scenery-credit shell">
     <div class="scenery-credit-row">
       <p class="scenery-byline"><span data-scenery-author>{{ first_photo.author | escape }}</span><span aria-hidden="true"> · </span><span data-scenery-license>{{ first_photo.license | escape }}</span></p>
