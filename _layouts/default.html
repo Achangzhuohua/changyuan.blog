@@ -6,16 +6,24 @@
   <title>{% if page.section == 'about' %}关于 · {% elsif page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 | escape }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=tags1">
   <link rel="stylesheet" href="{{ '/knowledge.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script defer src="{{ '/knowledge.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-index="{{ '/post-index.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-  {% if page.section == 'graph' %}
+  <link rel="stylesheet" href="{{ '/studio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/studio.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% if page.section == 'insights' %}
+    <link rel="stylesheet" href="{{ '/insights.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script defer src="{{ '/insights.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% elsif page.section == 'graph' %}
     <link rel="stylesheet" href="{{ '/graph.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <script defer src="{{ '/graph.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-  {% elsif page.date and page.collection == 'posts' %}
+  {% elsif page.collection == 'posts' or page.section == 'folder' %}
     <link rel="stylesheet" href="{{ '/reader.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <script defer src="{{ '/reader.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-    <script defer src="{{ '/history.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <link rel="stylesheet" href="{{ '/export.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script defer src="{{ '/export.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    {% if page.collection == 'posts' %}<script defer src="{{ '/history.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
   {% endif %}
   <script defer src="{{ '/fresh.js' | relative_url }}"
           data-build="{{ site.time | date: '%s' }}"
@@ -31,15 +39,20 @@
 <body>
   <a class="skip" href="#content">跳到正文</a>
   <header class="top shell">
-    <a class="brand" translate="no" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title | escape }}</a>
+    <div class="brand-tools">
+      <button class="studio-tree-open" type="button" title="知识目录 (B)" aria-label="打开知识目录" hidden></button>
+      <a class="brand" translate="no" href="{{ '/' | relative_url }}"><img src="{{ '/mark.svg' | relative_url }}" alt="" width="34" height="34">{{ site.title | escape }}</a>
+    </div>
     <nav aria-label="主导航">
       <a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>首页</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.section == 'archive' or page.section == 'folder' %} aria-current="page"{% endif %}>归档</a>
+      <a href="{{ '/insights/' | relative_url }}"{% if page.section == 'insights' %} aria-current="page"{% endif %}>足迹</a>
       <a href="{{ '/graph/' | relative_url }}"{% if page.section == 'graph' %} aria-current="page"{% endif %}>图谱</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.section == 'about' %} aria-current="page"{% endif %}>关于</a>
-      <button id="open-search" type="button" aria-label="全文搜索" title="全文搜索（Ctrl + K）" hidden>
+      <button id="open-search" type="button" aria-label="全文搜索" title="全文搜索（/）" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
       </button>
+      <button type="button" class="studio-command-open" title="快捷指令 (Ctrl + K)" aria-label="快捷指令" hidden></button>
       <button id="mode" type="button" hidden aria-label="切换明暗主题" title="切换明暗主题">
         <svg class="moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.1A9 9 0 0 1 9.9 3.8 8.6 8.6 0 1 0 20.2 14.1Z"/></svg>
         <svg class="sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
@@ -47,7 +60,7 @@
     </nav>
   </header>
   <main id="content" class="shell">
-    {% if page.section == 'home' or page.section == 'archive' or page.section == 'graph' %}
+    {% if page.section == 'home' or page.section == 'archive' or page.section == 'graph' or page.section == 'insights' %}
       {{ content }}
     {% elsif page.section == 'about' %}
       <article class="reading about"><h1 translate="no">{{ page.title | escape }}</h1>{{ content }}</article>
@@ -55,6 +68,7 @@
       {% assign folder_posts = site.posts | where: "folder", page.relative_path %}
       <section class="archive folder-reader">
         {% include folder-nav.html %}
+        <div class="folder-tools"><button type="button" data-pdf="folder" data-key="{{ page.relative_path | escape }}">导出文件夹 PDF</button></div>
         <div class="shelf">
           <div>
             <ul class="post-list">
@@ -90,6 +104,12 @@
             </div>
           {% endif %}
           <h1>{{ page.title | escape }}</h1>
+          <div class="article-tools">
+            <span id="reading-info"></span>
+            <button id="focus-reading" type="button" title="沉浸阅读 (R)">沉浸阅读</button>
+            <button type="button" data-pdf="post">导出 PDF</button>
+            <button type="button" data-share>分享卡片</button>
+          </div>
         </header>
         <div class="prose">{{ content }}</div>
         <section id="linked-notes" aria-label="文章关联" hidden></section>
