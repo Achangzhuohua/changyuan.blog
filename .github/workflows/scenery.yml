@@ -26,6 +26,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Prepare thumbnail encoder
+        run: |
+          echo 'Pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca' > "$RUNNER_TEMP/gallery-wheel.txt"
+          python -I -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: --no-deps -r "$RUNNER_TEMP/gallery-wheel.txt"
       - name: Discover new Commons images, verify rights and advance the daily window
         id: daily
         shell: bash
@@ -35,6 +42,52 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
             python3 -I -B scenery/_daily.py
+            python -I -B - <<'PY'
+          import hashlib, json, re
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          state = json.loads(Path('_data/scenery.json').read_bytes())
+          index = Path('_data/gallery.json')
+          folder = Path('scenery/history')
+          if index.is_symlink() or folder.is_symlink() or folder.parent.is_symlink():
+              raise ValueError('Unexpected gallery path')
+          folder.mkdir(exist_ok=True)
+          previous = json.loads(index.read_bytes())['photos'] if index.exists() else []
+          photos, seen = [], set(state.get('skipped', [])) | set(state.get('reserve', []))
+          for item in state['photos'] + previous:
+              key = item['id']
+              if key in seen:
+                  continue
+              if not re.fullmatch(r'p[0-9]{2,12}', key):
+                  raise ValueError('Unexpected image identifier')
+              seen.add(key)
+              proof = json.loads(Path('scenery/licenses', key + '.json').read_bytes())
+              if item['src'] != proof['used_image_url'] or item['source'] != proof['permanent_link']:
+                  raise ValueError('Image and licence disagree')
+              src = Path('scenery' if len(key) == 3 else 'scenery/rolling', key + '.jpg')
+              dest = folder / (key + '.webp')
+              if src.is_symlink() or src.parent.is_symlink() or dest.is_symlink():
+                  raise ValueError('Unexpected link')
+              if not dest.exists():
+                  if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != proof['used_image_sha256']:
+                      raise ValueError('Unverified gallery source')
+                  with Image.open(src, formats=['JPEG']) as raw:
+                      if raw.width * raw.height > 16_000_000:
+                          raise ValueError('Invalid preview dimensions')
+                      pic = ImageOps.exif_transpose(raw).convert('RGB')
+                      pic.thumbnail((840,630),Image.Resampling.LANCZOS)
+                      with dest.open('xb') as out:
+                          pic.save(out,'WEBP',quality=82,method=4)
+              photos.append(dict(item, local='/'+src.as_posix() if src.is_file() else '', thumb='/'+dest.as_posix()))
+          photos.sort(key=lambda entry: entry['date'],reverse=True)
+          index.write_bytes((json.dumps({'photos':photos},ensure_ascii=False,indent=2)+'\n').encode())
+          print('Gallery display records:',len(photos))
+          PY
+            git add -- _data/gallery.json
+            if compgen -G 'scenery/history/p*.webp' > /dev/null; then
+              git add -- 'scenery/history/p[0-9]*.webp'
+              git diff --cached --quiet --diff-filter=MDTR -- 'scenery/history/' || exit 1
+            fi
             git add -- _data/scenery.json scenery/licenses/README.md
             # Historic evidence is append-only. Allow only verified rolling JPEGs.
             git add -- 'scenery/licenses/p[0-9]*.json'
