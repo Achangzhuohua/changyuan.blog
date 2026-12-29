@@ -1,4 +1,4 @@
-"""Pick new Wikimedia Commons landscape URLs and archive rights evidence, never image files."""
+"""Keep a verified same-origin cache for the current Commons slides and reserves."""
 import hashlib
 import html
 import json
@@ -103,10 +103,17 @@ def current(records):
     result=api(pageids='|'.join(str(e['page_id']) for e in records.values()),prop='info|imageinfo',**info_params())
     require('continue' not in result and result.get('query',{}).get('pages'),'Incomplete response')
     latest={p['pageid']:p for p in result['query']['pages'] if 'pageid' in p}
+    require(set(latest)=={s['page_id'] for s in records.values()}, 'Incomplete page list')
     suspended=set()
     for code,s in records.items():
         page=latest.get(s['page_id'],{})
+        if 'missing' in page:
+            suspended.add(code)
+            continue
         info=(page.get('imageinfo') or [{}])[0]
+        require(page.get('title') and page.get('lastrevid') and info.get('sha1') and
+                {'Artist','License','LicenseShortName','Copyrighted','Restrictions'}<=set(info.get('extmetadata',{})),
+                'Incomplete rights metadata')
         m=status(info)
         if (page.get('title')!=s['title'] or page.get('lastrevid')!=s['page_revision'] or info.get('sha1')!=s['original_sha1']
             or s['license']!=kind(m) or any(m[k]!=s['license_fields'].get(k) for k in ('Artist','License','LicenseUrl','Copyrighted','Restrictions'))):
@@ -140,7 +147,7 @@ def rights(page,caption,cc,cc_ok):
     if parsed['title']!=title:return
     declaration=re.search(pattern,plain(parsed['text']))
     if not declaration:return
-    # Only hold the thumbnail in memory to check type, availability and digest.
+    # Reuse these checked bytes when the candidate enters the rolling window.
     raw=get(info['thumburl'],['image/jpeg'])
     if not (len(raw)>30000 and raw.startswith(b'\xff\xd8\xff') and raw.endswith(b'\xff\xd9')):return
     item=dict(title=title,name=caption,author=author,license=license_name,
@@ -153,7 +160,7 @@ def rights(page,caption,cc,cc_ok):
       rendered_page_sha256=sha(parsed['text'].encode()))
     if license_name=='CC0 1.0':
         item['legal_code']=cc|{'snapshot':'/scenery/licenses/cc0-1.0.txt'}
-    return item
+    return item,raw
 
 def search_pages(category, old, direction):
     args=dict(generator='categorymembers',gcmtitle='Category:'+category,gcmtype='file',
@@ -177,7 +184,7 @@ def read_archive():
 def eligible_ids(known):
     return {v for p in known.values() for v in (p['page_id'],p['original_sha1'],p['used_image_sha256'])}
 
-def find_new(known, count, state, avoid, cc, cc_ok):
+def find_new(known, count, state, avoid, cc, cc_ok, images):
     fresh={}
     seen=eligible_ids(known)
     # Remember Commons pagination and move on at the next scheduled run.
@@ -215,9 +222,12 @@ def find_new(known, count, state, avoid, cc, cc_ok):
                 if errors>=2:break
                 time.sleep(.6)
                 continue
-            if not data or data['used_image_sha256'] in seen:continue
+            if not data:continue
+            data,raw=data
+            if data['used_image_sha256'] in seen:continue
             seen.update([data['page_id'],data['original_sha1'],data['used_image_sha256']])
             fresh[key]=data
+            images[key]=raw
             print('New photo verified:',key,caption,data['license'])
             avoid.add(caption)
             break
@@ -228,6 +238,65 @@ def view(code,item,dt=None):
       'src':item['used_image_url'],'source':item['permanent_link'],'proof':'/scenery/credits/?photo='+code}
     if dt:result['date']=dt
     return result
+
+def cached_file(code):
+    # The initial, separately archived collection is never subject to eviction.
+    if re.fullmatch(r'p(?:0[1-9]|[12][0-9]|3[0-5])',code):
+        return HERE/(code+'.jpg')
+    require(re.fullmatch(r'p[1-9][0-9]{4,11}',code),'Unexpected photo identifier')
+    return HERE/'rolling'/(code+'.jpg')
+
+def verified_jpeg(raw,record):
+    require(30000<len(raw)<=5000000 and raw.startswith(b'\xff\xd8\xff') and raw.endswith(b'\xff\xd9')
+            and sha(raw)==record['used_image_sha256'],'JPEG differs from the archived licence record')
+
+def cache_window(old,state,records,images):
+    rolling=HERE/'rolling'
+    require(not rolling.is_symlink() and (not rolling.exists() or rolling.is_dir()),'Unsafe cache directory')
+    codes=[p['id'] for p in state['photos']]+state['reserve']
+    require(len(codes)==len(set(codes))<=WINDOW+AHEAD,'Invalid cache window')
+    writes={}
+    remove=[]
+    for code in codes:
+        path=cached_file(code)
+        record=records[code]
+        require(not path.is_symlink(),'Symlink in image cache')
+        if path.exists():
+            require(path.is_file(),'Expected a cached JPEG file')
+            verified_jpeg(path.read_bytes(),record)
+            continue
+        require(path.parent==rolling,'Missing initial collection image')
+        raw=images.get(code)
+        if raw is None:
+            # Bootstrap previously selected online-only photos, or repair a missing cache.
+            address=record['used_image_url']
+            require(acceptable_image(address),'Unexpected source host')
+            raw=get(address,['image/jpeg'])
+        verified_jpeg(raw,record)
+        writes[path]=raw
+    # Only evict previously managed entries whose bytes still match the proof.
+    # Never glob-delete files or touch the initial p01..p35 collection.
+    for code in set(old.get('rolling_cache',[]))-set(codes):
+        path=cached_file(code)
+        require(path.parent==rolling and not path.is_symlink(),'Unsafe eviction path')
+        if path.exists():
+            require(path.is_file(),'Unexpected cache entry')
+            verified_jpeg(path.read_bytes(),records[code])
+            remove.append(path)
+    state['rolling_cache']=[key for key in codes if cached_file(key).parent==rolling]
+    for photo in state['photos']:
+        photo['local']='/'+cached_file(photo['id']).relative_to(HERE.parent).as_posix()
+    if state['photos']:
+        state['fallback']=state['photos'][1] if len(state['photos'])>1 else state['photos'][0]
+    print('Homepage:',len(state['photos']),'Reserve:',len(state['reserve']),
+          'New cached JPGs:',len(writes),'Expired:',len(remove))
+    return writes,remove
+
+def save_cache(writes,remove):
+    if writes:(HERE/'rolling').mkdir(exist_ok=True)
+    for path,raw in writes.items():
+        with path.open('xb') as f:f.write(raw)
+    for path in remove:path.unlink()
 
 def plan(old,day,known,blocked,fresh,scan,check):
     # Only the rolling window and its two reserves determine what is shown.
@@ -286,14 +355,16 @@ def run():
     need=AHEAD+int(advance)-len(reserve)
     scan=old.get('scan',{})
     fresh={}
+    images={}
     if need>0:
         try:cc_ok=sha(get(CC,['text/plain'],100000))==cc['sha256']
         except (ValueError,OSError):cc_ok=False
         if not cc_ok: print('::warning::Cannot confirm saved CC0 text. Skipping new CC0 imports.')
         avoid={known[k]['name'] for k in active_keys if k in known}
-        fresh=find_new(known,need,scan,avoid,cc,cc_ok)
+        fresh=find_new(known,need,scan,avoid,cc,cc_ok,images)
     if len(fresh)<need:print('::warning::Not enough new verified files. Kept earlier entries instead of recycling.')
     result=plan(old,today,known,frozen,fresh,scan,check)
+    writes,remove=cache_window(old,result,known|fresh,images)
     print('Beijing',today,'status',check,'new records',list(fresh),'visible',[p['id'] for p in result['photos']],'ready',result['reserve'])
     if '--dry-run' in sys.argv:return
     note=LIB/'README.md'
@@ -310,5 +381,9 @@ def run():
                 label=record['name']
                 grant=record['license']
                 stream.write(f'| [{key}]({key}.json) | {label} | {grant} | {stamp} | [取得时的页面]({link}) | [中文详情](https://changyuan.blog/scenery/credits/?photo={key}) |\n'.encode())
-    if STATE.read_bytes()!=encode(result):STATE.write_bytes(encode(result))
+    save_cache(writes,remove)
+    if STATE.read_bytes()!=encode(result):
+        pending=STATE.with_name('.scenery-pending.json')
+        with pending.open('xb') as f:f.write(encode(result))
+        pending.replace(STATE)
 if __name__=='__main__':run()
