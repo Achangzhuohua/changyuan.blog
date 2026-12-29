@@ -36,11 +36,17 @@ jobs:
           for attempt in 1 2 3; do
             python3 -I -B scenery/_daily.py
             git add -- _data/scenery.json scenery/licenses/README.md
-            # Historic evidence is append-only. Never stage a downloaded photo.
+            # Historic evidence is append-only. Allow only verified rolling JPEGs.
             git add -- 'scenery/licenses/p[0-9]*.json'
             if ! git diff --cached --quiet --diff-filter=MDTR -- 'scenery/licenses/p[0-9]*.json'; then
               echo "Existing evidence must not be overwritten." >&2
               exit 1
+            fi
+            if [[ -d scenery/rolling ]]; then
+              git add -A -- scenery/rolling/
+              git diff --cached --name-only -- scenery/rolling/ | while read -r file; do
+                [[ "$file" =~ ^scenery/rolling/p[1-9][0-9]{4,11}\.jpg$ ]] || exit 1
+              done
             fi
             if git diff --cached --quiet; then exit 0; fi
             git commit -qm '补充每日风景并归档取得时的授权声明'
