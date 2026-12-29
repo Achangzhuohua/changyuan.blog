@@ -1,0 +1,146 @@
+---
+layout: default
+section: learning
+title: 学习路线
+permalink: /learn/
+---
+{% assign learning = site.data.learning %}
+<section class="study" aria-labelledby="study-title">
+  <header>
+    <h1 id="study-title">{{ learning.title | default: page.title | escape }}</h1>
+    {% if site.data.features.routes_enabled != false %}<p>{{ learning.description | escape }}</p>{% endif %}
+  </header>
+  {% assign visible_routes = 0 %}
+  {% if site.data.features.routes_enabled != false %}
+    {% for route in learning.routes %}
+      {% if route.enabled == false %}{% continue %}{% endif %}
+      {% assign route_number = forloop.index %}
+      {% assign stage_count = 0 %}
+      {% assign step_count = 0 %}
+      {% capture itinerary %}
+        {% for stage in route.stages %}
+          {% assign before = step_count %}
+          {% capture steps %}
+            {% for reference in stage.articles %}
+              {% assign post = site.posts | where: "relative_path", reference | first %}
+              {% unless post %}{% continue %}{% endunless %}
+              {% assign step_count = step_count | plus: 1 %}
+              <li>
+                <a href="{{ post.url | relative_url }}">
+                  <span>{{ post.title | escape }}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <label hidden><input type="checkbox" data-lesson="{{ post.relative_path | escape }}" aria-label="标记已读：{{ post.title | escape }}"><span>已读</span></label>
+              </li>
+            {% endfor %}
+          {% endcapture %}
+          {% if step_count > before %}
+            {% assign stage_count = stage_count | plus: 1 %}
+            <li class="study-stage">
+              <h3><span>阶段 {{ stage_count }}</span>{{ stage.title | escape }}</h3>
+              <ul>{{ steps }}</ul>
+            </li>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% if step_count > 0 %}
+        {% assign visible_routes = visible_routes | plus: 1 %}
+        <section class="study-path" id="route-{{ route_number }}" data-study>
+          <header>
+            <div>
+              <h2>{{ route.title | escape }}</h2>
+              {% if route.description %}<p>{{ route.description | escape }}</p>{% endif %}
+            </div>
+            <a class="study-next" data-next hidden></a>
+          </header>
+          <div class="study-track">
+            <progress aria-label="阅读进度" max="{{ step_count }}" value="0" hidden></progress>
+            <span data-finished aria-live="polite">{{ stage_count }} 个阶段 · {{ step_count }} 篇文章</span>
+          </div>
+          <ol>{{ itinerary }}</ol>
+        </section>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if visible_routes == 0 %}
+    <p class="study-note">学习路线暂未开放。<a href="{{ '/archive/' | relative_url }}">浏览文章归档 ↗</a></p>
+  {% else %}
+    <p class="study-note" data-progress-note hidden>阅读进度只保存在当前浏览器。取消勾选即可重新学习。</p>
+  {% endif %}
+</section>
+<style>
+.study {max-width:880px;margin:clamp(34px,6vw,78px) auto clamp(52px,9vw,112px)}
+.study>header h1 {font-size:clamp(32px,5vw,54px);letter-spacing:.04em}
+.study header p {color:var(--muted);margin-top:.5rem;line-height:1.8}
+.study-path {border-top:1px solid var(--line);padding-top:2rem;margin-top:2.4rem;scroll-margin-top:1rem}
+.study-path>header,.study-track,.study-stage li,.study-stage a,.study-stage label {display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.study-path h2 {font-size:clamp(23px,3.3vw,32px)}
+.study-next {color:var(--paper);background:var(--accent);border-radius:.55rem;padding:.65rem 1rem;white-space:nowrap;font-size:.95rem}
+.study-next:hover {color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+.study-track {margin:1.4rem auto 1.9rem;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.study-track span{white-space:nowrap}
+.study-track progress {accent-color:var(--accent);width:0;flex:1;height:.58rem;border:none;border-radius:1rem;background:var(--line);overflow:hidden}
+.study-track progress::-webkit-progress-bar {background:var(--line)}
+.study-track progress::-webkit-progress-value {background:var(--accent)}
+.study ol,.study ul {list-style:none;padding:0;margin:0}
+.study-stage {position:relative;padding:0 0 1.85rem 1.95rem}
+.study-stage:not(:last-child)::before {content:"";position:absolute;top:1rem;left:6px;height:100%;width:1px;background:var(--line)}
+.study-stage::after {content:"";position:absolute;left:0;top:.55rem;border-radius:50%;width:9px;height:9px;background:var(--paper);border:2px solid var(--accent)}
+.study-stage.complete::after {background:var(--accent)}
+.study-stage h3 {font-size:1.22rem;line-height:1.65}
+.study-stage h3 span {color:var(--accent);margin-right:1em;font:500 .84rem/1 var(--sans)}
+.study-stage ul {margin-top:.7rem}
+.study-stage li {border-block-end:1px solid var(--line);padding-block:.35rem}
+.study-stage a {flex:1;min-width:0;justify-content:flex-start;padding:.5rem 0;overflow-wrap:anywhere}
+.study-stage a span+span {color:var(--accent)}
+.study-stage label {gap:.5em;cursor:pointer;color:var(--muted);min-height:44px;font-size:.86rem;flex:none}
+.study-stage input {width:18px;height:18px;accent-color:var(--accent)}
+.study-note {font-size:.88rem;color:var(--muted);margin-top:1.25rem}
+.study-note a {color:var(--accent)}
+@media (max-width:600px){
+  .study-path>header{align-items:start;flex-direction:column}
+  .study-stage {padding-left:1.35rem}
+  .study-stage li,.study-stage a{gap:.45rem}
+  .study-stage h3 span {margin-right:.55em}
+}
+</style>
+<script>
+(() => {
+  const articles=Array.from(document.querySelectorAll('[data-lesson]'));
+  if(!articles.length)return;
+  const note=document.querySelector('[data-progress-note]');
+  note.hidden=false;
+  const key=box=>'cy-read:'+box.dataset.lesson;
+  function warn(){note.textContent='当前浏览器无法保留进度，本次勾选只在此页面有效。'}
+  function update(){
+    for(const route of document.querySelectorAll('[data-study]')){
+      const list=Array.from(route.querySelectorAll('[data-lesson]'));
+      const n=list.filter(box=>box.checked).length;
+      const next=list.find(box=>!box.checked);
+      const bar=route.querySelector('progress');
+      bar.hidden=false;bar.value=n;
+      route.querySelector('[data-finished]').textContent='已读 '+n+' / '+list.length+' 篇';
+      const a=route.querySelector('[data-next]');
+      a.hidden=false;
+      a.href=(next||list[0]).closest('li').querySelector('a').href;
+      a.textContent=(next?(n?'继续学习':'开始学习'):'从头回顾')+' →';
+      route.querySelectorAll('.study-stage').forEach(stage=>stage.classList.toggle('complete',!stage.querySelector('input:not(:checked)')));
+    }
+  }
+  function restore(){
+    try{for(const box of articles)box.checked=localStorage.getItem(key(box))==='1'}catch(_){warn()}
+    update();
+  }
+  for(const box of articles){
+    box.parentElement.hidden=false;
+    box.addEventListener('change',()=>{
+      for(const other of articles)if(key(other)===key(box))other.checked=box.checked;
+      try{if(box.checked)localStorage.setItem(key(box),'1');else localStorage.removeItem(key(box))}catch(_){warn()}
+      update();
+    });
+  }
+  restore();
+  addEventListener('pageshow',e=>{if(e.persisted)restore()});
+  addEventListener('storage',e=>{if(!e.key||e.key.startsWith('cy-read:'))restore()});
+})();
+</script>
