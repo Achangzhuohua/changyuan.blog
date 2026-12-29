@@ -258,7 +258,7 @@
 
   function mathSources(prose) {
     const formulas = [...fencedBlocks('math', prose), ...fencedBlocks('latex', prose)]
-      .map(node => ({ node, source: node.textContent.trim(), display: true }));
+      .map(node => ({ node, source: node.textContent, display: true }));
     const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -274,7 +274,7 @@
         const node = element('span', 'reader-math-source');
         node.textContent = text.data.slice(formula.start, formula.end);
         fragment.append(node);
-        formulas.push({ node, source: formula.source.trim(), display: formula.display });
+        formulas.push({ node, source: formula.source, display: formula.display });
         start = formula.end;
       }
       fragment.append(document.createTextNode(text.data.slice(start)));
@@ -283,28 +283,116 @@
     for (const script of prose.querySelectorAll('script[type]')) {
       const type = /^math\/tex(?:\s*;\s*mode\s*=\s*(display))?\s*$/i.exec(script.getAttribute('type'));
       if (!type) continue;
-      const source = script.textContent.trim();
+      const source = script.textContent;
       const node = element('span', 'reader-math-source');
       const delimiter = type[1] ? '$$' : '$';
-      node.textContent = delimiter + source + delimiter;
+      node.textContent = delimiter + source.trim() + delimiter;
       script.replaceWith(node);
       formulas.push({ node, source, display: Boolean(type[1]) });
     }
     return formulas;
   }
 
+  let mathCopyStatus;
+  let mathCopyTimer;
+  let mathCopyRequest = 0;
+
+  function manualMathCopy(source, trigger) {
+    const dialog = element('dialog', 'reader-math-copy-dialog');
+    dialog.setAttribute('aria-label', '无法自动复制，请手动复制公式');
+    const message = element('p');
+    message.textContent = '无法自动复制。请复制下方的 LaTeX，可以使用快捷键或长按文本。';
+    const field = element('textarea');
+    field.setAttribute('aria-label', 'LaTeX 源码');
+    field.setAttribute('spellcheck', 'false');
+    field.dir = 'ltr';
+    field.readOnly = true;
+    field.value = source;
+    const close = element('button');
+    close.type = 'button';
+    close.textContent = '关闭';
+    function dismiss() {
+      dialog.remove();
+      trigger.focus({ preventScroll: true });
+    }
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      dismiss();
+    });
+    close.addEventListener('click', dismiss);
+    dialog.append(message, field, close);
+    document.body.append(dialog);
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else {
+      dialog.setAttribute('open', '');
+      dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') dismiss();
+      });
+    }
+    field.focus({ preventScroll: true });
+    field.select();
+  }
+
+  function mathCopyButton(source) {
+    if (!mathCopyStatus) {
+      mathCopyStatus = element('div', 'reader-math-copy-status');
+      mathCopyStatus.setAttribute('role', 'status');
+      document.body.append(mathCopyStatus);
+    }
+    const button = element('button', 'reader-math-copy');
+    button.type = 'button';
+    button.title = '复制公式的 LaTeX';
+    button.setAttribute('aria-label', button.title);
+    button.addEventListener('click', async () => {
+      const request = ++mathCopyRequest;
+      window.clearTimeout(mathCopyTimer);
+      mathCopyStatus.textContent = '';
+      try {
+        await navigator.clipboard.writeText(source);
+      } catch (_) {
+        if (request === mathCopyRequest) manualMathCopy(source, button);
+        return;
+      }
+      if (request !== mathCopyRequest) return;
+      mathCopyStatus.textContent = '已复制公式的 LaTeX';
+      mathCopyTimer = window.setTimeout(() => { mathCopyStatus.textContent = ''; }, 2400);
+    });
+    return button;
+  }
+
   async function renderMath(scope) {
     const formulas = mathSources(scope);
-    if (!formulas.some(formula => formula.source)) return;
+    if (!formulas.some(formula => formula.source.trim())) return;
     await Promise.all([loadAsset('math-engine.js', 'script'), loadAsset('math-engine.css', 'link')]);
+    const copyEnabled = scope === prose && document.documentElement.dataset.formulaCopy !== 'false';
+    const followingControls = new Map();
     for (const { node, source, display } of formulas) {
-      if (!source) continue;
+      const latex = source.trim();
+      if (!latex) continue;
       const rendered = element('span', display ? 'reader-math reader-math-display' : 'reader-math');
       try {
-        window.katex.render(source, rendered, { displayMode: display, trust: false, maxExpand: 600, maxSize: 24 });
-        node.replaceWith(rendered);
+        window.katex.render(latex, rendered, { displayMode: display, trust: false, maxExpand: 600, maxSize: 24 });
       } catch (_) {
         // Leave the author’s source visible when a formula cannot be rendered.
+        continue;
+      }
+      if (!copyEnabled) {
+        node.replaceWith(rendered);
+        continue;
+      }
+      const button = mathCopyButton(source);
+      const interactive = node.parentElement?.closest('a[href],button,label,summary');
+      if (interactive && scope.contains(interactive)) {
+        // A formula inside a link or other control still needs a separate tab stop.
+        (followingControls.get(interactive) || interactive).after(button);
+        followingControls.set(interactive, button);
+        node.replaceWith(rendered);
+      } else if (display) {
+        const group = element('span', 'reader-math-with-copy');
+        group.append(rendered, button);
+        node.replaceWith(group);
+      } else {
+        node.replaceWith(rendered, button);
       }
     }
   }
