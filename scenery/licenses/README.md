@@ -70,3 +70,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [p70224598](p70224598.json) | 特卡波湖 | CC0 1.0 | 2026-12-28T16:40:05Z | [取得时的页面](https://commons.wikimedia.org/w/index.php?oldid=896060254) | [中文详情](https://changyuan.blog/scenery/credits/?photo=p70224598) |
 | [p124576524](p124576524.json) | 下龙湾 | CC0 1.0 | 2026-12-28T16:40:06Z | [取得时的页面](https://commons.wikimedia.org/w/index.php?oldid=1016322652) | [中文详情](https://changyuan.blog/scenery/credits/?photo=p124576524) |
+| [p39119210](p39119210.json) | 马瑟森湖 | Public domain | 2026-12-29T22:17:31Z | [取得时的页面](https://commons.wikimedia.org/w/index.php?oldid=1091659621) | [中文详情](https://changyuan.blog/scenery/credits/?photo=p39119210) |

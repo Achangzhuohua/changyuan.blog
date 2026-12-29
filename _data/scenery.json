@@ -2,6 +2,17 @@
   "version": 2,
   "photos": [
     {
+      "id": "p70224598",
+      "name": "特卡波湖",
+      "author": "Bernard Spragg. NZ",
+      "license": "CC0 1.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg/1920px-Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=896060254",
+      "proof": "/scenery/credits/?photo=p70224598",
+      "date": "2026-12-30",
+      "local": "/scenery/rolling/p70224598.jpg"
+    },
+    {
       "id": "p01",
       "name": "梦莲湖",
       "author": "Gorgo",
@@ -99,27 +110,16 @@
       "proof": "/scenery/credits/?photo=p28",
       "date": "2026-12-21",
       "local": "/scenery/p28.jpg"
-    },
-    {
-      "id": "p27",
-      "name": "波拉波拉岛",
-      "author": "Taka-0905",
-      "license": "Public domain",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Borabora.jpg/1920px-Borabora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "https://commons.wikimedia.org/w/index.php?oldid=1091857096",
-      "proof": "/scenery/credits/?photo=p27",
-      "date": "2026-12-20",
-      "local": "/scenery/p27.jpg"
     }
   ],
   "reserve": [
-    "p70224598",
-    "p124576524"
+    "p124576524",
+    "p39119210"
   ],
   "checked": "wikimedia-api",
   "skipped": [],
   "scan": {
-    "cursor": 2,
+    "cursor": 3,
     "continuations": {
       "Lake Tekapo": {
         "gcmcontinue": "file|4556454e494e47204154204c414b452054454b41504f2e204e5a2e4a5047|77762486",
@@ -128,22 +128,27 @@
       "Ha Long Bay": {
         "gcmcontinue": "file|3230313930393236204841204c4f4e47204241592d352e4a5047|124576892",
         "continue": "gcmcontinue||"
+      },
+      "Lake Matheson": {
+        "gcmcontinue": "file|5349474e20544f204c414b45204d41544845534f4e2c20464f5820474c41434945522c205745535420434f41535420524547494f4e2c204e4557205a45414c414e442e4a5047|89467186",
+        "continue": "gcmcontinue||"
       }
     }
   },
   "fallback": {
-    "id": "p35",
-    "name": "马特洪峰",
-    "author": "風景写真が好き",
-    "license": "CC0 1.0",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/20240622_Matterhorn.jpg/1920px-20240622_Matterhorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/w/index.php?oldid=1010321663",
-    "proof": "/scenery/credits/?photo=p35",
-    "date": "2026-12-28",
-    "local": "/scenery/p35.jpg"
+    "id": "p01",
+    "name": "梦莲湖",
+    "author": "Gorgo",
+    "license": "Public domain",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1920px-Moraine_Lake_17092005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/w/index.php?oldid=1306932333",
+    "proof": "/scenery/credits/?photo=p01",
+    "date": "2026-12-29",
+    "local": "/scenery/p01.jpg"
   },
   "rolling_cache": [
     "p70224598",
-    "p124576524"
+    "p124576524",
+    "p39119210"
   ]
 }

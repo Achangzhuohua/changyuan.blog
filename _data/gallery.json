@@ -1,6 +1,18 @@
 {
   "photos": [
     {
+      "id": "p70224598",
+      "name": "特卡波湖",
+      "author": "Bernard Spragg. NZ",
+      "license": "CC0 1.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg/1920px-Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=896060254",
+      "proof": "/scenery/credits/?photo=p70224598",
+      "date": "2026-12-30",
+      "local": "/scenery/rolling/p70224598.jpg",
+      "thumb": "/scenery/history/p70224598.webp"
+    },
+    {
       "id": "p01",
       "name": "梦莲湖",
       "author": "Gorgo",
