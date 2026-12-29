@@ -251,7 +251,8 @@
     const commons = /^https:\/\/(?:thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\/|upload\.wikimedia\.org\/wikipedia\/commons\/)[^\s?#\\]+$/;
     let url;
     if (typeof src !== 'string') return null;
-    if (/^\/scenery\/p[0-9]{2,4}\.jpg$/.test(src)) {
+    const local = /^\/scenery\/(?:p[0-9]{2,4}|rolling\/p[0-9]{5,12})\.jpg$/.test(src);
+    if (local) {
       url = new URL(src.slice(1), assets);
     } else {
       if (!commons.test(src)) return null;
@@ -277,7 +278,7 @@
       });
     };
     try {
-      return await limit(read().catch(() => null), 6000, null);
+      return await limit(read().catch(() => null), local ? 20000 : 6000, null);
     } finally {
       controller.abort();
       if (objectURL) URL.revokeObjectURL(objectURL);
