@@ -5,12 +5,29 @@ title: 知识图谱
 permalink: /graph/
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-fuzzy-search="{% if site.data.features.fuzzy_search == false %}false{% else %}true{% endif %}" data-wiki-links="{% if site.data.features.wiki_links == false %}false{% else %}true{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>知识图谱 · {{ site.title | escape }}</title>
+  <meta name="description" content="探索常灼华博客的文章、标签、文件夹与双向链接。按标题定位笔记，沿着连线发现关联文章。">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="常灼华的个人博客">
+  <meta property="og:title" content="知识图谱 · {{ site.title | escape }}">
+  <meta property="og:description" content="探索常灼华博客的文章、标签、文件夹与双向链接。">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  {% assign image_path = site.data.features.share_image | default: '/scenery/p01.jpg' %}
+  {% assign image_key = image_path | split: '/' | last | split: '.' | first %}
+  {% assign first_char = image_path | slice: 0 %}
+  {% assign prefix = image_path | slice: 0,2 %}
+  {% if first_char != '/' or prefix == '//' or site.data.scenery.skipped contains image_key %}
+    {% assign checked_image = site.data.scenery.photos | first %}
+    {% assign image_path = checked_image.local | default: '/mark.svg' %}
+  {% endif %}
+  <meta property="og:image" content="{{ image_path | absolute_url | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="{{ '/mark.svg' | relative_url }}?v=peaks1">
   <script defer src="{{ '/metrics.js' | relative_url }}?v=1"></script>
   <script>
