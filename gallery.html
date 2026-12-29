@@ -1,0 +1,390 @@
+---
+layout: default
+section: gallery
+title: 风景画廊
+permalink: /gallery/
+---
+{% assign features = site.data.features %}
+{% assign gallery_title = features.gallery_title | strip | default: page.title %}
+{% assign gallery_intro = features.gallery_intro | strip | default: '收录曾在首页展示的风景照片，按展示日期归档。' %}
+<section class="gallery" aria-labelledby="gallery-title" data-gallery>
+  <header class="gallery-header">
+    <h1 id="gallery-title">{{ gallery_title | escape }}</h1>
+    {% if features.gallery_enabled != false %}
+    <p class="gallery-intro">{{ gallery_intro | escape }}</p>
+    {% endif %}
+  </header>
+
+  {% if features.gallery_enabled == false %}
+    <p class="gallery-empty">风景画廊暂未开放。</p>
+  {% else %}
+    {% assign photos = site.data.gallery.photos %}
+    {% unless site.data.gallery %}{% assign photos = site.data.scenery.photos %}{% endunless %}
+    {% assign current_month = nil %}
+    <div class="gallery-tools" data-gallery-tools hidden>
+      <label data-gallery-filter hidden>展示月份 <select><option value="">全部月份</option></select></label>
+      <p role="status" data-gallery-total></p>
+    </div>
+
+    {% for photo in photos %}
+      {% if features.gallery_hidden contains photo.id %}{% continue %}{% endif %}
+      {% assign display_date = photo.date | default: '' %}
+      {% assign month = display_date | slice: 0, 7 | default: 'undated' %}
+      {% if month != current_month %}
+        {% if current_month %}</div></section>{% endif %}
+        {% assign current_month = month %}
+        <section class="gallery-month" data-gallery-month="{{ month | escape }}" aria-labelledby="gallery-month-{{ month | escape }}">
+          <h2 id="gallery-month-{{ month | escape }}">
+            {% if month == 'undated' %}日期未记录{% else %}
+              {% assign month_number = month | slice: 5, 2 | plus: 0 %}
+              <time datetime="{{ month | escape }}">{{ month | slice: 0, 4 }} 年 {{ month_number }} 月</time>
+            {% endif %}
+          </h2>
+          <div class="gallery-grid">
+      {% endif %}
+
+      {% assign local = '' %}
+      {% assign thumb = '' %}
+      {% assign proof = '' %}
+      {% if photo.local and photo.local != '' %}{% assign local = photo.local | relative_url %}{% endif %}
+      {% if photo.thumb and photo.thumb != '' %}{% assign thumb = photo.thumb | relative_url %}{% endif %}
+      {% if photo.proof and photo.proof != '' %}{% assign proof = photo.proof | relative_url %}{% endif %}
+      {% assign preview = thumb | default: local %}
+      {% assign link = local | default: thumb | default: proof | default: photo.source %}
+      {% assign name = photo.name | default: '未命名风景' %}
+      <article class="gallery-card" data-gallery-card>
+        <a class="gallery-cover" {% if link and link != '' %}href="{{ link | escape }}"{% endif %}
+           aria-label="查看大图 · {{ name | escape }}" data-gallery-open
+           data-local="{{ local | escape }}" data-thumb="{{ thumb | escape }}" data-remote="{{ photo.src | escape }}">
+          {% if preview != '' %}
+          <img src="{{ preview | escape }}" alt="" loading="lazy" decoding="async" draggable="false">
+          {% endif %}
+          <span class="gallery-cover-empty"{% if preview != '' %} hidden{% endif %}>照片暂不可用</span>
+        </a>
+        <div class="gallery-caption">
+          <div class="gallery-card-heading">
+            <h3 data-gallery-name>{{ name | escape }}</h3>
+            {% if display_date != '' %}<time datetime="{{ display_date | escape }}" data-gallery-date>{{ display_date | escape }}</time>{% endif %}
+          </div>
+          <p class="gallery-byline" data-gallery-byline>{{ photo.author | default: '作者未记录' | escape }} <span aria-hidden="true">·</span> {{ photo.license | default: '许可未记录' | escape }}</p>
+          <div class="gallery-card-info">
+            <div class="gallery-links" data-gallery-credit>
+              {% if photo.source and photo.source != '' %}<a href="{{ photo.source | escape }}" rel="noreferrer">图片来源 <span aria-hidden="true">↗</span></a>{% endif %}
+              {% if proof != '' %}<a href="{{ proof | escape }}">授权存档</a>{% endif %}
+            </div>
+            {% if photo.id %}<span class="gallery-id">编号 <code>{{ photo.id | escape }}</code></span>{% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+
+    {% if current_month %}
+        </div></section>
+      <dialog class="gallery-viewer" aria-labelledby="gallery-view-title" data-gallery-viewer>
+        <div class="gallery-view-body">
+          <header class="gallery-view-header">
+            <div aria-live="polite">
+              <h2 id="gallery-view-title"></h2>
+              <p class="gallery-view-date" data-gallery-view-date></p>
+            </div>
+            <button type="button" class="gallery-icon" data-gallery-close aria-label="关闭大图" autofocus>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+          </header>
+          <div class="gallery-view-stage" data-gallery-stage>
+            <p class="gallery-view-status" role="status" data-gallery-image-status></p>
+          </div>
+          <footer class="gallery-view-footer">
+            <div>
+              <p class="gallery-byline" data-gallery-view-byline></p>
+              <div class="gallery-links">
+                <span class="gallery-links" data-gallery-view-credit></span>
+                <a data-gallery-full target="_blank" rel="noopener noreferrer" hidden>打开图片 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="gallery-pagination" role="group" aria-label="切换照片">
+              <button type="button" class="gallery-icon" data-gallery-direction="-1" aria-label="上一张">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+              <span data-gallery-position aria-live="polite"></span>
+              <button type="button" class="gallery-icon" data-gallery-direction="1" aria-label="下一张">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </footer>
+        </div>
+      </dialog>
+    {% else %}
+      <p class="gallery-empty">暂无风景照片。</p>
+    {% endif %}
+  {% endif %}
+</section>
+
+<style>
+  .gallery { margin: clamp(34px, 6vw, 78px) auto clamp(48px, 8vw, 100px); }
+  .gallery-header { display: grid; gap: 10px; padding-bottom: clamp(18px, 4vw, 34px); border-bottom: 1px solid var(--line); }
+  .gallery-header h1 { font-size: clamp(32px, 5.2vw, 58px); letter-spacing: .045em; }
+  .gallery-intro { max-width: 44em; color: var(--muted); line-height: 1.9; white-space: pre-line; }
+  .gallery-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; color: var(--muted); font-size: .875rem; }
+  .gallery-tools label { display: flex; align-items: center; gap: 10px; }
+  .gallery-tools select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; }
+  .gallery-month { margin-top: clamp(28px, 4vw, 49px); }
+  .gallery-month + .gallery-month { margin-top: clamp(38px, 6vw, 66px); }
+  .gallery-month h2 { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; font-size: 1.15rem; }
+  .gallery-month h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .gallery-month h2 time { font: inherit; letter-spacing: .06em; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+  .gallery-card { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; }
+  .gallery-cover {
+    display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 3 / 2; overflow: hidden;
+    border-radius: 11px 11px 0 0; background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  }
+  .gallery-cover[href] { cursor: zoom-in; }
+  .gallery-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gallery-cover-empty { padding: 12px; color: var(--muted); font-size: .875rem; text-align: center; }
+  .gallery-caption { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 14px 15px 13px; }
+  .gallery-card-heading, .gallery-card-info { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+  .gallery-card-heading h3 { font-size: clamp(1.06rem, 2vw, 1.25rem); }
+  .gallery-card-heading time { color: var(--muted); font-size: .75rem; white-space: nowrap; }
+  .gallery-byline { color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
+  .gallery-card-info { margin-top: auto; padding-top: 8px; }
+  .gallery-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .82rem; }
+  .gallery-links a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .gallery-id { color: var(--muted); font-size: .72rem; }
+  .gallery-id code { font-family: var(--mono); user-select: all; }
+  .gallery-empty { margin-top: 24px; color: var(--muted); }
+
+  html:has(.gallery-viewer[open]) { overflow: hidden; }
+  .gallery-viewer {
+    width: min(1100px, calc(100% - 32px)); max-width: none;
+    max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+    padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--text);
+  }
+  .gallery-viewer::backdrop { background: rgb(9 21 21 / .86); }
+  .gallery-view-body { padding: clamp(10px, 2vw, 20px); }
+  .gallery-view-header, .gallery-view-footer { display: flex; gap: 10px 18px; justify-content: space-between; align-items: center; }
+  .gallery-view-header h2 { font-size: clamp(1.15rem, 3vw, 1.65rem); }
+  .gallery-view-date { font: .8rem/1.5 var(--mono); color: var(--muted); }
+  .gallery-view-stage {
+    display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; margin: 10px 0;
+    height: clamp(160px, 62vh, 720px); height: clamp(160px, 62dvh, 720px);
+    position: relative; background: #152322; border-radius: 8px; overflow: hidden; touch-action: pan-y pinch-zoom;
+  }
+  .gallery-view-stage img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .gallery-view-status { position: absolute; max-width: calc(100% - 20px); margin: 0; padding: 3px 10px; border-radius: 5px; background: #152322; color: #eef2eb; font-size: .85rem; text-align: center; pointer-events: none; }
+  .gallery-view-stage img + .gallery-view-status { bottom: 10px; }
+  .gallery-view-footer { flex-wrap: wrap; }
+  .gallery-view-footer .gallery-links { margin-top: 2px; }
+  .gallery-view-footer .gallery-links .gallery-links { margin-top: 0; }
+  .gallery-pagination { display: flex; flex: none; align-items: center; gap: 10px; margin-left: auto; font: .8rem var(--mono); }
+  .gallery-icon {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0;
+    color: var(--ink); border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer;
+  }
+  .gallery-icon svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .gallery-icon[aria-disabled="true"] { opacity: .45; cursor: default; }
+  .gallery-icon:not([aria-disabled="true"]):hover { border-color: var(--accent); color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery-cover img { transition: transform .24s ease; }
+    .gallery-cover:hover img { transform: scale(1.035); }
+  }
+  @media (max-width: 820px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+    .gallery-tools select { font-size: 1rem; }
+    .gallery-viewer { width: calc(100% - 20px); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+    .gallery-view-stage { height: clamp(160px, 54vh, 560px); height: clamp(160px, 54dvh, 560px); }
+  }
+</style>
+
+{% if current_month %}
+<script>
+  (() => {
+    const gallery = document.querySelector('[data-gallery]');
+    const monthSections = Array.from(gallery.querySelectorAll('[data-gallery-month]'));
+    const filter = gallery.querySelector('[data-gallery-filter]');
+    const select = filter.querySelector('select');
+    const total = gallery.querySelector('[data-gallery-total]');
+    const viewer = gallery.querySelector('[data-gallery-viewer]');
+    const cards = Array.from(gallery.querySelectorAll('[data-gallery-card]'));
+    let visibleCards = cards;
+
+    function filterMonths() {
+      const month = select.value;
+      for (const section of monthSections) section.hidden = !!month && section.dataset.galleryMonth !== month;
+      visibleCards = cards.filter(card => !card.closest('[data-gallery-month]').hidden);
+      total.textContent = `共 ${visibleCards.length} 张照片`;
+    }
+
+    if (monthSections.length > 1) {
+      for (const section of monthSections) {
+        const option = document.createElement('option');
+        option.value = section.dataset.galleryMonth;
+        option.textContent = section.querySelector('h2').textContent.trim();
+        select.append(option);
+      }
+      filter.hidden = false;
+      select.addEventListener('change', filterMonths);
+    }
+    filterMonths();
+    gallery.querySelector('[data-gallery-tools]').hidden = false;
+
+    for (const card of cards) {
+      const cover = card.querySelector('[data-gallery-open]');
+      const image = cover.querySelector('img');
+      if (!image) continue;
+      const showFallback = () => {
+        const { local, thumb } = cover.dataset;
+        if (local && thumb && image.getAttribute('src') === thumb) {
+          image.src = local;
+        } else {
+          image.hidden = true;
+          cover.querySelector('.gallery-cover-empty').hidden = false;
+        }
+      };
+      image.addEventListener('error', showFallback);
+      if (image.complete && !image.naturalWidth) showFallback();
+    }
+
+    if (typeof viewer.showModal !== 'function') return;
+
+    const stage = viewer.querySelector('[data-gallery-stage]');
+    const status = viewer.querySelector('[data-gallery-image-status]');
+    const title = viewer.querySelector('#gallery-view-title');
+    const date = viewer.querySelector('[data-gallery-view-date]');
+    const byline = viewer.querySelector('[data-gallery-view-byline]');
+    const credits = viewer.querySelector('[data-gallery-view-credit]');
+    const fullLink = viewer.querySelector('[data-gallery-full]');
+    const position = viewer.querySelector('[data-gallery-position]');
+    const previous = viewer.querySelector('[data-gallery-direction="-1"]');
+    const next = viewer.querySelector('[data-gallery-direction="1"]');
+    let opener;
+    let index = -1;
+    let pendingLoad;
+    let touchStart;
+
+    function loadPicture(url, name, signal) {
+      if (!url) return Promise.resolve(null);
+      return new Promise(resolve => {
+        const image = new Image();
+        image.alt = name;
+        image.decoding = 'async';
+        image.draggable = false;
+        image.referrerPolicy = 'no-referrer';
+        const finish = success => {
+          clearTimeout(timeout);
+          signal.removeEventListener('abort', fail);
+          image.onload = image.onerror = null;
+          if (!success) image.removeAttribute('src');
+          resolve(success ? image : null);
+        };
+        const fail = () => finish(false);
+        const timeout = setTimeout(fail, 12000);
+        signal.addEventListener('abort', fail, { once: true });
+        image.onerror = fail;
+        image.onload = () => finish(true);
+        image.src = url;
+      });
+    }
+
+    async function display(target) {
+      if (target < 0 || target >= visibleCards.length) return;
+      pendingLoad?.abort();
+      pendingLoad = new AbortController();
+      const signal = pendingLoad.signal;
+      index = target;
+      const card = visibleCards[index];
+      const { local, thumb, remote } = card.querySelector('[data-gallery-open]').dataset;
+      const full = local || remote;
+      title.textContent = card.querySelector('[data-gallery-name]').textContent;
+      const displayDate = card.querySelector('[data-gallery-date]');
+      date.textContent = displayDate ? `展示于 ${displayDate.textContent}` : '';
+      byline.textContent = card.querySelector('[data-gallery-byline]').textContent;
+      credits.replaceChildren(...Array.from(card.querySelectorAll('[data-gallery-credit] a'), link => link.cloneNode(true)));
+      position.textContent = `${index + 1} / ${visibleCards.length}`;
+      previous.setAttribute('aria-disabled', index === 0);
+      next.setAttribute('aria-disabled', index === visibleCards.length - 1);
+      fullLink.hidden = true;
+      fullLink.removeAttribute('href');
+      stage.querySelector('img')?.remove();
+      status.textContent = '正在加载照片…';
+      status.hidden = false;
+
+      let largePictureShown = false;
+      const preview = loadPicture(thumb !== full ? thumb : '', title.textContent, signal);
+      preview.then(picture => {
+        if (!signal.aborted && picture && !largePictureShown) {
+          stage.prepend(picture);
+          status.textContent = '正在加载大图…';
+        }
+      });
+      const picture = await loadPicture(full, title.textContent, signal);
+      if (signal.aborted) return;
+      if (picture) {
+        largePictureShown = true;
+        stage.querySelector('img')?.remove();
+        stage.prepend(picture);
+        status.hidden = true;
+        fullLink.href = full;
+        fullLink.hidden = false;
+      } else {
+        const thumbnail = await preview;
+        if (!signal.aborted) status.textContent = thumbnail ? '大图暂不可用，已显示预览。' : '照片暂不可用。';
+      }
+    }
+
+    gallery.addEventListener('click', event => {
+      const cover = event.target.closest('[data-gallery-open]');
+      if (!cover || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = visibleCards.indexOf(cover.closest('[data-gallery-card]'));
+      if (target < 0) return;
+      event.preventDefault();
+      opener = cover;
+      display(target);
+      viewer.showModal();
+    });
+    for (const cover of gallery.querySelectorAll('[data-gallery-open]')) {
+      if (!cover.hasAttribute('href')) {
+        cover.tabIndex = 0;
+        cover.setAttribute('role', 'button');
+        cover.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          cover.click();
+        });
+      }
+      cover.setAttribute('aria-haspopup', 'dialog');
+    }
+    previous.addEventListener('click', () => display(index - 1));
+    next.addEventListener('click', () => display(index + 1));
+    viewer.querySelector('[data-gallery-close]').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      if (viewer.open) return;
+      pendingLoad?.abort();
+      opener?.focus({ preventScroll: true });
+    });
+    viewer.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      display(index + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+    stage.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const distance = touch.clientX - touchStart.clientX;
+      const vertical = touch.clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(distance) >= 45 && Math.abs(distance) > 1.4 * Math.abs(vertical)) {
+        display(index + (distance < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  })();
+</script>
+{% endif %}
