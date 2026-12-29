@@ -68,8 +68,12 @@ sitemap: false
         !thumb.pathname.startsWith('/wikipedia/commons/') || thumb.username || thumb.password) throw new Error();
     el('pic').alt = item.name;
     el('pic').referrerPolicy = 'no-referrer';
-    el('pic').addEventListener('error', () => { el('pic').hidden = true; el('pic').style.display = 'none'; });
-    el('pic').src = item.image_in_repository ? '/scenery/' + id + '.jpg' : thumb.href;
+    el('pic').addEventListener('error', () => {
+      if (el('pic').src !== thumb.href) { el('pic').src = thumb.href; return; }
+      el('pic').hidden = true;
+      el('pic').style.display = 'none';
+    });
+    el('pic').src = (item.image_in_repository ? '/scenery/' : '/scenery/rolling/') + id + '.jpg';
     const date = new Date(item.retrieved_utc).toLocaleString('zh-CN', {timeZone:'Asia/Shanghai',hour12:false});
     el('meta').textContent = [item.author, item.license, '存档时间 ' + date].join(' · ');
     el('summary').textContent = item.license === 'CC0 1.0' ?
