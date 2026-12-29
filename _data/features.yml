@@ -1,0 +1,14 @@
+# Blog defaults for Pages CMS. All missing per-post switches inherit these defaults.
+home_title: 常灼华的个人博客 · Chang Zhuohua | changyuan.blog
+home_description: 常灼华（Chang Zhuohua）的个人博客，记录数学与算法学习、读书随笔和自然风景。可以按标签、知识图谱和学习路线浏览。
+share_image: /scenery/p01.jpg
+formula_copy: true
+fuzzy_search: true
+wiki_links: true
+show_views: true
+random_enabled: true
+routes_enabled: true
+gallery_enabled: true
+gallery_title: 风景画廊
+gallery_intro: 按日期回看首页的每日风景，点击照片查看大图和出处。
+gallery_hidden: []
