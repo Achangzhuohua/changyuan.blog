@@ -4,6 +4,17 @@
   const $=sel=>document.querySelector(sel), all=sel=>[...document.querySelectorAll(sel)];
   const body=document.body, article=$('main article.reading[data-file]');
   const graph=!!$('#knowledge-graph');
+  const explore=$('.explore-menu');
+  const wander=$('[data-wander]');
+  if(explore){
+    document.addEventListener('click',event=>{
+      if(!explore.contains(event.target)||event.target.closest('.explore-links a'))explore.open=false;
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&explore.open){explore.open=false;explore.querySelector('summary').focus()}
+    });
+    explore.addEventListener('focusout',event=>{if(event.relatedTarget&&!explore.contains(event.relatedTarget))explore.open=false});
+  }
   const key=s=>String(s||'').normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
   const text=(tag,content='',cls='')=>{const n=document.createElement(tag);n.textContent=content;if(cls)n.className=cls;return n};
   const btn=(label,fn,cls='')=>{const b=text('button',label,cls);b.type='button';b.addEventListener('click',fn);return b};
@@ -37,6 +48,63 @@
   const localURL=s=>{
     try{const u=new URL(s,location.href);return u.origin===location.origin?decodeURIComponent(u.pathname).replace(/\/$/,''):null}catch(_){return null}
   };
+  // Public, aggregated counts only. Never include credentials, fragments or queries.
+  const counter=$('[data-view-path]');
+  if(counter && location.origin==='https://changyuan.blog' && window.top===window.self &&
+    !navigator.globalPrivacyControl && navigator.doNotTrack!=='1' && window.doNotTrack!=='1'){
+    const showViews=async()=>{
+      const path=counter.dataset.viewPath.replace(/\/+$/,'')||'/';
+      if(!/^\/(?!\/)/.test(path))return;
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),7000);
+      try{
+        const response=await fetch('https://stats.changyuan.blog:9443/counter/'+encodeURIComponent(path)+'.json',{
+          credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal
+        });
+        if(!response.ok&&response.status!==404)return;
+        const record=await response.json();
+        const digits=String(record.count??'').replace(/[,\s]/g,'');
+        if(!/^\d+$/.test(digits)||!Number.isSafeInteger(Number(digits)))return;
+        if(!response.ok&&digits!=='0')return;
+        counter.textContent='阅读 '+Number(digits).toLocaleString('zh-CN')+' 次';
+        counter.title='GoatCounter 累计访问次数，统计可能延迟更新';
+        counter.hidden=false;
+      }catch(_){/* Reading stays available when the counter cannot be reached. */}
+      finally{clearTimeout(timer)}
+    };
+    showViews();
+  }
+  let choosing=false;
+  async function visitRandom(){
+    if(!wander||choosing)return;
+    choosing=true;
+    const label=wander.textContent;
+    wander.textContent='正在选择…';
+    try{
+      const {posts}=await window.BlogIndex;
+      const here=localURL(location.href);
+      const eligible=posts.filter(p=>p.randomEnabled!==false&&localURL(p.url)&&localURL(p.url)!==here);
+      if(!eligible.length){wander.textContent='暂无其他文章';return}
+      let history=[];
+      try{const used=JSON.parse(sessionStorage.getItem('cy-wander')||'[]');if(Array.isArray(used))history=used}catch(_){}
+      let choices=eligible.filter(p=>!history.includes(p.path));
+      if(!choices.length){
+        choices=eligible.filter(p=>p.path!==history.at(-1));
+        if(!choices.length)choices=eligible;
+        history=[];
+      }
+      const chosen=choices[Math.floor(Math.random()*choices.length)];
+      try{sessionStorage.setItem('cy-wander',JSON.stringify([...history,chosen.path].slice(-128)))}catch(_){}
+      if(explore)explore.open=false;
+      location.assign(chosen.url);
+    }catch(_){wander.textContent='暂时无法打开'}
+    finally{
+      choosing=false;
+      if(wander.textContent==='正在选择…')wander.textContent=label;
+      else { if(explore)explore.open=true;setTimeout(()=>{wander.textContent=label},2300); }
+    }
+  }
+  if(wander){wander.hidden=false;wander.addEventListener('click',visitRandom)}
   function headingLinks(post,cls){
     const details=text('details','',cls);
     details.append(text('summary','小节 · '+post.headings.length));
@@ -202,6 +270,9 @@
   function action(label,fn,shortcut=''){commands.push({label,fn,shortcut})}
   function go(label,url){action(label,()=>location.assign(url))}
   action('打开知识目录',openTree,'B');
+  if(wander)action('随机漫游 · 随机读一篇',visitRandom);
+  if($('.explore-links a[href="/learn/"]'))go('学习路线','/learn/');
+  if($('.explore-links a[href="/gallery/"]'))go('风景画廊','/gallery/');
   if($('#open-search'))action('全文搜索',()=>$('#open-search').click(),'/');
   if(focusBtn)action('切换沉浸阅读',()=>focusBtn.click(),'R');
   if($('[data-share]'))action('制作分享卡片',()=>$('[data-share]').click());
@@ -211,7 +282,9 @@
   go('知识时间轴','/insights/#insights-timeline-title');go('知识图谱','/graph/');go('关于','/about/');
   action('切换明暗主题',()=>$('#mode, #theme')?.click());
   let library,active=0;
-  function showResults(search){
+  let searchRevision=0;
+  function showResults(search, ranked){
+    const revision=++searchRevision;
     const term=key(search);active=0;
     choices.replaceChildren();
     const items=commands.filter(c=>key(c.label).includes(term));
@@ -223,9 +296,14 @@
     };
     for(const item of items)add(item.label,item.fn,item.shortcut);
     if(library&&term){
-      const matches=library.posts.filter(p=>key(p.title+' '+p.tags.join(' ')+' '+p.text).includes(term));
+      const matches=ranked||library.posts.filter(p=>key(p.title+' '+p.tags.join(' ')+' '+p.text).includes(term));
       for (const p of matches.slice(0,30))add(p.title,()=>location.assign(p.url),'文章',p.date);
       for (const f of library.folders.filter(f=>key(f.title).includes(term)).slice(0,12))add(f.title,()=>location.assign(f.url),'文件夹');
+      if(!ranked&&typeof library.search==='function'){
+        library.search(term,{limit:30}).then(ordered=>{
+          if(command.open&&revision===searchRevision&&key(query.value)===term&&document.activeElement===query)showResults(search,ordered);
+        }).catch(()=>{});
+      }
     }
     if(!choices.children.length) choices.append(text('p','没有匹配结果','desk-empty'));
     else choices.firstElementChild.classList.add('chosen');
