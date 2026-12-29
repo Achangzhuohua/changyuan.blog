@@ -1,0 +1,13 @@
+title: 学习路线
+description: 按顺序读一组文章，读完一步就勾选，下一次可以接着读。
+routes:
+  - title: 从阅读到数学直觉
+    description: 先试试怎样留住一个问题，再借方格纸想想面积与积分的关系。
+    enabled: true
+    stages:
+      - title: 阅读与记录
+        articles:
+          - _posts/2026-12-28-a-bookmark.md
+      - title: 理解积分
+        articles:
+          - _posts/2026-12-28-two-ways-to-count.md
