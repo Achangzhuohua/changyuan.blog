@@ -80,6 +80,16 @@
 .scenery-credit a { color: var(--accent); }
 .scenery-credit a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .scenery-error { margin-top: .25rem; color: var(--text); }
+.scenery-error button {
+  min-height: 44px;
+  padding-inline: .625rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
 @media (prefers-reduced-motion: no-preference) {
   .profile-lake.scenery-reveal { animation: scenery-reveal .18s ease-out; }
   @keyframes scenery-reveal { from { opacity: .82; } }
@@ -125,6 +135,7 @@
 .scenery-viewer button:not([aria-disabled=true]):hover { background: #ffffff1c; }
 .scenery-viewer [data-view-fit], .viewer-cluster span { font: .875rem/1 var(--mono); white-space: nowrap; }
 .viewer-toolbar a { font-size: .875rem; border-radius: 0; color: #bde2db; }
+.viewer-toolbar [data-view-retry] { font: inherit; padding-inline: .5rem; }
 .viewer-toolbar a:hover { text-decoration: underline; }
 .scenery-viewer :focus-visible { outline: 2px solid #bde2db; outline-offset: -3px; }
 
