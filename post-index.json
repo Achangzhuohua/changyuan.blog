@@ -16,6 +16,8 @@ sitemap: false
         "category": {{ post.category | jsonify }},
         "tags": {{ post.tags | jsonify }},
         "connections": {{ post.connections | jsonify }},
+        "aliases": {{ post.aliases | jsonify }},
+        "randomEnabled": {% if post.random_enabled == false %}false{% else %}true{% endif %},
         "folderKey": {{ post.folder | jsonify }},
         "html": {{ post.content | jsonify }}
       }{% unless forloop.last %},{% endunless %}
