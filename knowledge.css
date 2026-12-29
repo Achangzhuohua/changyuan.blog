@@ -26,6 +26,9 @@ html:has(dialog[open]){overflow:hidden}
 .find-result strong {font:600 19px/1.5 var(--serif);color:var(--ink)}
 .find-result:hover,.find-result:focus-visible {background:color-mix(in srgb,var(--accent) 6%,var(--paper));outline-offset:-2px}
 .find-result mark {color:var(--ink);background:color-mix(in srgb,#fcb767 42%,transparent);border-radius:2px}
+.prose .wiki-link {text-decoration:underline;text-underline-offset:.18em}
+.wiki-unresolved {text-decoration:underline dotted;text-underline-offset:.18em;overflow-wrap:anywhere}
+.wiki-note {color:var(--muted);font-size:.82em}
 .history-open {font-size:13px;padding:0;text-decoration:underline;text-underline-offset:4px}
 .compare-box {width:min(860px,94vw)}
 .compare-controls {display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:4px 24px 16px}
