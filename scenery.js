@@ -15,18 +15,26 @@
   const proof = gallery.querySelector('[data-scenery-proof]');
   const credits = gallery.querySelector('.scenery-credit-row');
   const error = gallery.querySelector('[data-scenery-error]');
+  const retry = gallery.querySelector('[data-scenery-retry]');
   const status = gallery.querySelector('[data-scenery-status]');
   const controls = gallery.querySelector('[data-scenery-controls]');
+  const newer = controls?.querySelector('[data-scenery-direction="-1"]');
+  const older = controls?.querySelector('[data-scenery-direction="1"]');
   const count = gallery.querySelector('[data-scenery-count]');
   const opener = gallery.querySelector('[data-scenery-open]');
   const expand = gallery.querySelector('[data-scenery-expand]');
   const viewer = document.querySelector('[data-scenery-viewer]');
+  const localImageTimeout = 20000;
+  const loadFailureMessage = '风景照片加载失败，请重试。';
+  const imageSrc = photo => photo.local || photo.src;
 
   let image = initialImage;
   let shown = photos[0];
   let displayedIndex = photos.length ? 0 : -1;
   let requestedIndex = 0;
   let requestId = 0;
+  let requesting = false;
+  let retryAction = null;
   let suppressClickUntil = 0;
   let lightbox = null;
   const records = new Map();
@@ -100,7 +108,7 @@
     }
   }
 
-  function waitForImage(picture, src) {
+  function waitForImage(picture, src, timeout = 9000) {
     return new Promise((resolve, reject) => {
       const finish = callback => {
         clearTimeout(timer);
@@ -113,7 +121,7 @@
         if (src && typeof picture.decode === 'function') picture.decode().then(() => finish(resolve), failed);
         else finish(resolve);
       };
-      const timer = setTimeout(failed, 9000);
+      const timer = setTimeout(failed, timeout);
       picture.addEventListener('load', loaded, { once: true });
       picture.addEventListener('error', failed, { once: true });
       if (src) picture.src = src;
@@ -130,7 +138,7 @@
     next.draggable = false;
     next.referrerPolicy = 'no-referrer';
     try {
-      await waitForImage(next, photo.src);
+      await waitForImage(next, imageSrc(photo), photo.local ? localImageTimeout : undefined);
     } catch (error) {
       next.removeAttribute('src');
       throw error;
@@ -146,7 +154,7 @@
     displayedIndex = index;
     if (opener) {
       opener.hidden = false;
-      opener.href = photo.src;
+      opener.href = imageSrc(photo);
       opener.setAttribute('aria-label', '查看大图 · ' + photo.name);
     }
     if (lightbox) expand.hidden = false;
@@ -179,18 +187,23 @@
     }
   }
 
-  function showError() {
-    const message = '风景照片加载失败，请重试。';
-    error.textContent = message;
-    error.hidden = false;
-    status.textContent = message;
-    if (viewer?.open) lightbox.message(message);
+  function clearError() {
+    retryAction = null;
+    error.hidden = true;
+    status.textContent = '';
+    lightbox?.message('');
   }
 
-  async function recoverInitialImage() {
+  function showError(action) {
+    retryAction = action;
+    error.hidden = false;
+    status.textContent = loadFailureMessage;
+    lightbox?.message(loadFailureMessage);
+  }
+
+  function recoverInitialImage() {
     if (image !== initialImage) return;
     displayedIndex = -1;
-    const failedSrc = initialImage.getAttribute('src');
     initialImage.removeAttribute('src');
     initialImage.hidden = true;
     if (opener) opener.hidden = true;
@@ -200,61 +213,63 @@
     name.textContent = '每日风景';
     credits.hidden = true;
     if (count) count.hidden = true;
-    if (!fallback?.src || failedSrc === fallback.src) {
-      showError();
-      return;
-    }
-    try {
-      const next = await loadPhoto(fallback);
-      if (image === initialImage) display(next, fallback, -1);
-    } catch {
-      if (image === initialImage) showError();
-    }
+    if (!requesting) selectPhoto(0, true);
   }
 
+  retry.addEventListener('click', () => retryAction?.());
   if (opener && expand && viewer && typeof viewer.showModal === 'function') {
     lightbox = makeViewer();
     expand.hidden = false;
   }
-  waitForImage(initialImage).then(() => improvePhoto(), recoverInitialImage);
+  waitForImage(initialImage, undefined, photos[0].local ? localImageTimeout : undefined)
+    .then(() => improvePhoto(), recoverInitialImage);
   if (typeof window !== 'undefined') window.addEventListener('resize', () => improvePhoto());
-  if (!controls) return;
-
-  const newer = controls.querySelector('[data-scenery-direction="-1"]');
-  const older = controls.querySelector('[data-scenery-direction="1"]');
 
   function updateButtons() {
-    newer.setAttribute('aria-disabled', requestedIndex === 0);
-    older.setAttribute('aria-disabled', requestedIndex === photos.length - 1);
+    newer?.setAttribute('aria-disabled', requestedIndex === 0);
+    older?.setAttribute('aria-disabled', requestedIndex === photos.length - 1);
     if (viewer?.open) lightbox.buttons();
   }
 
-  async function move(step) {
+  function move(step) {
     const index = requestedIndex + step;
-    if (index < 0 || index >= photos.length) return;
-
-    const id = ++requestId;
-    requestedIndex = index;
-    error.hidden = true;
-    status.textContent = '';
-    updateButtons();
-    if (index === displayedIndex) return;
-
-    let next;
-    try {
-      next = await loadPhoto(photos[index]);
-    } catch {
-      if (id !== requestId) return;
-      requestedIndex = Math.max(0, displayedIndex);
-      updateButtons();
-      showError();
-      return;
-    }
-    if (id !== requestId) return;
-    error.hidden = true;
-    display(next, photos[index], index);
+    if (index >= 0 && index < photos.length) selectPhoto(index);
   }
 
+  async function selectPhoto(index, fallbackOnly = false) {
+    const id = ++requestId;
+    requestedIndex = index;
+    clearError();
+    updateButtons();
+    requesting = index !== displayedIndex;
+    if (!requesting) return;
+    const photo = photos[index];
+    try {
+      if (!fallbackOnly) {
+        const next = await loadPhoto(photo).catch(() => null);
+        if (id !== requestId) return;
+        if (next) {
+          display(next, photo, index);
+          return;
+        }
+      }
+      if (displayedIndex < 0 && fallback?.src && imageSrc(photo) !== imageSrc(fallback)) {
+        const next = await loadPhoto(fallback).catch(() => null);
+        if (id !== requestId) return;
+        if (next) {
+          display(next, fallback, -1);
+          if (index === 0) return;
+        }
+      }
+      requestedIndex = Math.max(0, displayedIndex);
+      updateButtons();
+      showError(() => selectPhoto(index));
+    } finally {
+      if (id === requestId) requesting = false;
+    }
+  }
+
+  if (!controls) return;
   newer.addEventListener('click', () => move(-1));
   older.addEventListener('click', () => move(1));
   controls.addEventListener('keydown', event => {
@@ -291,12 +306,16 @@
   function makeViewer() {
     const part = key => viewer.querySelector('[data-view-' + key + ']');
     const stage = part('stage'), full = part('original');
+    const viewRetry = part('retry');
     const picture = new Image();
     picture.referrerPolicy = 'no-referrer';
     picture.draggable = false;
     stage.append(picture);
     let scale = 1, drag = null, sourceId = 0, trigger = null;
-    const message = text => { part('message').textContent = text; };
+    const message = text => {
+      part('message').textContent = text;
+      viewRetry.hidden = !text;
+    };
     const buttons = () => {
       part('newer').setAttribute('aria-disabled', requestedIndex === 0);
       part('older').setAttribute('aria-disabled', requestedIndex >= photos.length - 1);
@@ -331,7 +350,7 @@
       try {
         const record = await checkedRecord(shown);
         if (id !== sourceId || !viewer.open) return;
-        full.href = record.original_file;
+        full.setAttribute('href', record.original_file);
         full.hidden = false;
       } catch { /* The displayed photo can still be enlarged without metadata. */ }
     }
@@ -342,20 +361,21 @@
       part('author').textContent = [date.textContent, author.textContent, license.textContent].filter(Boolean).join(' · ');
       part('nav').hidden = !controls;
       part('count').textContent = displayedIndex < 0 ? '备用' : (displayedIndex+1) + ' / ' + photos.length;
-      message('');
+      message(retryAction ? loadFailureMessage : '');
       zoom(1);
       originalLink();
     }
     function open(event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (Date.now() < suppressClickUntil || image.hidden || viewer.open) return;
+      if (Date.now() < suppressClickUntil || !image.naturalWidth || image.hidden || viewer.open) return;
       trigger = event.currentTarget;
       viewer.showModal();
       refresh();
     }
     opener.addEventListener('click', open);
     expand.addEventListener('click', open);
+    viewRetry.addEventListener('click', () => retryAction?.());
     part('close').addEventListener('click', () => viewer.close());
     part('newer').addEventListener('click', () => move(-1));
     part('older').addEventListener('click', () => move(1));
