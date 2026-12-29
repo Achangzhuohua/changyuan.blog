@@ -11,19 +11,36 @@ profile:
 {% assign scenery_count = scenery_photos.size | default: 0 | at_most: 10 %}
 {% assign fallback_photo = site.data.scenery.fallback %}
 {% if scenery_count > 0 %}
+  {% assign initial_photo_ids = 'p01 p02 p03 p04 p05 p06 p07 p08 p09 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35' | split: ' ' %}
   {% assign first_photo = scenery_photos | first %}
+  {% assign first_local = first_photo.local | default: '' %}
+  {% if first_local == '' and initial_photo_ids contains first_photo.id %}
+    {% assign first_local = '/scenery/' | append: first_photo.id | append: '.jpg' %}
+  {% endif %}
+  {% assign first_image = first_photo.src %}
+  {% if first_local != '' %}
+    {% assign first_image = first_local | relative_url %}
+  {% endif %}
+  {% assign fallback_local = fallback_photo.local | default: '' %}
+  {% if fallback_local == '' and initial_photo_ids contains fallback_photo.id %}
+    {% assign fallback_local = '/scenery/' | append: fallback_photo.id | append: '.jpg' %}
+  {% endif %}
 <figure class="scenery" data-scenery aria-label="每日风景">
   <div class="profile-cover" data-scenery-cover>
-    <a class="scenery-open" data-scenery-open href="{{ first_photo.src | escape }}" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · {{ first_photo.name | escape }}" title="点击查看大图">
-      <img class="profile-lake" data-scenery-image referrerpolicy="no-referrer" src="{{ first_photo.src | escape }}" alt="{{ first_photo.name | escape }}" fetchpriority="high" draggable="false">
+    <a class="scenery-open" data-scenery-open href="{{ first_image | escape }}" target="_blank" rel="noopener noreferrer" aria-label="查看大图 · {{ first_photo.name | escape }}" title="点击查看大图">
+      <img class="profile-lake" data-scenery-image referrerpolicy="no-referrer" src="{{ first_image | escape }}" alt="{{ first_photo.name | escape }}" fetchpriority="high" draggable="false">
     </a>
   </div>
   <template data-scenery-photos>
     {% for photo in scenery_photos limit: 10 %}
-      <span data-src="{{ photo.src | escape }}" data-date="{{ photo.date | escape }}" data-name="{{ photo.name | escape }}" data-author="{{ photo.author | escape }}" data-license="{{ photo.license | escape }}" data-source="{{ photo.source | escape }}" data-proof="{{ photo.proof | relative_url | escape }}"></span>
+      {% assign photo_local = photo.local | default: '' %}
+      {% if photo_local == '' and initial_photo_ids contains photo.id %}
+        {% assign photo_local = '/scenery/' | append: photo.id | append: '.jpg' %}
+      {% endif %}
+      <span data-src="{{ photo.src | escape }}"{% if photo_local != '' %} data-local="{{ photo_local | relative_url | escape }}"{% endif %} data-date="{{ photo.date | escape }}" data-name="{{ photo.name | escape }}" data-author="{{ photo.author | escape }}" data-license="{{ photo.license | escape }}" data-source="{{ photo.source | escape }}" data-proof="{{ photo.proof | relative_url | escape }}"></span>
     {% endfor %}
   </template>
-  <span hidden data-scenery-fallback data-src="{{ fallback_photo.src | escape }}" data-name="{{ fallback_photo.name | escape }}" data-author="{{ fallback_photo.author | escape }}" data-license="{{ fallback_photo.license | escape }}" data-source="{{ fallback_photo.source | escape }}" data-proof="{{ fallback_photo.proof | relative_url | escape }}"></span>
+  <span hidden data-scenery-fallback data-src="{{ fallback_photo.src | escape }}"{% if fallback_local != '' %} data-local="{{ fallback_local | relative_url | escape }}"{% endif %} data-name="{{ fallback_photo.name | escape }}" data-author="{{ fallback_photo.author | escape }}" data-license="{{ fallback_photo.license | escape }}" data-source="{{ fallback_photo.source | escape }}" data-proof="{{ fallback_photo.proof | relative_url | escape }}"></span>
   <figcaption class="scenery-credit shell">
     <div class="scenery-toolbar">
       <div class="scenery-title">
@@ -55,7 +72,7 @@ profile:
         <a data-scenery-proof href="{{ first_photo.proof | relative_url | escape }}">授权存档</a>
       </div>
     </div>
-    <p class="scenery-error" data-scenery-error hidden></p>
+    <p class="scenery-error" data-scenery-error hidden>风景照片加载失败。 <button type="button" data-scenery-retry>重试</button></p>
     <p class="sr-only" data-scenery-status role="status"></p>
   </figcaption>
 </figure>
@@ -81,6 +98,7 @@ profile:
       <button type="button" data-view-fit aria-label="适应窗口" title="还原全图 (0)">1×</button>
       <button type="button" data-view-in aria-label="放大" title="放大 (+)">+</button>
     </div>
+    <button type="button" data-view-retry hidden>重试</button>
     <a data-view-original target="_blank" rel="noopener noreferrer" hidden>原图 ↗</a>
   </div>
   <span class="sr-only" aria-live="polite" data-view-message></span>
