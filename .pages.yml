@@ -43,7 +43,7 @@ content:
     view:
       primary: title
       fields: [title, date, folder, edit_count]
-      search: [title, category, tags]
+      search: [title, category, tags, aliases]
     fields:
       - name: title
         label: 文章标题
@@ -93,15 +93,47 @@ content:
         list: true
         description: 每行写一个标签，点击加号继续添加。读者点任一标签都能查看同标签的文章。
       - name: connections
-        label: 关联文章
+        label: 双向关联文章
         type: reference
         list: true
-        description: 选择要引用的文章。公开后，两篇文章都会显示链接，知识图谱也会连线。
+        description: 勾选一次即可。本文会显示关联文章，对方会自动显示“引用本文”，图谱也会连线。正文中也可写 [[文章标题]]。
         options:
           collection: posts
           value: '{path}'
           label: '{fields.title}'
           search: fields.title
+      - name: aliases
+        label: 文章别名
+        type: string
+        list: true
+        description: 每项一个别名，可用于搜索和双向链接。改标题前可以把旧标题加到这里。不要与其他文章重名。
+      - name: seo_title
+        label: 搜索标题（选填）
+        type: string
+        description: 留空自动使用文章标题。填写后只改变搜索和分享标题，不改变正文标题或网址。
+      - name: seo_description
+        label: 搜索和分享摘要（选填）
+        type: text
+        description: 留空自动使用文章开头。填写时用一两句话说明本文具体内容。
+      - name: cover
+        label: 分享封面（选填）
+        type: image
+        description: 链接预览使用这张图片，留空使用网站设置里的默认图。请使用有权公开展示的照片。
+      - name: show_views
+        label: 显示文章阅读量
+        type: boolean
+        default: true
+        description: 关闭只隐藏本文显示。统计来自 GoatCounter，不能手填。
+      - name: formula_copy
+        label: 允许一键复制公式
+        type: boolean
+        default: true
+        description: 保持开启即可，所有支持的公式都会自动添加复制功能。
+      - name: random_enabled
+        label: 加入随机漫游
+        type: boolean
+        default: true
+        description: 关闭后读者仍能正常访问本文，但随机漫游不会选到它。
       - name: published
         label: 在博客上显示
         type: boolean
@@ -110,13 +142,17 @@ content:
       - name: body
         label: 正文
         type: rich-text
-        description: 第一段显示在首页。二至四级标题会生成文内目录。输入 / 可插入公式、流程图和思维导图示例。
+        description: 输入 / 可选数学公式、双向链接、流程图等。把 [[文章标题]] 中的标题换成已发布文章的标题或别名。也可用 [[文章标题#小节标题|显示文字]]。
         options:
           format: markdown
           html:
             embeds:
               providers: [youtube, vimeo, openstreetmap]
           snippets:
+            - label: 文章双向链接
+              source: "[[文章标题]]"
+            - label: 链接到文章小节
+              source: "[[文章标题#小节标题|显示文字]]"
             - label: 数学公式
               source: |
                 ```math
@@ -202,6 +238,58 @@ content:
                   - { name: title, label: 小节名, type: string, required: true }
                   - { name: articles, component: articleLinks }
                   - { name: section_title, component: readingTarget }
+
+  - name: learning
+    label: 学习路线
+    type: file
+    path: _data/learning.yml
+    fields:
+      - { name: title, label: 页面标题, type: string, default: 学习路线 }
+      - { name: description, label: 页面说明, type: text }
+      - name: routes
+        label: 路线
+        type: object
+        list:
+          collapsible: { summary: '{title}' }
+        description: 添加一条路线，按顺序添加阶段并选择文章。可拖动调整顺序。前台只显示含公开文章的阶段。
+        fields:
+          - { name: title, label: 路线名, type: string, required: true }
+          - { name: description, label: 路线简介, type: text }
+          - { name: enabled, label: 在网站上显示, type: boolean, default: true }
+          - name: stages
+            label: 学习阶段
+            type: object
+            list:
+              collapsible: { summary: '{index}. {title}' }
+            fields:
+              - { name: title, label: 阶段名称, type: string, required: true }
+              - { name: articles, component: articleLinks }
+
+  - name: features
+    label: 网站设置
+    type: file
+    path: _data/features.yml
+    fields:
+      - { name: home_title, label: 首页搜索标题, type: string, required: true }
+      - { name: home_description, label: 首页搜索和分享摘要, type: text, required: true }
+      - name: share_image
+        label: 默认分享封面
+        type: image
+        description: 用于分享网址时的预览，单篇文章可另选封面。留空使用梦莲湖。
+      - { name: formula_copy, label: 数学公式快速复制, type: boolean, default: true }
+      - { name: fuzzy_search, label: 全文模糊搜索, type: boolean, default: true }
+      - { name: wiki_links, label: 正文双向链接, type: boolean, default: true }
+      - { name: show_views, label: 显示文章阅读量, type: boolean, default: true }
+      - { name: random_enabled, label: 随机漫游, type: boolean, default: true }
+      - { name: routes_enabled, label: 显示学习路线, type: boolean, default: true }
+      - { name: gallery_enabled, label: 显示风景画廊, type: boolean, default: true }
+      - { name: gallery_title, label: 画廊标题, type: string, default: 风景画廊 }
+      - { name: gallery_intro, label: 画廊介绍, type: text }
+      - name: gallery_hidden
+        label: 画廊中隐藏的照片编号
+        type: string
+        list: true
+        description: 例如 p01，每项一个编号。只在画廊隐藏，不删除 Git 历史或授权记录。照片由每日任务自动归档。
 
 settings:
   content:
