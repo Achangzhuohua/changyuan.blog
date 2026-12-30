@@ -2,6 +2,17 @@
   "version": 2,
   "photos": [
     {
+      "id": "p124576524",
+      "name": "下龙湾",
+      "author": "Balon Greyjoy",
+      "license": "CC0 1.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/20190926_Ha_Long_Bay-10.jpg/1920px-20190926_Ha_Long_Bay-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1016322652",
+      "proof": "/scenery/credits/?photo=p124576524",
+      "date": "2026-12-31",
+      "local": "/scenery/rolling/p124576524.jpg"
+    },
+    {
       "id": "p70224598",
       "name": "特卡波湖",
       "author": "Bernard Spragg. NZ",
@@ -99,27 +110,16 @@
       "proof": "/scenery/credits/?photo=p29",
       "date": "2026-12-22",
       "local": "/scenery/p29.jpg"
-    },
-    {
-      "id": "p28",
-      "name": "神奇峡湾",
-      "author": "lumoplank",
-      "license": "CC0 1.0",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg/1920px-Doubtful_Sound_-_Patea_-_DoubtfulSound9080.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "https://commons.wikimedia.org/w/index.php?oldid=1281834175",
-      "proof": "/scenery/credits/?photo=p28",
-      "date": "2026-12-21",
-      "local": "/scenery/p28.jpg"
     }
   ],
   "reserve": [
-    "p124576524",
-    "p39119210"
+    "p39119210",
+    "p70713556"
   ],
   "checked": "wikimedia-api",
   "skipped": [],
   "scan": {
-    "cursor": 3,
+    "cursor": 4,
     "continuations": {
       "Lake Tekapo": {
         "gcmcontinue": "file|4556454e494e47204154204c414b452054454b41504f2e204e5a2e4a5047|77762486",
@@ -132,23 +132,28 @@
       "Lake Matheson": {
         "gcmcontinue": "file|5349474e20544f204c414b45204d41544845534f4e2c20464f5820474c41434945522c205745535420434f41535420524547494f4e2c204e4557205a45414c414e442e4a5047|89467186",
         "continue": "gcmcontinue||"
+      },
+      "Aoraki / Mount Cook": {
+        "gcmcontinue": "file|414f52414b492053554e524953452028554e53504c415348292e4a5047|61636539",
+        "continue": "gcmcontinue||"
       }
     }
   },
   "fallback": {
-    "id": "p01",
-    "name": "梦莲湖",
-    "author": "Gorgo",
-    "license": "Public domain",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1920px-Moraine_Lake_17092005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/w/index.php?oldid=1306932333",
-    "proof": "/scenery/credits/?photo=p01",
-    "date": "2026-12-29",
-    "local": "/scenery/p01.jpg"
+    "id": "p70224598",
+    "name": "特卡波湖",
+    "author": "Bernard Spragg. NZ",
+    "license": "CC0 1.0",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg/1920px-Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/w/index.php?oldid=896060254",
+    "proof": "/scenery/credits/?photo=p70224598",
+    "date": "2026-12-30",
+    "local": "/scenery/rolling/p70224598.jpg"
   },
   "rolling_cache": [
-    "p70224598",
     "p124576524",
-    "p39119210"
+    "p70224598",
+    "p39119210",
+    "p70713556"
   ]
 }
