@@ -2,6 +2,17 @@
   "version": 2,
   "photos": [
     {
+      "id": "p39119210",
+      "name": "马瑟森湖",
+      "author": "Pseudopanax",
+      "license": "Public domain",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mount_Tasman_behind_Lake_Matheson.jpg/1920px-Mount_Tasman_behind_Lake_Matheson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1091659621",
+      "proof": "/scenery/credits/?photo=p39119210",
+      "date": "2027-01-01",
+      "local": "/scenery/rolling/p39119210.jpg"
+    },
+    {
       "id": "p124576524",
       "name": "下龙湾",
       "author": "Balon Greyjoy",
@@ -99,27 +110,16 @@
       "proof": "/scenery/credits/?photo=p30",
       "date": "2026-12-23",
       "local": "/scenery/p30.jpg"
-    },
-    {
-      "id": "p29",
-      "name": "马特洪峰",
-      "author": "風景写真が好き",
-      "license": "CC0 1.0",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/20200110_1822_a7R3_F4_ISO200.jpg/1920px-20200110_1822_a7R3_F4_ISO200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "https://commons.wikimedia.org/w/index.php?oldid=1324525187",
-      "proof": "/scenery/credits/?photo=p29",
-      "date": "2026-12-22",
-      "local": "/scenery/p29.jpg"
     }
   ],
   "reserve": [
-    "p39119210",
-    "p70713556"
+    "p70713556",
+    "p52780054"
   ],
   "checked": "wikimedia-api",
   "skipped": [],
   "scan": {
-    "cursor": 4,
+    "cursor": 5,
     "continuations": {
       "Lake Tekapo": {
         "gcmcontinue": "file|4556454e494e47204154204c414b452054454b41504f2e204e5a2e4a5047|77762486",
@@ -136,24 +136,29 @@
       "Aoraki / Mount Cook": {
         "gcmcontinue": "file|414f52414b492053554e524953452028554e53504c415348292e4a5047|61636539",
         "continue": "gcmcontinue||"
+      },
+      "Milford Sound": {
+        "gcmcontinue": "file|46495348204352415445532e204d494c464f524420534f554e44204e5a20283132323437383435383736292e4a5047|103437887",
+        "continue": "gcmcontinue||"
       }
     }
   },
   "fallback": {
-    "id": "p70224598",
-    "name": "特卡波湖",
-    "author": "Bernard Spragg. NZ",
+    "id": "p124576524",
+    "name": "下龙湾",
+    "author": "Balon Greyjoy",
     "license": "CC0 1.0",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg/1920px-Autumn_at_Lake_Tekapo_NZ_%288670143763%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/w/index.php?oldid=896060254",
-    "proof": "/scenery/credits/?photo=p70224598",
-    "date": "2026-12-30",
-    "local": "/scenery/rolling/p70224598.jpg"
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/20190926_Ha_Long_Bay-10.jpg/1920px-20190926_Ha_Long_Bay-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/w/index.php?oldid=1016322652",
+    "proof": "/scenery/credits/?photo=p124576524",
+    "date": "2026-12-31",
+    "local": "/scenery/rolling/p124576524.jpg"
   },
   "rolling_cache": [
+    "p39119210",
     "p124576524",
     "p70224598",
-    "p39119210",
-    "p70713556"
+    "p70713556",
+    "p52780054"
   ]
 }
