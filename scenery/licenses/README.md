@@ -73,3 +73,4 @@
 | [p39119210](p39119210.json) | 马瑟森湖 | Public domain | 2026-12-29T22:17:31Z | [取得时的页面](https://commons.wikimedia.org/w/index.php?oldid=1091659621) | [中文详情](https://changyuan.blog/scenery/credits/?photo=p39119210) |
 | [p70713556](p70713556.json) | 库克山 | CC0 1.0 | 2026-12-30T22:15:15Z | [取得时的页面](https://commons.wikimedia.org/w/index.php?oldid=1178951984) | [中文详情](https://changyuan.blog/scenery/credits/?photo=p70713556) |
 | [p52780054](p52780054.json) | 米尔福德峡湾 | Public domain | 2026-12-31T21:59:27Z | [取得时的页面](https://commons.wikimedia.org/w/index.php?oldid=852521627) | [中文详情](https://changyuan.blog/scenery/credits/?photo=p52780054) |
+| [p27203750](p27203750.json) | 神奇峡湾 | CC0 1.0 | 2027-01-01T22:21:48Z | [取得时的页面](https://commons.wikimedia.org/w/index.php?oldid=1163922716) | [中文详情](https://changyuan.blog/scenery/credits/?photo=p27203750) |

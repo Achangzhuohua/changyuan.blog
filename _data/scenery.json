@@ -2,6 +2,17 @@
   "version": 2,
   "photos": [
     {
+      "id": "p70713556",
+      "name": "库克山",
+      "author": "Bernard Spragg. NZ",
+      "license": "CC0 1.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Aoraki_Mount_Cook_%288400621395%29.jpg/1920px-Aoraki_Mount_Cook_%288400621395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1178951984",
+      "proof": "/scenery/credits/?photo=p70713556",
+      "date": "2027-01-02",
+      "local": "/scenery/rolling/p70713556.jpg"
+    },
+    {
       "id": "p39119210",
       "name": "马瑟森湖",
       "author": "Pseudopanax",
@@ -99,27 +110,16 @@
       "proof": "/scenery/credits/?photo=p31",
       "date": "2026-12-24",
       "local": "/scenery/p31.jpg"
-    },
-    {
-      "id": "p30",
-      "name": "火山口湖",
-      "author": "Sushant Sakhalkar",
-      "license": "CC0 1.0",
-      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Crater_Lake_%28114166705%29.jpeg/1920px-Crater_Lake_%28114166705%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "https://commons.wikimedia.org/w/index.php?oldid=1069917166",
-      "proof": "/scenery/credits/?photo=p30",
-      "date": "2026-12-23",
-      "local": "/scenery/p30.jpg"
     }
   ],
   "reserve": [
-    "p70713556",
-    "p52780054"
+    "p52780054",
+    "p27203750"
   ],
   "checked": "wikimedia-api",
   "skipped": [],
   "scan": {
-    "cursor": 5,
+    "cursor": 6,
     "continuations": {
       "Lake Tekapo": {
         "gcmcontinue": "file|4556454e494e47204154204c414b452054454b41504f2e204e5a2e4a5047|77762486",
@@ -140,25 +140,30 @@
       "Milford Sound": {
         "gcmcontinue": "file|46495348204352415445532e204d494c464f524420534f554e44204e5a20283132323437383435383736292e4a5047|103437887",
         "continue": "gcmcontinue||"
+      },
+      "Doubtful Sound": {
+        "gcmcontinue": "file|444f55425446554c20534f554e4420434c4541522e4a5047|5205142",
+        "continue": "gcmcontinue||"
       }
     }
   },
   "fallback": {
-    "id": "p124576524",
-    "name": "下龙湾",
-    "author": "Balon Greyjoy",
-    "license": "CC0 1.0",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/20190926_Ha_Long_Bay-10.jpg/1920px-20190926_Ha_Long_Bay-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/w/index.php?oldid=1016322652",
-    "proof": "/scenery/credits/?photo=p124576524",
-    "date": "2026-12-31",
-    "local": "/scenery/rolling/p124576524.jpg"
+    "id": "p39119210",
+    "name": "马瑟森湖",
+    "author": "Pseudopanax",
+    "license": "Public domain",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mount_Tasman_behind_Lake_Matheson.jpg/1920px-Mount_Tasman_behind_Lake_Matheson.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/w/index.php?oldid=1091659621",
+    "proof": "/scenery/credits/?photo=p39119210",
+    "date": "2027-01-01",
+    "local": "/scenery/rolling/p39119210.jpg"
   },
   "rolling_cache": [
+    "p70713556",
     "p39119210",
     "p124576524",
     "p70224598",
-    "p70713556",
-    "p52780054"
+    "p52780054",
+    "p27203750"
   ]
 }

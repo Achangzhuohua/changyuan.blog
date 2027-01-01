@@ -1,6 +1,18 @@
 {
   "photos": [
     {
+      "id": "p70713556",
+      "name": "库克山",
+      "author": "Bernard Spragg. NZ",
+      "license": "CC0 1.0",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Aoraki_Mount_Cook_%288400621395%29.jpg/1920px-Aoraki_Mount_Cook_%288400621395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1178951984",
+      "proof": "/scenery/credits/?photo=p70713556",
+      "date": "2027-01-02",
+      "local": "/scenery/rolling/p70713556.jpg",
+      "thumb": "/scenery/history/p70713556.webp"
+    },
+    {
       "id": "p39119210",
       "name": "马瑟森湖",
       "author": "Pseudopanax",
